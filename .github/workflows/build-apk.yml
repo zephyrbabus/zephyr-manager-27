@@ -30,7 +30,7 @@ jobs:
           java-version: 17
 
       - name: Bağımlılıklar
-        run: npm install --no-audit --no-fund
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Testler
         run: npm test
