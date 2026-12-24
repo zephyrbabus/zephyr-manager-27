@@ -1,0 +1,3957 @@
+{
+  "season": "2026/27",
+  "league": "Premier League",
+  "updatedAt": "2026-12-19",
+  "sourceNote": "fmag.tr (v1.5.0 | 2026-12-19) & premierleague.com/en/managers. Shirt numbers (no) are null across all rows because fmag.tr does not publish them.",
+  "clubCount": 20,
+  "playerCount": 541,
+  "clubs": [
+    {
+      "name": "Arsenal",
+      "coach": "Mikel Arteta",
+      "stadium": "Emirates Stadium",
+      "totalValueEUR": 1322000000,
+      "players": [
+        {
+          "no": null,
+          "name": "Declan Rice",
+          "pos": "CM",
+          "age": 27,
+          "valueEUR": 120000000
+        },
+        {
+          "no": null,
+          "name": "Bukayo Saka",
+          "pos": "RW",
+          "age": 25,
+          "valueEUR": 110000000
+        },
+        {
+          "no": null,
+          "name": "William Saliba",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 100000000
+        },
+        {
+          "no": null,
+          "name": "Martin Ødegaard",
+          "pos": "CAM",
+          "age": 28,
+          "valueEUR": 80000000
+        },
+        {
+          "no": null,
+          "name": "Gabriel",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 75000000
+        },
+        {
+          "no": null,
+          "name": "Bruno Guimarães",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 75000000
+        },
+        {
+          "no": null,
+          "name": "Jurriën Timber",
+          "pos": "RB",
+          "age": 25,
+          "valueEUR": 70000000
+        },
+        {
+          "no": null,
+          "name": "Riccardo Calafiori",
+          "pos": "LB",
+          "age": 24,
+          "valueEUR": 70000000
+        },
+        {
+          "no": null,
+          "name": "Myles Lewis-Skelly",
+          "pos": "CDM",
+          "age": 20,
+          "valueEUR": 70000000
+        },
+        {
+          "no": null,
+          "name": "Kai Havertz",
+          "pos": "ST",
+          "age": 27,
+          "valueEUR": 60000000
+        },
+        {
+          "no": null,
+          "name": "Martín Zubimendi",
+          "pos": "CDM",
+          "age": 27,
+          "valueEUR": 60000000
+        },
+        {
+          "no": null,
+          "name": "Viktor Gyökeres",
+          "pos": "ST",
+          "age": 28,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Ezri Konsa",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Eberechi Eze",
+          "pos": "CAM",
+          "age": 28,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Noni Madueke",
+          "pos": "RW",
+          "age": 24,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Piero Hincapié",
+          "pos": "CB",
+          "age": 24,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Max Dowman",
+          "pos": "RW",
+          "age": 16,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Christos Tzolis",
+          "pos": "LW",
+          "age": 24,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Cristhian Mosquera",
+          "pos": "CB",
+          "age": 22,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "David Raya",
+          "pos": "GK",
+          "age": 31,
+          "valueEUR": 28000000
+        },
+        {
+          "no": null,
+          "name": "Mikel Merino",
+          "pos": "CM",
+          "age": 30,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Kepa Arrizabalaga",
+          "pos": "GK",
+          "age": 32,
+          "valueEUR": 4000000
+        }
+      ]
+    },
+    {
+      "name": "Aston Villa",
+      "coach": "Unai Emery",
+      "stadium": "Villa Park",
+      "totalValueEUR": 654200000,
+      "players": [
+        {
+          "no": null,
+          "name": "Johan Manzambi",
+          "pos": "CAM",
+          "age": 21,
+          "valueEUR": 65000000
+        },
+        {
+          "no": null,
+          "name": "Boubacar Kamara",
+          "pos": "CDM",
+          "age": 27,
+          "valueEUR": 60000000
+        },
+        {
+          "no": null,
+          "name": "Nicolas Jackson",
+          "pos": "ST",
+          "age": 25,
+          "valueEUR": 55000000
+        },
+        {
+          "no": null,
+          "name": "Ibrahim Mbaye",
+          "pos": "RW",
+          "age": 18,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Ian Maatsen",
+          "pos": "LB",
+          "age": 24,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Amadou Onana",
+          "pos": "CDM",
+          "age": 25,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "João Gomes",
+          "pos": "CM",
+          "age": 25,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Zion Suzuki",
+          "pos": "GK",
+          "age": 24,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "Alysson",
+          "pos": "RW",
+          "age": 20,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Taylor Harwood-Bellis",
+          "pos": "CB",
+          "age": 24,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Matteo Ruggeri",
+          "pos": "LB",
+          "age": 24,
+          "valueEUR": 23000000
+        },
+        {
+          "no": null,
+          "name": "Brian Madjo",
+          "pos": "ST",
+          "age": 17,
+          "valueEUR": 22000000
+        },
+        {
+          "no": null,
+          "name": "Pau Torres",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Matty Cash",
+          "pos": "RB",
+          "age": 29,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Tammy Abraham",
+          "pos": "ST",
+          "age": 29,
+          "valueEUR": 16000000
+        },
+        {
+          "no": null,
+          "name": "Emiliano Buendía",
+          "pos": "CAM",
+          "age": 29,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Aaron Wan-Bissaka",
+          "pos": "RB",
+          "age": 29,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Lamare Bogarde",
+          "pos": "CDM",
+          "age": 22,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Alejandro Garnacho",
+          "pos": "LW",
+          "age": 22,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "George Hemmings",
+          "pos": "LW",
+          "age": 19,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "John McGinn",
+          "pos": "RM",
+          "age": 32,
+          "valueEUR": 12000000
+        },
+        {
+          "no": null,
+          "name": "Leon Goretzka",
+          "pos": "CM",
+          "age": 31,
+          "valueEUR": 8000000
+        },
+        {
+          "no": null,
+          "name": "Modou Kéba Cissé",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": 6000000
+        },
+        {
+          "no": null,
+          "name": "Victor Lindelöf",
+          "pos": "CB",
+          "age": 32,
+          "valueEUR": 5000000
+        },
+        {
+          "no": null,
+          "name": "Ross Barkley",
+          "pos": "CM",
+          "age": 33,
+          "valueEUR": 3500000
+        },
+        {
+          "no": null,
+          "name": "Tyrone Mings",
+          "pos": "CB",
+          "age": 33,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "Marco Bizot",
+          "pos": "GK",
+          "age": 35,
+          "valueEUR": 1000000
+        },
+        {
+          "no": null,
+          "name": "James Wright",
+          "pos": "GK",
+          "age": 22,
+          "valueEUR": 200000
+        }
+      ]
+    },
+    {
+      "name": "Bournemouth",
+      "coach": "Marco Rose",
+      "stadium": "Vitality Stadium",
+      "totalValueEUR": 691700000,
+      "players": [
+        {
+          "no": null,
+          "name": "Alex Scott",
+          "pos": "CM",
+          "age": 23,
+          "valueEUR": 80000000
+        },
+        {
+          "no": null,
+          "name": "Rayan",
+          "pos": "RW",
+          "age": 20,
+          "valueEUR": 75000000
+        },
+        {
+          "no": null,
+          "name": "Junior Kroupi",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": 70000000
+        },
+        {
+          "no": null,
+          "name": "Evanilson",
+          "pos": "ST",
+          "age": 27,
+          "valueEUR": 45000000
+        },
+        {
+          "no": null,
+          "name": "Marcus Tavernier",
+          "pos": "LW",
+          "age": 27,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "James Hill",
+          "pos": "CB",
+          "age": 24,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "António Silva",
+          "pos": "CB",
+          "age": 23,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Tyler Adams",
+          "pos": "CDM",
+          "age": 27,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "Adrien Truffert",
+          "pos": "LB",
+          "age": 25,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "Justin Kluivert",
+          "pos": "CAM",
+          "age": 27,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Đorđe Petrović",
+          "pos": "GK",
+          "age": 27,
+          "valueEUR": 28000000
+        },
+        {
+          "no": null,
+          "name": "Bafodé Diakité",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Amine Adli",
+          "pos": "LW",
+          "age": 26,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Álvaro Rodríguez",
+          "pos": "ST",
+          "age": 22,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Veljko Milosavljević",
+          "pos": "CB",
+          "age": 19,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Ben Gannon-Doak",
+          "pos": "RW",
+          "age": 21,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Alex Tóth",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 12000000
+        },
+        {
+          "no": null,
+          "name": "Lewis Cook",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 11000000
+        },
+        {
+          "no": null,
+          "name": "David Brooks",
+          "pos": "RW",
+          "age": 29,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Juanlu Sánchez",
+          "pos": "RB",
+          "age": 23,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Daniel Jebbison",
+          "pos": "ST",
+          "age": 23,
+          "valueEUR": 8000000
+        },
+        {
+          "no": null,
+          "name": "Ryan Christie",
+          "pos": "CM",
+          "age": 31,
+          "valueEUR": 7000000
+        },
+        {
+          "no": null,
+          "name": "Michele Di Gregorio",
+          "pos": "GK",
+          "age": 29,
+          "valueEUR": 7000000
+        },
+        {
+          "no": null,
+          "name": "Julio Soler",
+          "pos": "LB",
+          "age": 21,
+          "valueEUR": 6000000
+        },
+        {
+          "no": null,
+          "name": "Julián Araujo",
+          "pos": "RB",
+          "age": 25,
+          "valueEUR": 5000000
+        },
+        {
+          "no": null,
+          "name": "Max Aarons",
+          "pos": "RB",
+          "age": 26,
+          "valueEUR": 2000000
+        },
+        {
+          "no": null,
+          "name": "Fraser Forster",
+          "pos": "GK",
+          "age": 38,
+          "valueEUR": 400000
+        },
+        {
+          "no": null,
+          "name": "Adam Smith",
+          "pos": "RB",
+          "age": 35,
+          "valueEUR": 300000
+        }
+      ]
+    },
+    {
+      "name": "Brentford",
+      "coach": "Keith Andrews",
+      "stadium": "Gtech Community Stadium",
+      "totalValueEUR": 655900000,
+      "players": [
+        {
+          "no": null,
+          "name": "Igor Thiago",
+          "pos": "ST",
+          "age": 25,
+          "valueEUR": 60000000
+        },
+        {
+          "no": null,
+          "name": "Kevin Schade",
+          "pos": "LW",
+          "age": 25,
+          "valueEUR": 55000000
+        },
+        {
+          "no": null,
+          "name": "Mamadou Sangaré",
+          "pos": "CM",
+          "age": 24,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Michael Kayode",
+          "pos": "RB",
+          "age": 22,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Keane Lewis-Potter",
+          "pos": "LB",
+          "age": 25,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Yegor Yarmolyuk",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "Dango Ouattara",
+          "pos": "RW",
+          "age": 24,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "El Hadji Malick Diouf",
+          "pos": "LB",
+          "age": 21,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "Caoimhín Kelleher",
+          "pos": "GK",
+          "age": 28,
+          "valueEUR": 32000000
+        },
+        {
+          "no": null,
+          "name": "Nathan Collins",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Mikkel Damsgaard",
+          "pos": "CAM",
+          "age": 26,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Sepp van den Berg",
+          "pos": "CB",
+          "age": 24,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Vitaly Janelt",
+          "pos": "CDM",
+          "age": 28,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Kristoffer Ajer",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Jaidon Anthony",
+          "pos": "LW",
+          "age": 27,
+          "valueEUR": 22000000
+        },
+        {
+          "no": null,
+          "name": "Jannik Schuster",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": 22000000
+        },
+        {
+          "no": null,
+          "name": "Aaron Hickey",
+          "pos": "RB",
+          "age": 24,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Antoni Milambo",
+          "pos": "CAM",
+          "age": 21,
+          "valueEUR": 12000000
+        },
+        {
+          "no": null,
+          "name": "Rico Henry",
+          "pos": "LB",
+          "age": 29,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Fábio Carvalho",
+          "pos": "CAM",
+          "age": 24,
+          "valueEUR": 8000000
+        },
+        {
+          "no": null,
+          "name": "Kaye Furo",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": 8000000
+        },
+        {
+          "no": null,
+          "name": "Mathias Jensen",
+          "pos": "CM",
+          "age": 30,
+          "valueEUR": 6500000
+        },
+        {
+          "no": null,
+          "name": "Gustavo Nunes",
+          "pos": "LW",
+          "age": 21,
+          "valueEUR": 5000000
+        },
+        {
+          "no": null,
+          "name": "Callum Wilson",
+          "pos": "ST",
+          "age": 34,
+          "valueEUR": 3500000
+        },
+        {
+          "no": null,
+          "name": "Hákon Valdimarsson",
+          "pos": "GK",
+          "age": 25,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "Ji-soo Kim",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": 1800000
+        },
+        {
+          "no": null,
+          "name": "Benjamin Fredrick",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": 1200000
+        },
+        {
+          "no": null,
+          "name": "Josh Dasilva",
+          "pos": "CM",
+          "age": 28,
+          "valueEUR": 1000000
+        },
+        {
+          "no": null,
+          "name": "Ellery Balcombe",
+          "pos": "GK",
+          "age": 27,
+          "valueEUR": 400000
+        }
+      ]
+    },
+    {
+      "name": "Brighton & Hove Albion",
+      "coach": "Fabian Hürzeler",
+      "stadium": "Falmer Stadium (Amex Stadium)",
+      "totalValueEUR": 717800000,
+      "players": [
+        {
+          "no": null,
+          "name": "Luka Vušković",
+          "pos": "CB",
+          "age": 19,
+          "valueEUR": 65000000
+        },
+        {
+          "no": null,
+          "name": "Yankuba Minteh",
+          "pos": "RW",
+          "age": 22,
+          "valueEUR": 55000000
+        },
+        {
+          "no": null,
+          "name": "Yasin Ayari",
+          "pos": "CM",
+          "age": 23,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Charalampos Kostoulas",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Ferdi Kadıoğlu",
+          "pos": "LB",
+          "age": 27,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Bart Verbruggen",
+          "pos": "GK",
+          "age": 24,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Diego Gómez",
+          "pos": "RM",
+          "age": 23,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Jack Hinshelwood",
+          "pos": "CAM",
+          "age": 21,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "Maxim De Cuyper",
+          "pos": "LM",
+          "age": 25,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Georginio Rutter",
+          "pos": "ST",
+          "age": 24,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Malick Yalcouyé",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Zadok Yohanna",
+          "pos": "RW",
+          "age": 19,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Chema Andrés",
+          "pos": "CDM",
+          "age": 21,
+          "valueEUR": 24000000
+        },
+        {
+          "no": null,
+          "name": "Pascal Struijk",
+          "pos": "CB",
+          "age": 27,
+          "valueEUR": 22000000
+        },
+        {
+          "no": null,
+          "name": "Olivier Boscagli",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Mats Wieffer",
+          "pos": "RB",
+          "age": 27,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Kaoru Mitoma",
+          "pos": "LW",
+          "age": 29,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Promise David",
+          "pos": "ST",
+          "age": 25,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Matt O'Riley",
+          "pos": "CM",
+          "age": 26,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Costinha",
+          "pos": "RB",
+          "age": 26,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Stefanos Tzimas",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Ibrahim Osman",
+          "pos": "LW",
+          "age": 22,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Femi Azeez",
+          "pos": "RW",
+          "age": 25,
+          "valueEUR": 13000000
+        },
+        {
+          "no": null,
+          "name": "Jaouen Hadjam",
+          "pos": "LB",
+          "age": 23,
+          "valueEUR": 12000000
+        },
+        {
+          "no": null,
+          "name": "Evan Ferguson",
+          "pos": "ST",
+          "age": 22,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Michael Svoboda",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 5000000
+        },
+        {
+          "no": null,
+          "name": "Lewis Dunk",
+          "pos": "CB",
+          "age": 35,
+          "valueEUR": 3500000
+        },
+        {
+          "no": null,
+          "name": "Pascal Groß",
+          "pos": "CM",
+          "age": 35,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "Tom McGill",
+          "pos": "GK",
+          "age": 26,
+          "valueEUR": 500000
+        },
+        {
+          "no": null,
+          "name": "Jason Steele",
+          "pos": "GK",
+          "age": 36,
+          "valueEUR": 300000
+        }
+      ]
+    },
+    {
+      "name": "Chelsea",
+      "coach": "Xabi Alonso",
+      "stadium": "Stamford Bridge",
+      "totalValueEUR": 1131000000,
+      "players": [
+        {
+          "no": null,
+          "name": "Morgan Rogers",
+          "pos": "LW",
+          "age": 24,
+          "valueEUR": 120000000
+        },
+        {
+          "no": null,
+          "name": "Cole Palmer",
+          "pos": "CAM",
+          "age": 24,
+          "valueEUR": 100000000
+        },
+        {
+          "no": null,
+          "name": "João Pedro",
+          "pos": "ST",
+          "age": 25,
+          "valueEUR": 100000000
+        },
+        {
+          "no": null,
+          "name": "Moisés Caicedo",
+          "pos": "CDM",
+          "age": 25,
+          "valueEUR": 100000000
+        },
+        {
+          "no": null,
+          "name": "Estêvão",
+          "pos": "RW",
+          "age": 19,
+          "valueEUR": 75000000
+        },
+        {
+          "no": null,
+          "name": "Maxence Lacroix",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 60000000
+        },
+        {
+          "no": null,
+          "name": "Pedro Neto",
+          "pos": "RW",
+          "age": 26,
+          "valueEUR": 60000000
+        },
+        {
+          "no": null,
+          "name": "Reece James",
+          "pos": "RB",
+          "age": 27,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Levi Colwill",
+          "pos": "CB",
+          "age": 23,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Jorrel Hato",
+          "pos": "LB",
+          "age": 20,
+          "valueEUR": 45000000
+        },
+        {
+          "no": null,
+          "name": "Valentín Barco",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Marco Palestra",
+          "pos": "RB",
+          "age": 21,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Josh Acheampong",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Geovany Quenda",
+          "pos": "RW",
+          "age": 19,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Roméo Lavia",
+          "pos": "CDM",
+          "age": 22,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "Malo Gusto",
+          "pos": "RB",
+          "age": 23,
+          "valueEUR": 32000000
+        },
+        {
+          "no": null,
+          "name": "Wesley Fofana",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Mike Penders",
+          "pos": "GK",
+          "age": 21,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Jamie Gittens",
+          "pos": "LW",
+          "age": 22,
+          "valueEUR": 22000000
+        },
+        {
+          "no": null,
+          "name": "Emmanuel Emegha",
+          "pos": "ST",
+          "age": 23,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Pep Chavarría",
+          "pos": "LB",
+          "age": 28,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Emiliano Martínez",
+          "pos": "GK",
+          "age": 34,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Aarón Anselmino",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Danny Welbeck",
+          "pos": "ST",
+          "age": 36,
+          "valueEUR": 3000000
+        },
+        {
+          "no": null,
+          "name": "Gabriel Slonina",
+          "pos": "GK",
+          "age": 22,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "Mahdi Nicoll-Jazuli",
+          "pos": "CM",
+          "age": 16,
+          "valueEUR": 2000000
+        },
+        {
+          "no": null,
+          "name": "Jordan Henderson",
+          "pos": "CM",
+          "age": 36,
+          "valueEUR": 1000000
+        },
+        {
+          "no": null,
+          "name": "Teddy Sharman-Lowe",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": 500000
+        }
+      ]
+    },
+    {
+      "name": "Coventry City",
+      "coach": "Frank Lampard",
+      "stadium": "Coventry Building Society Arena",
+      "totalValueEUR": 335200000,
+      "players": [
+        {
+          "no": null,
+          "name": "Jack Rudoni",
+          "pos": "CAM",
+          "age": 25,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Bobby Thomas",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Carl Rushworth",
+          "pos": "GK",
+          "age": 25,
+          "valueEUR": 24000000
+        },
+        {
+          "no": null,
+          "name": "Milan van Ewijk",
+          "pos": "RB",
+          "age": 26,
+          "valueEUR": 22000000
+        },
+        {
+          "no": null,
+          "name": "Sidiki Chérif",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": 22000000
+        },
+        {
+          "no": null,
+          "name": "Caleb Yirenkyi",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": 22000000
+        },
+        {
+          "no": null,
+          "name": "Brandon Thomas-Asante",
+          "pos": "ST",
+          "age": 27,
+          "valueEUR": 16000000
+        },
+        {
+          "no": null,
+          "name": "Ephron Mason-Clark",
+          "pos": "LW",
+          "age": 27,
+          "valueEUR": 16000000
+        },
+        {
+          "no": null,
+          "name": "Loum Tchaouna",
+          "pos": "RW",
+          "age": 23,
+          "valueEUR": 16000000
+        },
+        {
+          "no": null,
+          "name": "Aurèle Amenda",
+          "pos": "CB",
+          "age": 23,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Stephen Mfuni",
+          "pos": "CB",
+          "age": 18,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Haji Wright",
+          "pos": "ST",
+          "age": 28,
+          "valueEUR": 14000000
+        },
+        {
+          "no": null,
+          "name": "Victor Torp",
+          "pos": "CM",
+          "age": 27,
+          "valueEUR": 14000000
+        },
+        {
+          "no": null,
+          "name": "Jay Dasilva",
+          "pos": "LB",
+          "age": 28,
+          "valueEUR": 12000000
+        },
+        {
+          "no": null,
+          "name": "Yann Gboho",
+          "pos": "LW",
+          "age": 25,
+          "valueEUR": 12000000
+        },
+        {
+          "no": null,
+          "name": "Ellis Simms",
+          "pos": "ST",
+          "age": 25,
+          "valueEUR": 12000000
+        },
+        {
+          "no": null,
+          "name": "Taiwo Awoniyi",
+          "pos": "ST",
+          "age": 29,
+          "valueEUR": 8000000
+        },
+        {
+          "no": null,
+          "name": "Gustavo Hamer",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 8000000
+        },
+        {
+          "no": null,
+          "name": "Frank Onyeka",
+          "pos": "CM",
+          "age": 28,
+          "valueEUR": 8000000
+        },
+        {
+          "no": null,
+          "name": "Josh Eccles",
+          "pos": "CM",
+          "age": 26,
+          "valueEUR": 8000000
+        },
+        {
+          "no": null,
+          "name": "Matt Grimes",
+          "pos": "CDM",
+          "age": 31,
+          "valueEUR": 5000000
+        },
+        {
+          "no": null,
+          "name": "Tatsuhiro Sakamoto",
+          "pos": "RW",
+          "age": 30,
+          "valueEUR": 5000000
+        },
+        {
+          "no": null,
+          "name": "Joel Latibeaudiere",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 3000000
+        },
+        {
+          "no": null,
+          "name": "Ethan Pinnock",
+          "pos": "CB",
+          "age": 33,
+          "valueEUR": 3000000
+        },
+        {
+          "no": null,
+          "name": "Kaine Kesler-Hayden",
+          "pos": "RB",
+          "age": 24,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "Luke Woolfenden",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 1200000
+        },
+        {
+          "no": null,
+          "name": "Dan Bentley",
+          "pos": "GK",
+          "age": 33,
+          "valueEUR": 800000
+        },
+        {
+          "no": null,
+          "name": "Jake Bidwell",
+          "pos": "LB",
+          "age": 33,
+          "valueEUR": 500000
+        },
+        {
+          "no": null,
+          "name": "Ben Wilson",
+          "pos": "GK",
+          "age": 34,
+          "valueEUR": 200000
+        }
+      ]
+    },
+    {
+      "name": "Crystal Palace",
+      "coach": "Thomas Frank",
+      "stadium": "Selhurst Park Stadium",
+      "totalValueEUR": 532700000,
+      "players": [
+        {
+          "no": null,
+          "name": "Adam Wharton",
+          "pos": "CDM",
+          "age": 22,
+          "valueEUR": 70000000
+        },
+        {
+          "no": null,
+          "name": "Ismaïla Sarr",
+          "pos": "RW",
+          "age": 28,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Honest Ahanor",
+          "pos": "CB",
+          "age": 18,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Jørgen Strand Larsen",
+          "pos": "ST",
+          "age": 26,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "Jaydee Canvot",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "Yéremy Pino",
+          "pos": "LW",
+          "age": 24,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Chris Richards",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 28000000
+        },
+        {
+          "no": null,
+          "name": "Dean Henderson",
+          "pos": "GK",
+          "age": 29,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Quinten Timber",
+          "pos": "CM",
+          "age": 25,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Tyrick Mitchell",
+          "pos": "LB",
+          "age": 27,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Jean-Philippe Mateta",
+          "pos": "ST",
+          "age": 29,
+          "valueEUR": 23000000
+        },
+        {
+          "no": null,
+          "name": "Anan Khalaili",
+          "pos": "RB",
+          "age": 22,
+          "valueEUR": 23000000
+        },
+        {
+          "no": null,
+          "name": "Darío Osorio",
+          "pos": "RW",
+          "age": 22,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Axel Disasi",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Evann Guessand",
+          "pos": "RW",
+          "age": 25,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Eddie Nketiah",
+          "pos": "ST",
+          "age": 27,
+          "valueEUR": 13000000
+        },
+        {
+          "no": null,
+          "name": "Óscar Mingueza",
+          "pos": "RB",
+          "age": 27,
+          "valueEUR": 12000000
+        },
+        {
+          "no": null,
+          "name": "Zavier Gozo",
+          "pos": "RW",
+          "age": 19,
+          "valueEUR": 12000000
+        },
+        {
+          "no": null,
+          "name": "Ben Chilwell",
+          "pos": "LB",
+          "age": 29,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Daichi Kamada",
+          "pos": "CM",
+          "age": 30,
+          "valueEUR": 8000000
+        },
+        {
+          "no": null,
+          "name": "Chadi Riad",
+          "pos": "CB",
+          "age": 23,
+          "valueEUR": 8000000
+        },
+        {
+          "no": null,
+          "name": "Jefferson Lerma",
+          "pos": "CDM",
+          "age": 32,
+          "valueEUR": 5000000
+        },
+        {
+          "no": null,
+          "name": "Cheick Doucouré",
+          "pos": "CDM",
+          "age": 26,
+          "valueEUR": 5000000
+        },
+        {
+          "no": null,
+          "name": "Will Hughes",
+          "pos": "CM",
+          "age": 31,
+          "valueEUR": 4000000
+        },
+        {
+          "no": null,
+          "name": "Takehiro Tomiyasu",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 4000000
+        },
+        {
+          "no": null,
+          "name": "Walter Benítez",
+          "pos": "GK",
+          "age": 33,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "Remi Matthews",
+          "pos": "GK",
+          "age": 32,
+          "valueEUR": 200000
+        }
+      ]
+    },
+    {
+      "name": "Everton",
+      "coach": "David Moyes",
+      "stadium": "Hill Dickinson Stadium",
+      "totalValueEUR": 454600000,
+      "players": [
+        {
+          "no": null,
+          "name": "Jarrad Branthwaite",
+          "pos": "CB",
+          "age": 24,
+          "valueEUR": 55000000
+        },
+        {
+          "no": null,
+          "name": "James Garner",
+          "pos": "CDM",
+          "age": 25,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Kiernan Dewsbury-Hall",
+          "pos": "CAM",
+          "age": 28,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Thierno Barry",
+          "pos": "ST",
+          "age": 24,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Harrison Armstrong",
+          "pos": "CM",
+          "age": 19,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Hayden Hackney",
+          "pos": "CDM",
+          "age": 24,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Tyrique George",
+          "pos": "LW",
+          "age": 20,
+          "valueEUR": 28000000
+        },
+        {
+          "no": null,
+          "name": "Vitaliy Mykolenko",
+          "pos": "LB",
+          "age": 27,
+          "valueEUR": 27000000
+        },
+        {
+          "no": null,
+          "name": "Merlin Röhl",
+          "pos": "CM",
+          "age": 24,
+          "valueEUR": 22000000
+        },
+        {
+          "no": null,
+          "name": "Jack Grealish",
+          "pos": "LW",
+          "age": 31,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Brennan Johnson",
+          "pos": "RW",
+          "age": 25,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Jake O'Brien",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Tyler Dibling",
+          "pos": "RW",
+          "age": 20,
+          "valueEUR": 17000000
+        },
+        {
+          "no": null,
+          "name": "Jordan Pickford",
+          "pos": "GK",
+          "age": 32,
+          "valueEUR": 13000000
+        },
+        {
+          "no": null,
+          "name": "Charly Alcaraz",
+          "pos": "CM",
+          "age": 24,
+          "valueEUR": 13000000
+        },
+        {
+          "no": null,
+          "name": "Ainsley Maitland-Niles",
+          "pos": "RB",
+          "age": 29,
+          "valueEUR": 7000000
+        },
+        {
+          "no": null,
+          "name": "Christian Nørgaard",
+          "pos": "CDM",
+          "age": 32,
+          "valueEUR": 4000000
+        },
+        {
+          "no": null,
+          "name": "James Tarkowski",
+          "pos": "CB",
+          "age": 34,
+          "valueEUR": 4000000
+        },
+        {
+          "no": null,
+          "name": "Mark Travers",
+          "pos": "GK",
+          "age": 27,
+          "valueEUR": 3000000
+        },
+        {
+          "no": null,
+          "name": "Michael Keane",
+          "pos": "CB",
+          "age": 33,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "Braiden Graham",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": 1000000
+        },
+        {
+          "no": null,
+          "name": "Tom King",
+          "pos": "GK",
+          "age": 31,
+          "valueEUR": 100000
+        }
+      ]
+    },
+    {
+      "name": "Fulham",
+      "coach": "Álvaro Arbeloa",
+      "stadium": "Craven Cottage",
+      "totalValueEUR": 420800000,
+      "players": [
+        {
+          "no": null,
+          "name": "Josh King",
+          "pos": "CAM",
+          "age": 19,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Calvin Bassey",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Gonzalo García",
+          "pos": "ST",
+          "age": 22,
+          "valueEUR": 32000000
+        },
+        {
+          "no": null,
+          "name": "Shea Charles",
+          "pos": "CDM",
+          "age": 23,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Oscar Bobb",
+          "pos": "RW",
+          "age": 23,
+          "valueEUR": 28000000
+        },
+        {
+          "no": null,
+          "name": "Sander Berge",
+          "pos": "CDM",
+          "age": 28,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "David Affengruber",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Rodrigo Muniz",
+          "pos": "ST",
+          "age": 25,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Ryan Sessegnon",
+          "pos": "LB",
+          "age": 26,
+          "valueEUR": 22000000
+        },
+        {
+          "no": null,
+          "name": "Antonee Robinson",
+          "pos": "LB",
+          "age": 29,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Kevin",
+          "pos": "LW",
+          "age": 23,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Hugo Larsson",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Alex Iwobi",
+          "pos": "CDM",
+          "age": 30,
+          "valueEUR": 17000000
+        },
+        {
+          "no": null,
+          "name": "Joachim Andersen",
+          "pos": "CB",
+          "age": 30,
+          "valueEUR": 13000000
+        },
+        {
+          "no": null,
+          "name": "Emile Smith Rowe",
+          "pos": "CAM",
+          "age": 26,
+          "valueEUR": 13000000
+        },
+        {
+          "no": null,
+          "name": "César Palacios",
+          "pos": "CAM",
+          "age": 22,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Timothy Castagne",
+          "pos": "RB",
+          "age": 31,
+          "valueEUR": 7000000
+        },
+        {
+          "no": null,
+          "name": "Jorge Cuenca",
+          "pos": "CB",
+          "age": 27,
+          "valueEUR": 6000000
+        },
+        {
+          "no": null,
+          "name": "Bernd Leno",
+          "pos": "GK",
+          "age": 34,
+          "valueEUR": 4000000
+        },
+        {
+          "no": null,
+          "name": "Kenny Tete",
+          "pos": "RB",
+          "age": 31,
+          "valueEUR": 4000000
+        },
+        {
+          "no": null,
+          "name": "Manuel Ángel",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 4000000
+        },
+        {
+          "no": null,
+          "name": "Jonah Kusi-Asare",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": 4000000
+        },
+        {
+          "no": null,
+          "name": "Harrison Reed",
+          "pos": "CM",
+          "age": 31,
+          "valueEUR": 1000000
+        },
+        {
+          "no": null,
+          "name": "Benjamin Lecomte",
+          "pos": "GK",
+          "age": 35,
+          "valueEUR": 500000
+        },
+        {
+          "no": null,
+          "name": "Tom Cairney",
+          "pos": "CM",
+          "age": 35,
+          "valueEUR": 300000
+        },
+        {
+          "no": null,
+          "name": "Alex Borto",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "Hull City",
+      "coach": "Sergej Jakirović",
+      "stadium": "MKM Stadium",
+      "totalValueEUR": 315350000,
+      "players": [
+        {
+          "no": null,
+          "name": "Konstantinos Tzolakis",
+          "pos": "GK",
+          "age": 24,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Mohamed Belloumi",
+          "pos": "RW",
+          "age": 24,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Nobel Mendy",
+          "pos": "CB",
+          "age": 22,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Ryan Giles",
+          "pos": "LB",
+          "age": 26,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Christos Mouzakitis",
+          "pos": "CM",
+          "age": 19,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Lucas Herrington",
+          "pos": "CB",
+          "age": 19,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Mohamed-Ali Cho",
+          "pos": "RW",
+          "age": 22,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Tim Iroegbunam",
+          "pos": "CM",
+          "age": 23,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Brooke Norton-Cuffy",
+          "pos": "RB",
+          "age": 22,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Ilyas Ansah",
+          "pos": "ST",
+          "age": 22,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Robinio Vaz",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Regan Slater",
+          "pos": "CDM",
+          "age": 27,
+          "valueEUR": 13000000
+        },
+        {
+          "no": null,
+          "name": "Sorba Thomas",
+          "pos": "LW",
+          "age": 27,
+          "valueEUR": 12000000
+        },
+        {
+          "no": null,
+          "name": "Oli McBurnie",
+          "pos": "ST",
+          "age": 30,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Joe Gelhardt",
+          "pos": "ST",
+          "age": 24,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Lucas Gourna-Douath",
+          "pos": "CDM",
+          "age": 23,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Elliot Stroud",
+          "pos": "LW",
+          "age": 24,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Charlie Hughes",
+          "pos": "CB",
+          "age": 23,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Jens Hjertø-Dahl",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Hidemasa Morita",
+          "pos": "CM",
+          "age": 31,
+          "valueEUR": 4000000
+        },
+        {
+          "no": null,
+          "name": "Lewie Coyle",
+          "pos": "RB",
+          "age": 31,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "Matt Targett",
+          "pos": "LB",
+          "age": 31,
+          "valueEUR": 2000000
+        },
+        {
+          "no": null,
+          "name": "Darko Gyabi",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 2000000
+        },
+        {
+          "no": null,
+          "name": "John Egan",
+          "pos": "CB",
+          "age": 34,
+          "valueEUR": 1500000
+        },
+        {
+          "no": null,
+          "name": "Semi Ajayi",
+          "pos": "CB",
+          "age": 33,
+          "valueEUR": 1500000
+        },
+        {
+          "no": null,
+          "name": "Abdülkadir Ömür",
+          "pos": "RW",
+          "age": 27,
+          "valueEUR": 1500000
+        },
+        {
+          "no": null,
+          "name": "Óscar Zambrano",
+          "pos": "CDM",
+          "age": 22,
+          "valueEUR": 1500000
+        },
+        {
+          "no": null,
+          "name": "Jack Butland",
+          "pos": "GK",
+          "age": 33,
+          "valueEUR": 1200000
+        },
+        {
+          "no": null,
+          "name": "Paddy McNair",
+          "pos": "CB",
+          "age": 31,
+          "valueEUR": 1000000
+        },
+        {
+          "no": null,
+          "name": "Matt Crooks",
+          "pos": "CM",
+          "age": 32,
+          "valueEUR": 1000000
+        },
+        {
+          "no": null,
+          "name": "Eliot Matazo",
+          "pos": "CM",
+          "age": 24,
+          "valueEUR": 1000000
+        },
+        {
+          "no": null,
+          "name": "Kieran Dowell",
+          "pos": "CAM",
+          "age": 29,
+          "valueEUR": 500000
+        },
+        {
+          "no": null,
+          "name": "Dillon Phillips",
+          "pos": "GK",
+          "age": 31,
+          "valueEUR": 150000
+        }
+      ]
+    },
+    {
+      "name": "Ipswich Town",
+      "coach": "Gary O'Neil",
+      "stadium": "Portman Road",
+      "totalValueEUR": 358350000,
+      "players": [
+        {
+          "no": null,
+          "name": "Julio Enciso",
+          "pos": "CAM",
+          "age": 22,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "Exequiel Palacios",
+          "pos": "CM",
+          "age": 28,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Leif Davis",
+          "pos": "LB",
+          "age": 26,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Emersonn",
+          "pos": "ST",
+          "age": 22,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Dara O'Shea",
+          "pos": "CB",
+          "age": 27,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Jack Clarke",
+          "pos": "LW",
+          "age": 26,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Abdul Fatawu",
+          "pos": "RW",
+          "age": 22,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Jaden Philogene",
+          "pos": "LW",
+          "age": 24,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Abdoul Ouattara",
+          "pos": "RB",
+          "age": 21,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Jacob Greaves",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 17000000
+        },
+        {
+          "no": null,
+          "name": "Florentino",
+          "pos": "CDM",
+          "age": 27,
+          "valueEUR": 16000000
+        },
+        {
+          "no": null,
+          "name": "Zian Flemming",
+          "pos": "ST",
+          "age": 28,
+          "valueEUR": 16000000
+        },
+        {
+          "no": null,
+          "name": "Sindre Walle Egeli",
+          "pos": "RW",
+          "age": 20,
+          "valueEUR": 13000000
+        },
+        {
+          "no": null,
+          "name": "Marcelino Núñez",
+          "pos": "CM",
+          "age": 26,
+          "valueEUR": 12000000
+        },
+        {
+          "no": null,
+          "name": "Issa Diop",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Kjell Scherpen",
+          "pos": "GK",
+          "age": 26,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Anis Mehmeti",
+          "pos": "CAM",
+          "age": 25,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Saša Lukić",
+          "pos": "CM",
+          "age": 30,
+          "valueEUR": 9000000
+        },
+        {
+          "no": null,
+          "name": "Azor Matusiwa",
+          "pos": "CDM",
+          "age": 28,
+          "valueEUR": 9000000
+        },
+        {
+          "no": null,
+          "name": "Daizen Maeda",
+          "pos": "LW",
+          "age": 29,
+          "valueEUR": 9000000
+        },
+        {
+          "no": null,
+          "name": "Kasey McAteer",
+          "pos": "RW",
+          "age": 25,
+          "valueEUR": 8000000
+        },
+        {
+          "no": null,
+          "name": "Chuba Akpom",
+          "pos": "ST",
+          "age": 31,
+          "valueEUR": 3500000
+        },
+        {
+          "no": null,
+          "name": "Christian Walton",
+          "pos": "GK",
+          "age": 31,
+          "valueEUR": 3000000
+        },
+        {
+          "no": null,
+          "name": "Cédric Kipré",
+          "pos": "CB",
+          "age": 30,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "Darnell Furlong",
+          "pos": "RB",
+          "age": 31,
+          "valueEUR": 2000000
+        },
+        {
+          "no": null,
+          "name": "Jack Taylor",
+          "pos": "CM",
+          "age": 28,
+          "valueEUR": 1500000
+        },
+        {
+          "no": null,
+          "name": "Alex Palmer",
+          "pos": "GK",
+          "age": 30,
+          "valueEUR": 800000
+        },
+        {
+          "no": null,
+          "name": "David Button",
+          "pos": "GK",
+          "age": 37,
+          "valueEUR": 50000
+        }
+      ]
+    },
+    {
+      "name": "Leeds United",
+      "coach": "Daniel Farke",
+      "stadium": "Elland Road",
+      "totalValueEUR": 468550000,
+      "players": [
+        {
+          "no": null,
+          "name": "Tarik Muharemović",
+          "pos": "CB",
+          "age": 23,
+          "valueEUR": 55000000
+        },
+        {
+          "no": null,
+          "name": "Noah Okafor",
+          "pos": "LW",
+          "age": 26,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Ethan Ampadu",
+          "pos": "CDM",
+          "age": 26,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "James Trafford",
+          "pos": "GK",
+          "age": 24,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Anton Stach",
+          "pos": "CDM",
+          "age": 28,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Gabriel Gudmundsson",
+          "pos": "LB",
+          "age": 27,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Dominic Calvert-Lewin",
+          "pos": "ST",
+          "age": 29,
+          "valueEUR": 27000000
+        },
+        {
+          "no": null,
+          "name": "Jean-Mattéo Bahoya",
+          "pos": "LW",
+          "age": 21,
+          "valueEUR": 22000000
+        },
+        {
+          "no": null,
+          "name": "Brenden Aaronson",
+          "pos": "CAM",
+          "age": 26,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "James Justin",
+          "pos": "RB",
+          "age": 28,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Harry Wilson",
+          "pos": "RW",
+          "age": 29,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Joe Rodon",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Jaka Bijol",
+          "pos": "CB",
+          "age": 27,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Jayden Bogle",
+          "pos": "RB",
+          "age": 26,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Ao Tanaka",
+          "pos": "CM",
+          "age": 28,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Sean Longstaff",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 12000000
+        },
+        {
+          "no": null,
+          "name": "Nico Elvedi",
+          "pos": "CB",
+          "age": 30,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Daniel James",
+          "pos": "RW",
+          "age": 29,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Ilia Gruev",
+          "pos": "CDM",
+          "age": 26,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Melvin Bard",
+          "pos": "LB",
+          "age": 26,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Mateo Joseph",
+          "pos": "ST",
+          "age": 23,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "Alex Cairns",
+          "pos": "GK",
+          "age": 33,
+          "valueEUR": 50000
+        }
+      ]
+    },
+    {
+      "name": "Liverpool",
+      "coach": "Andoni Iraola",
+      "stadium": "Anfield",
+      "totalValueEUR": 1128700000,
+      "players": [
+        {
+          "no": null,
+          "name": "Dominik Szoboszlai",
+          "pos": "CM",
+          "age": 26,
+          "valueEUR": 100000000
+        },
+        {
+          "no": null,
+          "name": "Florian Wirtz",
+          "pos": "CAM",
+          "age": 23,
+          "valueEUR": 100000000
+        },
+        {
+          "no": null,
+          "name": "Bradley Barcola",
+          "pos": "LW",
+          "age": 24,
+          "valueEUR": 100000000
+        },
+        {
+          "no": null,
+          "name": "Alexander Isak",
+          "pos": "ST",
+          "age": 27,
+          "valueEUR": 90000000
+        },
+        {
+          "no": null,
+          "name": "Cody Gakpo",
+          "pos": "LW",
+          "age": 27,
+          "valueEUR": 75000000
+        },
+        {
+          "no": null,
+          "name": "Ryan Gravenberch",
+          "pos": "CDM",
+          "age": 24,
+          "valueEUR": 75000000
+        },
+        {
+          "no": null,
+          "name": "Hugo Ekitiké",
+          "pos": "ST",
+          "age": 24,
+          "valueEUR": 75000000
+        },
+        {
+          "no": null,
+          "name": "Jérémy Jacquet",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": 75000000
+        },
+        {
+          "no": null,
+          "name": "Rio Ngumoha",
+          "pos": "LW",
+          "age": 18,
+          "valueEUR": 75000000
+        },
+        {
+          "no": null,
+          "name": "Alexis Mac Allister",
+          "pos": "CM",
+          "age": 27,
+          "valueEUR": 70000000
+        },
+        {
+          "no": null,
+          "name": "Víctor Muñoz",
+          "pos": "LW",
+          "age": 23,
+          "valueEUR": 45000000
+        },
+        {
+          "no": null,
+          "name": "Ronald Araújo",
+          "pos": "CB",
+          "age": 27,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "Milos Kerkez",
+          "pos": "LB",
+          "age": 23,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "Jeremie Frimpong",
+          "pos": "RB",
+          "age": 26,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Giorgi Mamardashvili",
+          "pos": "GK",
+          "age": 26,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Giovanni Leoni",
+          "pos": "CB",
+          "age": 19,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Conor Bradley",
+          "pos": "RB",
+          "age": 23,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Trey Nyoni",
+          "pos": "CM",
+          "age": 19,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Alisson",
+          "pos": "GK",
+          "age": 34,
+          "valueEUR": 12000000
+        },
+        {
+          "no": null,
+          "name": "Virgil van Dijk",
+          "pos": "CB",
+          "age": 35,
+          "valueEUR": 12000000
+        },
+        {
+          "no": null,
+          "name": "Joe Gomez",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Federico Chiesa",
+          "pos": "RW",
+          "age": 29,
+          "valueEUR": 8000000
+        },
+        {
+          "no": null,
+          "name": "Lewis Koumas",
+          "pos": "ST",
+          "age": 21,
+          "valueEUR": 8000000
+        },
+        {
+          "no": null,
+          "name": "Vítězslav Jaroš",
+          "pos": "GK",
+          "age": 25,
+          "valueEUR": 4000000
+        },
+        {
+          "no": null,
+          "name": "Konstantinos Tsimikas",
+          "pos": "LB",
+          "age": 30,
+          "valueEUR": 3500000
+        },
+        {
+          "no": null,
+          "name": "Freddie Woodman",
+          "pos": "GK",
+          "age": 29,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "Wataru Endo",
+          "pos": "CDM",
+          "age": 33,
+          "valueEUR": 2000000
+        },
+        {
+          "no": null,
+          "name": "James McConnell",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 1500000
+        },
+        {
+          "no": null,
+          "name": "Luke Chambers",
+          "pos": "LB",
+          "age": 22,
+          "valueEUR": 1000000
+        },
+        {
+          "no": null,
+          "name": "Jayden Danns",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": 800000
+        },
+        {
+          "no": null,
+          "name": "Harvey Davies",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": 400000
+        }
+      ]
+    },
+    {
+      "name": "Manchester City",
+      "coach": "Enzo Maresca",
+      "stadium": "Etihad Stadium",
+      "totalValueEUR": 1481200000,
+      "players": [
+        {
+          "no": null,
+          "name": "Erling Haaland",
+          "pos": "ST",
+          "age": 26,
+          "valueEUR": 220000000
+        },
+        {
+          "no": null,
+          "name": "Elliot Anderson",
+          "pos": "CDM",
+          "age": 24,
+          "valueEUR": 120000000
+        },
+        {
+          "no": null,
+          "name": "Enzo Fernández",
+          "pos": "CM",
+          "age": 25,
+          "valueEUR": 120000000
+        },
+        {
+          "no": null,
+          "name": "Rayan Cherki",
+          "pos": "CAM",
+          "age": 23,
+          "valueEUR": 110000000
+        },
+        {
+          "no": null,
+          "name": "Ayyoub Bouaddi",
+          "pos": "CDM",
+          "age": 19,
+          "valueEUR": 90000000
+        },
+        {
+          "no": null,
+          "name": "Antoine Semenyo",
+          "pos": "RW",
+          "age": 26,
+          "valueEUR": 80000000
+        },
+        {
+          "no": null,
+          "name": "Joško Gvardiol",
+          "pos": "LB",
+          "age": 24,
+          "valueEUR": 75000000
+        },
+        {
+          "no": null,
+          "name": "Jérémy Doku",
+          "pos": "LW",
+          "age": 24,
+          "valueEUR": 75000000
+        },
+        {
+          "no": null,
+          "name": "Marc Guéhi",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 70000000
+        },
+        {
+          "no": null,
+          "name": "Iliman Ndiaye",
+          "pos": "LW",
+          "age": 26,
+          "valueEUR": 65000000
+        },
+        {
+          "no": null,
+          "name": "Nico O'Reilly",
+          "pos": "LB",
+          "age": 21,
+          "valueEUR": 65000000
+        },
+        {
+          "no": null,
+          "name": "Phil Foden",
+          "pos": "CAM",
+          "age": 26,
+          "valueEUR": 60000000
+        },
+        {
+          "no": null,
+          "name": "Abdukodir Khusanov",
+          "pos": "CB",
+          "age": 22,
+          "valueEUR": 60000000
+        },
+        {
+          "no": null,
+          "name": "Rúben Dias",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 45000000
+        },
+        {
+          "no": null,
+          "name": "Gianluigi Donnarumma",
+          "pos": "GK",
+          "age": 27,
+          "valueEUR": 45000000
+        },
+        {
+          "no": null,
+          "name": "Matheus Nunes",
+          "pos": "RB",
+          "age": 28,
+          "valueEUR": 45000000
+        },
+        {
+          "no": null,
+          "name": "Rayan Aït-Nouri",
+          "pos": "LB",
+          "age": 25,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Vitor Reis",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Allan",
+          "pos": "RW",
+          "age": 22,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Rico Lewis",
+          "pos": "RB",
+          "age": 22,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Mateo Kovacic",
+          "pos": "CM",
+          "age": 32,
+          "valueEUR": 8000000
+        },
+        {
+          "no": null,
+          "name": "Ryan McAidoo",
+          "pos": "RW",
+          "age": 18,
+          "valueEUR": 8000000
+        },
+        {
+          "no": null,
+          "name": "Gerónimo Rulli",
+          "pos": "GK",
+          "age": 34,
+          "valueEUR": 5000000
+        },
+        {
+          "no": null,
+          "name": "Marcus Bettinelli",
+          "pos": "GK",
+          "age": 34,
+          "valueEUR": 200000
+        }
+      ]
+    },
+    {
+      "name": "Manchester United",
+      "coach": "Mauricio Pochettino",
+      "stadium": "Old Trafford",
+      "totalValueEUR": 834775000,
+      "players": [
+        {
+          "no": null,
+          "name": "Matheus Cunha",
+          "pos": "LW",
+          "age": 27,
+          "valueEUR": 75000000
+        },
+        {
+          "no": null,
+          "name": "Kobbie Mainoo",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 70000000
+        },
+        {
+          "no": null,
+          "name": "Bryan Mbeumo",
+          "pos": "RW",
+          "age": 27,
+          "valueEUR": 65000000
+        },
+        {
+          "no": null,
+          "name": "Benjamin Šeško",
+          "pos": "ST",
+          "age": 23,
+          "valueEUR": 65000000
+        },
+        {
+          "no": null,
+          "name": "Carlos Baleba",
+          "pos": "CDM",
+          "age": 22,
+          "valueEUR": 60000000
+        },
+        {
+          "no": null,
+          "name": "Andrey Santos",
+          "pos": "CDM",
+          "age": 22,
+          "valueEUR": 45000000
+        },
+        {
+          "no": null,
+          "name": "Amad Diallo",
+          "pos": "RW",
+          "age": 24,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Leny Yoro",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Youri Tielemans",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "Lisandro Martínez",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "Senne Lammens",
+          "pos": "GK",
+          "age": 24,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "Patrick Dorgu",
+          "pos": "LW",
+          "age": 22,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "Bruno Fernandes",
+          "pos": "CAM",
+          "age": 32,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Marcus Rashford",
+          "pos": "LW",
+          "age": 29,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Matthijs de Ligt",
+          "pos": "CB",
+          "age": 27,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Diogo Dalot",
+          "pos": "RB",
+          "age": 27,
+          "valueEUR": 23000000
+        },
+        {
+          "no": null,
+          "name": "Ayden Heaven",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": 22000000
+        },
+        {
+          "no": null,
+          "name": "Mason Mount",
+          "pos": "CAM",
+          "age": 27,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Manuel Ugarte",
+          "pos": "CDM",
+          "age": 25,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Joshua Zirkzee",
+          "pos": "ST",
+          "age": 25,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Noussair Mazraoui",
+          "pos": "RB",
+          "age": 29,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Shea Lacey",
+          "pos": "RW",
+          "age": 19,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Luke Shaw",
+          "pos": "LB",
+          "age": 31,
+          "valueEUR": 8000000
+        },
+        {
+          "no": null,
+          "name": "Harry Maguire",
+          "pos": "CB",
+          "age": 33,
+          "valueEUR": 6000000
+        },
+        {
+          "no": null,
+          "name": "Harry Amass",
+          "pos": "LB",
+          "age": 19,
+          "valueEUR": 5000000
+        },
+        {
+          "no": null,
+          "name": "Tyler Fletcher",
+          "pos": "CM",
+          "age": 19,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "Karl Darlow",
+          "pos": "GK",
+          "age": 36,
+          "valueEUR": 200000
+        },
+        {
+          "no": null,
+          "name": "Tom Heaton",
+          "pos": "GK",
+          "age": 40,
+          "valueEUR": 75000
+        },
+        {
+          "no": null,
+          "name": "Dermot Mee",
+          "pos": "GK",
+          "age": 24,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "Newcastle United",
+      "coach": "Matthias Jaissle",
+      "stadium": "St. James' Park",
+      "totalValueEUR": 681100000,
+      "players": [
+        {
+          "no": null,
+          "name": "Lewis Hall",
+          "pos": "LB",
+          "age": 22,
+          "valueEUR": 65000000
+        },
+        {
+          "no": null,
+          "name": "Nico González",
+          "pos": "CDM",
+          "age": 24,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Malick Thiaw",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Matias Fernandez-Pardo",
+          "pos": "ST",
+          "age": 21,
+          "valueEUR": 45000000
+        },
+        {
+          "no": null,
+          "name": "Tino Livramento",
+          "pos": "RB",
+          "age": 24,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Bazoumana Touré",
+          "pos": "LW",
+          "age": 20,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Harvey Barnes",
+          "pos": "LW",
+          "age": 29,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "Lewis Miley",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "Amar Dedić",
+          "pos": "RB",
+          "age": 24,
+          "valueEUR": 32000000
+        },
+        {
+          "no": null,
+          "name": "William Osula",
+          "pos": "ST",
+          "age": 23,
+          "valueEUR": 32000000
+        },
+        {
+          "no": null,
+          "name": "Sven Botman",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Jacob Ramsey",
+          "pos": "CM",
+          "age": 25,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Anthony Elanga",
+          "pos": "RW",
+          "age": 24,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Lukáš Horníček",
+          "pos": "GK",
+          "age": 24,
+          "valueEUR": 27000000
+        },
+        {
+          "no": null,
+          "name": "Sean Steur",
+          "pos": "CM",
+          "age": 18,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Aladji Bamba",
+          "pos": "CDM",
+          "age": 20,
+          "valueEUR": 22000000
+        },
+        {
+          "no": null,
+          "name": "Joelinton",
+          "pos": "CM",
+          "age": 30,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Joe Willock",
+          "pos": "CM",
+          "age": 27,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Yoane Wissa",
+          "pos": "ST",
+          "age": 30,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Ewen Jaouen",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Jacob Murphy",
+          "pos": "RW",
+          "age": 31,
+          "valueEUR": 8000000
+        },
+        {
+          "no": null,
+          "name": "Dan Burn",
+          "pos": "CB",
+          "age": 34,
+          "valueEUR": 3500000
+        },
+        {
+          "no": null,
+          "name": "Nick Pope",
+          "pos": "GK",
+          "age": 34,
+          "valueEUR": 3000000
+        },
+        {
+          "no": null,
+          "name": "Fabian Schär",
+          "pos": "CB",
+          "age": 34,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "Mark Gillespie",
+          "pos": "GK",
+          "age": 34,
+          "valueEUR": 100000
+        }
+      ]
+    },
+    {
+      "name": "Nottingham Forest",
+      "coach": "Oliver Glasner",
+      "stadium": "City Ground",
+      "totalValueEUR": 552800000,
+      "players": [
+        {
+          "no": null,
+          "name": "Morgan Gibbs-White",
+          "pos": "CAM",
+          "age": 26,
+          "valueEUR": 80000000
+        },
+        {
+          "no": null,
+          "name": "Murillo",
+          "pos": "CB",
+          "age": 24,
+          "valueEUR": 55000000
+        },
+        {
+          "no": null,
+          "name": "Liam Delap",
+          "pos": "ST",
+          "age": 23,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Ousmane Diomande",
+          "pos": "CB",
+          "age": 23,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Dan Ndoye",
+          "pos": "RW",
+          "age": 26,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "Neco Williams",
+          "pos": "LB",
+          "age": 25,
+          "valueEUR": 35000000
+        },
+        {
+          "no": null,
+          "name": "James McAtee",
+          "pos": "CM",
+          "age": 24,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Nikola Milenković",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 28000000
+        },
+        {
+          "no": null,
+          "name": "Igor Jesus",
+          "pos": "ST",
+          "age": 25,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Jair Cunha",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Callum Hudson-Odoi",
+          "pos": "LW",
+          "age": 26,
+          "valueEUR": 22000000
+        },
+        {
+          "no": null,
+          "name": "Daniel Muñoz",
+          "pos": "RB",
+          "age": 30,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Xaver Schlager",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Ola Aina",
+          "pos": "RB",
+          "age": 30,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Ibrahim Sangaré",
+          "pos": "CDM",
+          "age": 29,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Arnaud Kalimuendo",
+          "pos": "ST",
+          "age": 24,
+          "valueEUR": 17000000
+        },
+        {
+          "no": null,
+          "name": "Nicolò Savona",
+          "pos": "RB",
+          "age": 23,
+          "valueEUR": 13000000
+        },
+        {
+          "no": null,
+          "name": "Nicolás Domínguez",
+          "pos": "CM",
+          "age": 28,
+          "valueEUR": 11000000
+        },
+        {
+          "no": null,
+          "name": "Luca Netz",
+          "pos": "LB",
+          "age": 23,
+          "valueEUR": 8000000
+        },
+        {
+          "no": null,
+          "name": "Ryan Yates",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 6000000
+        },
+        {
+          "no": null,
+          "name": "Matz Sels",
+          "pos": "GK",
+          "age": 34,
+          "valueEUR": 3000000
+        },
+        {
+          "no": null,
+          "name": "Chris Wood",
+          "pos": "ST",
+          "age": 35,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "John Victor",
+          "pos": "GK",
+          "age": 30,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "Steven Benda",
+          "pos": "GK",
+          "age": 28,
+          "valueEUR": 800000
+        }
+      ]
+    },
+    {
+      "name": "Sunderland",
+      "coach": "Régis Le Bris",
+      "stadium": "Stadium of Light",
+      "totalValueEUR": 470775000,
+      "players": [
+        {
+          "no": null,
+          "name": "Brian Brobbey",
+          "pos": "ST",
+          "age": 24,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Noah Sadiki",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Enzo Le Fée",
+          "pos": "CM",
+          "age": 26,
+          "valueEUR": 32000000
+        },
+        {
+          "no": null,
+          "name": "Habib Diarra",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 32000000
+        },
+        {
+          "no": null,
+          "name": "Robin Roefs",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Malick Fofana",
+          "pos": "LW",
+          "age": 21,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Trai Hume",
+          "pos": "RB",
+          "age": 24,
+          "valueEUR": 28000000
+        },
+        {
+          "no": null,
+          "name": "Dan Ballard",
+          "pos": "CB",
+          "age": 27,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Chemsdine Talbi",
+          "pos": "RW",
+          "age": 21,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Chris Rigg",
+          "pos": "CAM",
+          "age": 19,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Dayann Méthalie",
+          "pos": "LB",
+          "age": 20,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Kevin Danso",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Nilson Angulo",
+          "pos": "LW",
+          "age": 23,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Nordi Mukiele",
+          "pos": "RB",
+          "age": 29,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Wilson Isidor",
+          "pos": "ST",
+          "age": 26,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Jules Ahoka",
+          "pos": "CDM",
+          "age": 20,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Omar Alderete",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 9000000
+        },
+        {
+          "no": null,
+          "name": "Granit Xhaka",
+          "pos": "CDM",
+          "age": 34,
+          "valueEUR": 8000000
+        },
+        {
+          "no": null,
+          "name": "Reinildo Mandava",
+          "pos": "LB",
+          "age": 32,
+          "valueEUR": 4000000
+        },
+        {
+          "no": null,
+          "name": "Romaine Mundle",
+          "pos": "LW",
+          "age": 23,
+          "valueEUR": 4000000
+        },
+        {
+          "no": null,
+          "name": "Timur Tuterov",
+          "pos": "LW",
+          "age": 21,
+          "valueEUR": 4000000
+        },
+        {
+          "no": null,
+          "name": "Melker Ellborg",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": 3000000
+        },
+        {
+          "no": null,
+          "name": "Jocelin Ta Bi",
+          "pos": "RW",
+          "age": 21,
+          "valueEUR": 3000000
+        },
+        {
+          "no": null,
+          "name": "Alan Browne",
+          "pos": "CM",
+          "age": 31,
+          "valueEUR": 1000000
+        },
+        {
+          "no": null,
+          "name": "Luke O'Nien",
+          "pos": "CB",
+          "age": 32,
+          "valueEUR": 1000000
+        },
+        {
+          "no": null,
+          "name": "Aji Alese",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 700000
+        },
+        {
+          "no": null,
+          "name": "Simon Moore",
+          "pos": "GK",
+          "age": 36,
+          "valueEUR": 75000
+        }
+      ]
+    },
+    {
+      "name": "Tottenham Hotspur",
+      "coach": "Roberto De Zerbi",
+      "stadium": "Tottenham Hotspur Stadium",
+      "totalValueEUR": 850900000,
+      "players": [
+        {
+          "no": null,
+          "name": "Sandro Tonali",
+          "pos": "CDM",
+          "age": 26,
+          "valueEUR": 90000000
+        },
+        {
+          "no": null,
+          "name": "Mateus Fernandes",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 70000000
+        },
+        {
+          "no": null,
+          "name": "Jan Paul van Hecke",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 60000000
+        },
+        {
+          "no": null,
+          "name": "Micky van de Ven",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 55000000
+        },
+        {
+          "no": null,
+          "name": "Omar Marmoush",
+          "pos": "ST",
+          "age": 27,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Pedro Porro",
+          "pos": "RB",
+          "age": 27,
+          "valueEUR": 50000000
+        },
+        {
+          "no": null,
+          "name": "Mohammed Kudus",
+          "pos": "RW",
+          "age": 26,
+          "valueEUR": 45000000
+        },
+        {
+          "no": null,
+          "name": "Xavi Simons",
+          "pos": "CAM",
+          "age": 23,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Sávio",
+          "pos": "LW",
+          "age": 22,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Lucas Bergvall",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Archie Gray",
+          "pos": "RB",
+          "age": 20,
+          "valueEUR": 40000000
+        },
+        {
+          "no": null,
+          "name": "Conor Gallagher",
+          "pos": "CM",
+          "age": 26,
+          "valueEUR": 30000000
+        },
+        {
+          "no": null,
+          "name": "Antonín Kinský",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": 27000000
+        },
+        {
+          "no": null,
+          "name": "Dominic Solanke",
+          "pos": "ST",
+          "age": 29,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Luca Williams-Barnett",
+          "pos": "CAM",
+          "age": 18,
+          "valueEUR": 25000000
+        },
+        {
+          "no": null,
+          "name": "Destiny Udogie",
+          "pos": "LB",
+          "age": 24,
+          "valueEUR": 23000000
+        },
+        {
+          "no": null,
+          "name": "Mathys Tel",
+          "pos": "LW",
+          "age": 21,
+          "valueEUR": 20000000
+        },
+        {
+          "no": null,
+          "name": "Marcos Senesi",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "Wilson Odobert",
+          "pos": "LW",
+          "age": 22,
+          "valueEUR": 18000000
+        },
+        {
+          "no": null,
+          "name": "James Maddison",
+          "pos": "CAM",
+          "age": 30,
+          "valueEUR": 17000000
+        },
+        {
+          "no": null,
+          "name": "Rodrigo Bentancur",
+          "pos": "CDM",
+          "age": 29,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Dejan Kulusevski",
+          "pos": "CAM",
+          "age": 26,
+          "valueEUR": 13000000
+        },
+        {
+          "no": null,
+          "name": "Tosin Adarabioyo",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Richarlison",
+          "pos": "ST",
+          "age": 29,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Mykhaylo Mudryk",
+          "pos": "LW",
+          "age": 25,
+          "valueEUR": 10000000
+        },
+        {
+          "no": null,
+          "name": "Andrew Robertson",
+          "pos": "LB",
+          "age": 32,
+          "valueEUR": 6000000
+        },
+        {
+          "no": null,
+          "name": "Ben Davies",
+          "pos": "CB",
+          "age": 33,
+          "valueEUR": 3000000
+        },
+        {
+          "no": null,
+          "name": "Brandon Austin",
+          "pos": "GK",
+          "age": 27,
+          "valueEUR": 500000
+        },
+        {
+          "no": null,
+          "name": "Martin Dúbravka",
+          "pos": "GK",
+          "age": 37,
+          "valueEUR": 400000
+        }
+      ]
+    }
+  ]
+}

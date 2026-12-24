@@ -1,0 +1,3103 @@
+{
+  "season": "2026/27",
+  "league": "TFF 2. Lig - Kırmızı Grup",
+  "updatedAt": "2026-12-19",
+  "sourceNote": "sporindex.com (2026-11-13 anlık görüntüsü) ve güncel Kasım-Aralık 2026 TFF/basın doğrulamaları",
+  "clubCount": 18,
+  "playerCount": 421,
+  "clubs": [
+    {
+      "name": "52 Orduspor FK",
+      "coach": "Onur Günal",
+      "stadium": "Yeni Ordu Stadyumu",
+      "totalValueEUR": 1640000,
+      "players": [
+        {
+          "no": 1,
+          "name": "Taha Tosun",
+          "pos": "GK",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 77,
+          "name": "Kıvanç Küçükkarış",
+          "pos": "GK",
+          "age": 32,
+          "valueEUR": 10000
+        },
+        {
+          "no": 5,
+          "name": "İsmail Güner",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 25000
+        },
+        {
+          "no": 6,
+          "name": "Serhat Kot",
+          "pos": "LB",
+          "age": 29,
+          "valueEUR": 150000
+        },
+        {
+          "no": 19,
+          "name": "Enes Işık",
+          "pos": "LB",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 23,
+          "name": "Sezer Yıldırım",
+          "pos": "CB",
+          "age": 30,
+          "valueEUR": 100000
+        },
+        {
+          "no": 24,
+          "name": "Batuhan Tur",
+          "pos": "RB",
+          "age": 34,
+          "valueEUR": 10000
+        },
+        {
+          "no": 28,
+          "name": "Burak Sefa Kavraz",
+          "pos": "RB",
+          "age": 21,
+          "valueEUR": 50000
+        },
+        {
+          "no": 99,
+          "name": "Burak Kavlak",
+          "pos": "CB",
+          "age": 30,
+          "valueEUR": 150000
+        },
+        {
+          "no": 8,
+          "name": "Alper Karaman",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 200000
+        },
+        {
+          "no": 27,
+          "name": "Kazım Kahya",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 150000
+        },
+        {
+          "no": 30,
+          "name": "Erkan Eyibil",
+          "pos": "CAM",
+          "age": 25,
+          "valueEUR": 150000
+        },
+        {
+          "no": 33,
+          "name": "Yağızcan Erdem",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 25000
+        },
+        {
+          "no": 52,
+          "name": "Umut Can Kırılmaz",
+          "pos": "CDM",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 66,
+          "name": "Mehmet Kurt",
+          "pos": "CDM",
+          "age": 30,
+          "valueEUR": 100000
+        },
+        {
+          "no": 88,
+          "name": "Mehmet Ablay",
+          "pos": "CDM",
+          "age": 23,
+          "valueEUR": 10000
+        },
+        {
+          "no": 7,
+          "name": "Harun Kavaklıdere",
+          "pos": "LW",
+          "age": 28,
+          "valueEUR": 200000
+        },
+        {
+          "no": 9,
+          "name": "Mücahit Can Akçay",
+          "pos": "ST",
+          "age": 28,
+          "valueEUR": 150000
+        },
+        {
+          "no": 10,
+          "name": "İbrahim Yılmaz",
+          "pos": "ST",
+          "age": 32,
+          "valueEUR": null
+        },
+        {
+          "no": 11,
+          "name": "Suat Kaya",
+          "pos": "RW",
+          "age": 27,
+          "valueEUR": 100000
+        },
+        {
+          "no": 17,
+          "name": "Taha Osman Özmert",
+          "pos": "LW",
+          "age": 20,
+          "valueEUR": 10000
+        },
+        {
+          "no": 22,
+          "name": "Alim Harlak",
+          "pos": "LW",
+          "age": 30,
+          "valueEUR": 25000
+        }
+      ]
+    },
+    {
+      "name": "Beyoğlu Yeni Çarşı FK",
+      "coach": "Efe İnanç",
+      "stadium": "Bayrampaşa Çetin Emeç Stadyumu",
+      "totalValueEUR": 2040000,
+      "players": [
+        {
+          "no": 1,
+          "name": "Beytullah Buğra İpek",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": 100000
+        },
+        {
+          "no": 47,
+          "name": "Muhammed Fatih Yeniay",
+          "pos": "GK",
+          "age": 19,
+          "valueEUR": 10000
+        },
+        {
+          "no": 99,
+          "name": "Burak Diker",
+          "pos": "GK",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 2,
+          "name": "Emir Terzi",
+          "pos": "RB",
+          "age": 25,
+          "valueEUR": 150000
+        },
+        {
+          "no": 25,
+          "name": "Taha Aydınlı",
+          "pos": "LB",
+          "age": 23,
+          "valueEUR": 100000
+        },
+        {
+          "no": 27,
+          "name": "Miraç Altınçayır",
+          "pos": "RB",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 34,
+          "name": "Yağız Dilek",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": 100000
+        },
+        {
+          "no": 37,
+          "name": "Emircan Alturan",
+          "pos": "LB",
+          "age": 21,
+          "valueEUR": 10000
+        },
+        {
+          "no": 50,
+          "name": "Ali Keten",
+          "pos": "CB",
+          "age": 30,
+          "valueEUR": 100000
+        },
+        {
+          "no": 63,
+          "name": "Murat Arda Ayhan",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": 100000
+        },
+        {
+          "no": 67,
+          "name": "Recep Efe Koçak",
+          "pos": "CB",
+          "age": 22,
+          "valueEUR": 50000
+        },
+        {
+          "no": null,
+          "name": "Enes Gürbüz",
+          "pos": null,
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Onurcan Uyanık",
+          "pos": null,
+          "age": 17,
+          "valueEUR": null
+        },
+        {
+          "no": 8,
+          "name": "Göktan Işılak",
+          "pos": "CM",
+          "age": 24,
+          "valueEUR": 150000
+        },
+        {
+          "no": 10,
+          "name": "Ahmet Çakmak",
+          "pos": "CAM",
+          "age": 27,
+          "valueEUR": 10000
+        },
+        {
+          "no": 14,
+          "name": "Alhan Kurtoğlu",
+          "pos": "CM",
+          "age": 23,
+          "valueEUR": 150000
+        },
+        {
+          "no": 22,
+          "name": "Erdem Dikbasan",
+          "pos": "CDM",
+          "age": 25,
+          "valueEUR": 200000
+        },
+        {
+          "no": 24,
+          "name": "Eren Büyükbaş",
+          "pos": "CM",
+          "age": 19,
+          "valueEUR": 25000
+        },
+        {
+          "no": 35,
+          "name": "Mehmet Soyarslan",
+          "pos": "CDM",
+          "age": 26,
+          "valueEUR": null
+        },
+        {
+          "no": 56,
+          "name": "Mustafa Kaçan",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": 150000
+        },
+        {
+          "no": null,
+          "name": "Emirhan Şuözer",
+          "pos": "CAM",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Kayra Fırat Sevinç",
+          "pos": null,
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 7,
+          "name": "Fatih Bektaş",
+          "pos": "RW",
+          "age": 26,
+          "valueEUR": null
+        },
+        {
+          "no": 9,
+          "name": "Mustafa Özköroğlu",
+          "pos": "RW",
+          "age": 23,
+          "valueEUR": 150000
+        },
+        {
+          "no": 11,
+          "name": "Emre Eren",
+          "pos": "RW",
+          "age": 24,
+          "valueEUR": 200000
+        },
+        {
+          "no": 17,
+          "name": "Arda Uzun",
+          "pos": "ST",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 74,
+          "name": "Alperen Yılmaz",
+          "pos": "RW",
+          "age": 17,
+          "valueEUR": 100000
+        },
+        {
+          "no": 77,
+          "name": "Emre Burgaz",
+          "pos": "ST",
+          "age": 22,
+          "valueEUR": 25000
+        },
+        {
+          "no": 82,
+          "name": "Emre Can Yesilöz",
+          "pos": "LW",
+          "age": 23,
+          "valueEUR": 100000
+        },
+        {
+          "no": 91,
+          "name": "Berke Demircan",
+          "pos": "ST",
+          "age": 23,
+          "valueEUR": 10000
+        },
+        {
+          "no": 97,
+          "name": "Yusuf Can Calayır",
+          "pos": "LW",
+          "age": 20,
+          "valueEUR": 50000
+        }
+      ]
+    },
+    {
+      "name": "24 Erzincanspor",
+      "coach": "Mustafa Sarıgül",
+      "stadium": "13 Şubat Şehir Stadı",
+      "totalValueEUR": 2430000,
+      "players": [
+        {
+          "no": 16,
+          "name": "Talha Yakın",
+          "pos": "GK",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 41,
+          "name": "İsmet Yumakoğulları",
+          "pos": "GK",
+          "age": 31,
+          "valueEUR": 100000
+        },
+        {
+          "no": 3,
+          "name": "Baran Can",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": 75000
+        },
+        {
+          "no": 4,
+          "name": "Mert Çetin",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 150000
+        },
+        {
+          "no": 5,
+          "name": "Sakıb Aytaç",
+          "pos": "CB",
+          "age": 34,
+          "valueEUR": 50000
+        },
+        {
+          "no": 12,
+          "name": "Serhat Enes Çalışan",
+          "pos": "LB",
+          "age": 27,
+          "valueEUR": 150000
+        },
+        {
+          "no": 35,
+          "name": "Yalçın Eycan Kaya",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 150000
+        },
+        {
+          "no": 55,
+          "name": "Onur Ural",
+          "pos": "RB",
+          "age": 29,
+          "valueEUR": 125000
+        },
+        {
+          "no": 6,
+          "name": "Oğuz Kağan Güçtekin",
+          "pos": "CDM",
+          "age": 27,
+          "valueEUR": 300000
+        },
+        {
+          "no": 20,
+          "name": "Mert Çölgeçen",
+          "pos": "CDM",
+          "age": 25,
+          "valueEUR": 100000
+        },
+        {
+          "no": 21,
+          "name": "Osman Resat Bulut",
+          "pos": "CDM",
+          "age": 22,
+          "valueEUR": 50000
+        },
+        {
+          "no": 28,
+          "name": "Alperen Aydın",
+          "pos": "CDM",
+          "age": 26,
+          "valueEUR": 50000
+        },
+        {
+          "no": 34,
+          "name": "İsmet Kaan Arslan",
+          "pos": "CM",
+          "age": 23,
+          "valueEUR": null
+        },
+        {
+          "no": 75,
+          "name": "Yunus Emre Karagöz",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 75000
+        },
+        {
+          "no": 76,
+          "name": "Bekir Can Kara",
+          "pos": "CM",
+          "age": 28,
+          "valueEUR": 150000
+        },
+        {
+          "no": 7,
+          "name": "Buğra Akçagün",
+          "pos": "LW",
+          "age": 21,
+          "valueEUR": 150000
+        },
+        {
+          "no": 9,
+          "name": "Atabey Çiçek",
+          "pos": "ST",
+          "age": 31,
+          "valueEUR": 100000
+        },
+        {
+          "no": 10,
+          "name": "Ahmet Sivri",
+          "pos": "LW",
+          "age": 27,
+          "valueEUR": 150000
+        },
+        {
+          "no": 11,
+          "name": "Muhammet Enes Gök",
+          "pos": "LW",
+          "age": 27,
+          "valueEUR": 125000
+        },
+        {
+          "no": 17,
+          "name": "Berke Çelik",
+          "pos": "RW",
+          "age": 20,
+          "valueEUR": 75000
+        },
+        {
+          "no": 53,
+          "name": "Ozan Papaker",
+          "pos": "ST",
+          "age": 30,
+          "valueEUR": 100000
+        },
+        {
+          "no": 70,
+          "name": "Efe Taylan Altunkara",
+          "pos": "RW",
+          "age": 22,
+          "valueEUR": 150000
+        },
+        {
+          "no": 74,
+          "name": "Mert Çapar",
+          "pos": "LW",
+          "age": 29,
+          "valueEUR": 25000
+        },
+        {
+          "no": 77,
+          "name": "Kadircan Bilikli",
+          "pos": "RW",
+          "age": 22,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "Sakaryaspor",
+      "coach": "Ümit Bozkurt",
+      "stadium": "Yeni Sakarya Atatürk Stadyumu",
+      "totalValueEUR": 1730000,
+      "players": [
+        {
+          "no": 1,
+          "name": "Göktuğ Baytekin",
+          "pos": "GK",
+          "age": 21,
+          "valueEUR": 50000
+        },
+        {
+          "no": 13,
+          "name": "İbrahim Demir",
+          "pos": "GK",
+          "age": 31,
+          "valueEUR": 50000
+        },
+        {
+          "no": 72,
+          "name": "Hüseyin Can Toran",
+          "pos": "GK",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 3,
+          "name": "Ömer Çakı",
+          "pos": "LB",
+          "age": 26,
+          "valueEUR": 150000
+        },
+        {
+          "no": 4,
+          "name": "Yalçın Kılınç",
+          "pos": "CB",
+          "age": 38,
+          "valueEUR": 50000
+        },
+        {
+          "no": 17,
+          "name": "Salih Sarıkaya",
+          "pos": "RB",
+          "age": 28,
+          "valueEUR": 100000
+        },
+        {
+          "no": 23,
+          "name": "Evren Korkmaz",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 25000
+        },
+        {
+          "no": 28,
+          "name": "Özgür Çoban",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 33,
+          "name": "Gökhan Akkan",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 150000
+        },
+        {
+          "no": 77,
+          "name": "Ayberk Açıkgöz",
+          "pos": "RB",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 5,
+          "name": "Serkan Odabaşoğlu",
+          "pos": "CM",
+          "age": 31,
+          "valueEUR": 50000
+        },
+        {
+          "no": 14,
+          "name": "Hakkı Türker",
+          "pos": "CM",
+          "age": 27,
+          "valueEUR": 100000
+        },
+        {
+          "no": 16,
+          "name": "Abdulkerim Canlı",
+          "pos": "CDM",
+          "age": 28,
+          "valueEUR": 100000
+        },
+        {
+          "no": 20,
+          "name": "Muhammet Özbaskıcı",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 100000
+        },
+        {
+          "no": 44,
+          "name": "Mert Akoğlu",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 94,
+          "name": "Barış Sağır",
+          "pos": "CDM",
+          "age": 32,
+          "valueEUR": 100000
+        },
+        {
+          "no": 7,
+          "name": "Uğur Can",
+          "pos": "ST",
+          "age": 30,
+          "valueEUR": 100000
+        },
+        {
+          "no": 9,
+          "name": "Berk Ünsal",
+          "pos": "ST",
+          "age": 32,
+          "valueEUR": 100000
+        },
+        {
+          "no": 10,
+          "name": "Kerim Frei",
+          "pos": "LW",
+          "age": 32,
+          "valueEUR": 75000
+        },
+        {
+          "no": 11,
+          "name": "İlhan Depe",
+          "pos": "LW",
+          "age": 34,
+          "valueEUR": 50000
+        },
+        {
+          "no": 18,
+          "name": "Hasan Bilal",
+          "pos": "LW",
+          "age": 28,
+          "valueEUR": 150000
+        },
+        {
+          "no": 19,
+          "name": "Erdem Dağlı",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 22,
+          "name": "Yasin Eratilla",
+          "pos": "RW",
+          "age": 22,
+          "valueEUR": 75000
+        },
+        {
+          "no": 37,
+          "name": "Mertcan Açıkgöz",
+          "pos": "RW",
+          "age": 26,
+          "valueEUR": 150000
+        },
+        {
+          "no": null,
+          "name": "Yunus Emre Tekerci",
+          "pos": "ST",
+          "age": 18,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "Ankara Demirspor",
+      "coach": "Abdul Fettah Kaldırım",
+      "stadium": "Etimesgut Belediyesi Atatürk Stadı",
+      "totalValueEUR": 1590000,
+      "players": [
+        {
+          "no": 1,
+          "name": "Ali Taha Demir",
+          "pos": "GK",
+          "age": 21,
+          "valueEUR": 50000
+        },
+        {
+          "no": 98,
+          "name": "Melih Akyüz",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 4,
+          "name": "Murat Karadeniz",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 75000
+        },
+        {
+          "no": 17,
+          "name": "Batuhan Süer",
+          "pos": "RB",
+          "age": 28,
+          "valueEUR": 150000
+        },
+        {
+          "no": 18,
+          "name": "Kadir Subaşı",
+          "pos": "LB",
+          "age": 20,
+          "valueEUR": 100000
+        },
+        {
+          "no": 23,
+          "name": "Furkan Ünver",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 75000
+        },
+        {
+          "no": 24,
+          "name": "Mehmet Aslanboğa",
+          "pos": "CB",
+          "age": 23,
+          "valueEUR": 50000
+        },
+        {
+          "no": 29,
+          "name": "Taylan Aydın",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": 200000
+        },
+        {
+          "no": 77,
+          "name": "Hakan Vapurluoğlu",
+          "pos": "RB",
+          "age": 32,
+          "valueEUR": 25000
+        },
+        {
+          "no": 96,
+          "name": "Çağrı Giritlioğlu",
+          "pos": "LB",
+          "age": 30,
+          "valueEUR": 100000
+        },
+        {
+          "no": 5,
+          "name": "Furkan Işıkdemir",
+          "pos": "CDM",
+          "age": 33,
+          "valueEUR": 100000
+        },
+        {
+          "no": 6,
+          "name": "Eralp Aydın",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 100000
+        },
+        {
+          "no": 8,
+          "name": "Emirhan Altundağ",
+          "pos": "CM",
+          "age": 19,
+          "valueEUR": 75000
+        },
+        {
+          "no": 14,
+          "name": "Tunahan Akpınar",
+          "pos": "CM",
+          "age": 25,
+          "valueEUR": 10000
+        },
+        {
+          "no": 21,
+          "name": "Mehmet Özel",
+          "pos": "CAM",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 22,
+          "name": "Kerem Şenyüz",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 50000
+        },
+        {
+          "no": 25,
+          "name": "Şems Yusuf Çakıroğlu",
+          "pos": "CAM",
+          "age": 17,
+          "valueEUR": null
+        },
+        {
+          "no": 7,
+          "name": "Berk Karadağ",
+          "pos": "RW",
+          "age": 25,
+          "valueEUR": 50000
+        },
+        {
+          "no": 9,
+          "name": "Deniz Yaşar",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": 100000
+        },
+        {
+          "no": 10,
+          "name": "Erdem Çetinkaya",
+          "pos": "LW",
+          "age": 25,
+          "valueEUR": 50000
+        },
+        {
+          "no": 11,
+          "name": "Semih Akyıldız",
+          "pos": "RW",
+          "age": 25,
+          "valueEUR": 100000
+        },
+        {
+          "no": 20,
+          "name": "Mehmet Özdıraz",
+          "pos": "LW",
+          "age": 35,
+          "valueEUR": 25000
+        },
+        {
+          "no": 28,
+          "name": "Burak Aydın",
+          "pos": "ST",
+          "age": 31,
+          "valueEUR": null
+        },
+        {
+          "no": 72,
+          "name": "Furkan Rüzgar",
+          "pos": "LW",
+          "age": 19,
+          "valueEUR": 50000
+        }
+      ]
+    },
+    {
+      "name": "Kahramanmaraş İstiklalspor",
+      "coach": "Mehmet Altıparmak",
+      "stadium": "Batıpark Adem Şahan Sentetik Çim Sahası",
+      "totalValueEUR": 2250000,
+      "players": [
+        {
+          "no": 1,
+          "name": "Yavuz Aygün",
+          "pos": "GK",
+          "age": 30,
+          "valueEUR": 75000
+        },
+        {
+          "no": 13,
+          "name": "Tunay Meral",
+          "pos": "GK",
+          "age": 31,
+          "valueEUR": null
+        },
+        {
+          "no": 44,
+          "name": "Enes Ali Oral",
+          "pos": "GK",
+          "age": 18,
+          "valueEUR": 100000
+        },
+        {
+          "no": 3,
+          "name": "Cenk Doğan",
+          "pos": "LB",
+          "age": 28,
+          "valueEUR": 25000
+        },
+        {
+          "no": 4,
+          "name": "Emir Kayacık",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": 25000
+        },
+        {
+          "no": 5,
+          "name": "Alpay Çelebi",
+          "pos": "CB",
+          "age": 27,
+          "valueEUR": 150000
+        },
+        {
+          "no": 15,
+          "name": "Berk Taşkın",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 125000
+        },
+        {
+          "no": 33,
+          "name": "Alpaslan Öztürk",
+          "pos": "CB",
+          "age": 33,
+          "valueEUR": 25000
+        },
+        {
+          "no": 66,
+          "name": "Oğuzhan Yılmaz",
+          "pos": "RB",
+          "age": 20,
+          "valueEUR": 400000
+        },
+        {
+          "no": 74,
+          "name": "Talha Yünkuş",
+          "pos": "LB",
+          "age": 28,
+          "valueEUR": 100000
+        },
+        {
+          "no": 77,
+          "name": "Enes Yılmaz",
+          "pos": "RB",
+          "age": 31,
+          "valueEUR": 75000
+        },
+        {
+          "no": 14,
+          "name": "Yusuf İnci",
+          "pos": "CAM",
+          "age": 21,
+          "valueEUR": 25000
+        },
+        {
+          "no": 21,
+          "name": "Bünyamin Yürür",
+          "pos": "CDM",
+          "age": 29,
+          "valueEUR": 50000
+        },
+        {
+          "no": 23,
+          "name": "Berkan Firat",
+          "pos": "CAM",
+          "age": 27,
+          "valueEUR": 25000
+        },
+        {
+          "no": 41,
+          "name": "Sefa Narin",
+          "pos": "CDM",
+          "age": 32,
+          "valueEUR": 50000
+        },
+        {
+          "no": 46,
+          "name": "Ramazan Kaplan",
+          "pos": "CDM",
+          "age": 21,
+          "valueEUR": 25000
+        },
+        {
+          "no": 49,
+          "name": "Muhammet İmre",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 150000
+        },
+        {
+          "no": 7,
+          "name": "Taner Gümüş",
+          "pos": "LW",
+          "age": 25,
+          "valueEUR": 200000
+        },
+        {
+          "no": 10,
+          "name": "Mert Miraç Altıntaş",
+          "pos": "LW",
+          "age": 24,
+          "valueEUR": 100000
+        },
+        {
+          "no": 11,
+          "name": "İbrahim Halil Talay",
+          "pos": "ST",
+          "age": 27,
+          "valueEUR": 100000
+        },
+        {
+          "no": 12,
+          "name": "Görkem Bitin",
+          "pos": "ST",
+          "age": 28,
+          "valueEUR": 200000
+        },
+        {
+          "no": 17,
+          "name": "Yasin Abdioğlu",
+          "pos": "ST",
+          "age": 30,
+          "valueEUR": 100000
+        },
+        {
+          "no": 40,
+          "name": "Ömer Kuşan",
+          "pos": "LW",
+          "age": 27,
+          "valueEUR": 100000
+        },
+        {
+          "no": 67,
+          "name": "Tümer Oruç",
+          "pos": "RW",
+          "age": 20,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "Adana 01 FK",
+      "coach": "Sinan Paşalı",
+      "stadium": "Ali Hoşfikirer Stadı",
+      "totalValueEUR": 1145000,
+      "players": [
+        {
+          "no": 17,
+          "name": "Atamer Bilgin",
+          "pos": "CDM",
+          "age": 25,
+          "valueEUR": 150000
+        },
+        {
+          "no": 94,
+          "name": "Doğukan Tuzcu",
+          "pos": "LB",
+          "age": 21,
+          "valueEUR": 100000
+        },
+        {
+          "no": 5,
+          "name": "Emre Keleşoğlu",
+          "pos": "CM",
+          "age": 30,
+          "valueEUR": 100000
+        },
+        {
+          "no": 77,
+          "name": "Samed Kaya",
+          "pos": "RW",
+          "age": 31,
+          "valueEUR": 100000
+        },
+        {
+          "no": 18,
+          "name": "Siraçhan Nas",
+          "pos": "CAM",
+          "age": 24,
+          "valueEUR": 100000
+        },
+        {
+          "no": 97,
+          "name": "Ali Demirel",
+          "pos": "ST",
+          "age": 23,
+          "valueEUR": 75000
+        },
+        {
+          "no": 42,
+          "name": "Mehmet Ali Büyüksayar",
+          "pos": "LW",
+          "age": 22,
+          "valueEUR": 75000
+        },
+        {
+          "no": 35,
+          "name": "Tuna Sezen",
+          "pos": "ST",
+          "age": 21,
+          "valueEUR": 75000
+        },
+        {
+          "no": 6,
+          "name": "Ege Araç",
+          "pos": "CDM",
+          "age": 19,
+          "valueEUR": 50000
+        },
+        {
+          "no": 27,
+          "name": "Emre Sağlık",
+          "pos": "RB",
+          "age": 29,
+          "valueEUR": 50000
+        },
+        {
+          "no": 3,
+          "name": "Erkan Sasa",
+          "pos": "LB",
+          "age": 23,
+          "valueEUR": 50000
+        },
+        {
+          "no": 24,
+          "name": "Mikail Arslan",
+          "pos": "RW",
+          "age": 25,
+          "valueEUR": 50000
+        },
+        {
+          "no": 4,
+          "name": "Batuhan Özduran",
+          "pos": "CB",
+          "age": 27,
+          "valueEUR": 25000
+        },
+        {
+          "no": 44,
+          "name": "Erdem Erdogan",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 25000
+        },
+        {
+          "no": 10,
+          "name": "Hakan Demir",
+          "pos": "CM",
+          "age": 28,
+          "valueEUR": 25000
+        },
+        {
+          "no": 29,
+          "name": "Taha Demirtaş",
+          "pos": "GK",
+          "age": 32,
+          "valueEUR": 25000
+        },
+        {
+          "no": 55,
+          "name": "Yusuf Abdioğlu",
+          "pos": "CB",
+          "age": 37,
+          "valueEUR": 25000
+        },
+        {
+          "no": 9,
+          "name": "İshak Kurt",
+          "pos": "ST",
+          "age": 33,
+          "valueEUR": 25000
+        },
+        {
+          "no": 22,
+          "name": "Ali Akçay",
+          "pos": "RB",
+          "age": 20,
+          "valueEUR": 10000
+        },
+        {
+          "no": 41,
+          "name": "Talha Özler",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 10000
+        },
+        {
+          "no": 1,
+          "name": "Engin Can Biterge",
+          "pos": "GK",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 15,
+          "name": "Mir Tuğra Bilgici",
+          "pos": "GK",
+          "age": 18,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "Kütahyaspor FSK",
+      "coach": "Ahmet Cingöz",
+      "stadium": "Dumlupınar Stadı",
+      "totalValueEUR": 1450000,
+      "players": [
+        {
+          "no": 35,
+          "name": "Adem Yeşilyurt",
+          "pos": "RW",
+          "age": 19,
+          "valueEUR": 200000
+        },
+        {
+          "no": 66,
+          "name": "Abdurrahman Canlı",
+          "pos": "CDM",
+          "age": 29,
+          "valueEUR": 150000
+        },
+        {
+          "no": 14,
+          "name": "Serkan Köse",
+          "pos": "ST",
+          "age": 28,
+          "valueEUR": 150000
+        },
+        {
+          "no": 20,
+          "name": "Çağrı Fedai",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": 150000
+        },
+        {
+          "no": 5,
+          "name": "Ercan Coşkun",
+          "pos": "CB",
+          "age": 31,
+          "valueEUR": 100000
+        },
+        {
+          "no": 8,
+          "name": "Fatih Somuncu",
+          "pos": "CM",
+          "age": 31,
+          "valueEUR": 100000
+        },
+        {
+          "no": 72,
+          "name": "Semih Karadeniz",
+          "pos": "RB",
+          "age": 30,
+          "valueEUR": 100000
+        },
+        {
+          "no": 15,
+          "name": "Tarkan Serbest",
+          "pos": "CB",
+          "age": 32,
+          "valueEUR": 100000
+        },
+        {
+          "no": 23,
+          "name": "Çınar Tarhan",
+          "pos": "CAM",
+          "age": 29,
+          "valueEUR": 100000
+        },
+        {
+          "no": 7,
+          "name": "Berk Yıldız",
+          "pos": "LW",
+          "age": 30,
+          "valueEUR": 75000
+        },
+        {
+          "no": 19,
+          "name": "Hasan Hüseyin Akınay",
+          "pos": "GK",
+          "age": 32,
+          "valueEUR": 50000
+        },
+        {
+          "no": 11,
+          "name": "Onur İnan",
+          "pos": "CAM",
+          "age": 21,
+          "valueEUR": 50000
+        },
+        {
+          "no": 36,
+          "name": "Burak Altıparmak",
+          "pos": "CM",
+          "age": 36,
+          "valueEUR": 25000
+        },
+        {
+          "no": 61,
+          "name": "Halil İbrahim Sönmez",
+          "pos": "LW",
+          "age": 36,
+          "valueEUR": 25000
+        },
+        {
+          "no": 27,
+          "name": "Mehmet Yiğit",
+          "pos": "CB",
+          "age": 35,
+          "valueEUR": 25000
+        },
+        {
+          "no": 29,
+          "name": "Aykut Çift",
+          "pos": "ST",
+          "age": 33,
+          "valueEUR": 10000
+        },
+        {
+          "no": 43,
+          "name": "Ender Kılıç",
+          "pos": "CB",
+          "age": 34,
+          "valueEUR": 10000
+        },
+        {
+          "no": 10,
+          "name": "Mustafa Çeçenoğlu",
+          "pos": "RW",
+          "age": 32,
+          "valueEUR": 10000
+        },
+        {
+          "no": 22,
+          "name": "Okan Erdik",
+          "pos": "RB",
+          "age": 24,
+          "valueEUR": 10000
+        },
+        {
+          "no": 16,
+          "name": "Sedat Cengiz",
+          "pos": "CAM",
+          "age": 34,
+          "valueEUR": 10000
+        },
+        {
+          "no": 4,
+          "name": "Bora Yağız Aydın",
+          "pos": "CDM",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 1,
+          "name": "Boğaçhan Kazmaz",
+          "pos": "GK",
+          "age": 25,
+          "valueEUR": null
+        },
+        {
+          "no": 30,
+          "name": "Burak Evren",
+          "pos": "LW",
+          "age": 26,
+          "valueEUR": null
+        },
+        {
+          "no": 3,
+          "name": "Emir Can Çelik",
+          "pos": "LB",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 34,
+          "name": "Emrehan Ceylan",
+          "pos": "GK",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 47,
+          "name": "Latif Aklan",
+          "pos": "RB",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 17,
+          "name": "Yiğit Emir Ekiz",
+          "pos": "LW",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 70,
+          "name": "İsmet William Gürkan",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "1461 Trabzon FK",
+      "coach": "Adem Çağlayan",
+      "stadium": "Yavuz Selim Stadyumu",
+      "totalValueEUR": 2085000,
+      "players": [
+        {
+          "no": 34,
+          "name": "Naim Dönmez",
+          "pos": "CDM",
+          "age": 20,
+          "valueEUR": 300000
+        },
+        {
+          "no": 80,
+          "name": "Sami Satılmış",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 250000
+        },
+        {
+          "no": 3,
+          "name": "Emir Tintiş",
+          "pos": "LB",
+          "age": 22,
+          "valueEUR": 150000
+        },
+        {
+          "no": 61,
+          "name": "Ahmet Eren",
+          "pos": "LB",
+          "age": 29,
+          "valueEUR": 100000
+        },
+        {
+          "no": 4,
+          "name": "Alperen Kuyubaşı",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 100000
+        },
+        {
+          "no": 9,
+          "name": "Enes Karakuş",
+          "pos": "ST",
+          "age": 25,
+          "valueEUR": 100000
+        },
+        {
+          "no": 6,
+          "name": "Metehan Yılmaz",
+          "pos": "CDM",
+          "age": 26,
+          "valueEUR": 100000
+        },
+        {
+          "no": 17,
+          "name": "Serhat Polat",
+          "pos": "LW",
+          "age": 25,
+          "valueEUR": 100000
+        },
+        {
+          "no": 94,
+          "name": "Süleyman Yılmaz",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": 100000
+        },
+        {
+          "no": 1,
+          "name": "Türker Dırdıroğlu",
+          "pos": "GK",
+          "age": 30,
+          "valueEUR": 100000
+        },
+        {
+          "no": 99,
+          "name": "Yasir Kuduban",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": 100000
+        },
+        {
+          "no": 23,
+          "name": "Yusuf Örnek",
+          "pos": "CB",
+          "age": 24,
+          "valueEUR": 100000
+        },
+        {
+          "no": 22,
+          "name": "Zahit Çınar",
+          "pos": "RB",
+          "age": 29,
+          "valueEUR": 100000
+        },
+        {
+          "no": 10,
+          "name": "Celal Bozkurt",
+          "pos": "ST",
+          "age": 28,
+          "valueEUR": 75000
+        },
+        {
+          "no": 7,
+          "name": "Can Degirmenci",
+          "pos": "RW",
+          "age": 25,
+          "valueEUR": 50000
+        },
+        {
+          "no": 52,
+          "name": "Eren Tokat",
+          "pos": "CB",
+          "age": 33,
+          "valueEUR": 50000
+        },
+        {
+          "no": 28,
+          "name": "Hamza Özdemir",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 50000
+        },
+        {
+          "no": 8,
+          "name": "Ömer Faruk Çalışkan",
+          "pos": "CAM",
+          "age": 26,
+          "valueEUR": 50000
+        },
+        {
+          "no": 5,
+          "name": "İshak Çakmak",
+          "pos": "CDM",
+          "age": 33,
+          "valueEUR": 50000
+        },
+        {
+          "no": 11,
+          "name": "Yasin-Cemal Kaya",
+          "pos": "LW",
+          "age": 26,
+          "valueEUR": 25000
+        },
+        {
+          "no": 97,
+          "name": "Yiğit Kemal Turan",
+          "pos": "RW",
+          "age": 20,
+          "valueEUR": 25000
+        },
+        {
+          "no": 35,
+          "name": "Melih Ataş",
+          "pos": "GK",
+          "age": 24,
+          "valueEUR": 10000
+        },
+        {
+          "no": 83,
+          "name": "Furkan Can Kolcu",
+          "pos": "GK",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 30,
+          "name": "Rahmi Can Mutlu",
+          "pos": "CAM",
+          "age": 20,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "Karacabey Belediyespor",
+      "coach": "Burhanettin Basatemür",
+      "stadium": "Mustafa Fehmi Gerçeker Stadyumu",
+      "totalValueEUR": 870000,
+      "players": [
+        {
+          "no": 79,
+          "name": "Atakan Dama",
+          "pos": "CAM",
+          "age": 22,
+          "valueEUR": 125000
+        },
+        {
+          "no": 10,
+          "name": "Baran Engül",
+          "pos": "ST",
+          "age": 23,
+          "valueEUR": 100000
+        },
+        {
+          "no": 24,
+          "name": "Berke Özgün",
+          "pos": "CDM",
+          "age": 24,
+          "valueEUR": 100000
+        },
+        {
+          "no": 17,
+          "name": "Arda Yumurtacı",
+          "pos": "LW",
+          "age": 21,
+          "valueEUR": 50000
+        },
+        {
+          "no": 8,
+          "name": "Doğanay Kılıç",
+          "pos": "CAM",
+          "age": 30,
+          "valueEUR": 50000
+        },
+        {
+          "no": 12,
+          "name": "Kerem Kaya",
+          "pos": "LB",
+          "age": 33,
+          "valueEUR": 50000
+        },
+        {
+          "no": 4,
+          "name": "Oğuz Çolak",
+          "pos": "CB",
+          "age": 22,
+          "valueEUR": 50000
+        },
+        {
+          "no": 19,
+          "name": "Sabrican Vural",
+          "pos": "LW",
+          "age": 25,
+          "valueEUR": 50000
+        },
+        {
+          "no": 90,
+          "name": "Yusuf Avcılar",
+          "pos": "CB",
+          "age": 27,
+          "valueEUR": 50000
+        },
+        {
+          "no": 77,
+          "name": "Abdul Kadir Dursun",
+          "pos": "RB",
+          "age": 22,
+          "valueEUR": 25000
+        },
+        {
+          "no": 23,
+          "name": "Ahmet Ertuğrul Öztürk",
+          "pos": "CAM",
+          "age": 23,
+          "valueEUR": 25000
+        },
+        {
+          "no": 18,
+          "name": "Bora Yılmaz",
+          "pos": "CAM",
+          "age": 26,
+          "valueEUR": 25000
+        },
+        {
+          "no": 7,
+          "name": "Niyazi Salman",
+          "pos": "RW",
+          "age": 32,
+          "valueEUR": 25000
+        },
+        {
+          "no": 1,
+          "name": "Onur Özalgan",
+          "pos": "GK",
+          "age": 32,
+          "valueEUR": 25000
+        },
+        {
+          "no": 31,
+          "name": "Orhan Kurşun",
+          "pos": "GK",
+          "age": 24,
+          "valueEUR": 25000
+        },
+        {
+          "no": 28,
+          "name": "Reşo Akın",
+          "pos": "RB",
+          "age": 30,
+          "valueEUR": 25000
+        },
+        {
+          "no": 94,
+          "name": "Tayyip Mevlüt Kaya",
+          "pos": "ST",
+          "age": 27,
+          "valueEUR": 25000
+        },
+        {
+          "no": 22,
+          "name": "İbrahim Has",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 25000
+        },
+        {
+          "no": 6,
+          "name": "Enes Çalışkan",
+          "pos": "CDM",
+          "age": 18,
+          "valueEUR": 10000
+        },
+        {
+          "no": 97,
+          "name": "Furkan Kütük",
+          "pos": "CDM",
+          "age": 23,
+          "valueEUR": 10000
+        },
+        {
+          "no": 5,
+          "name": "Ahmet Kayhan",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 9,
+          "name": "Ali Kerim Yıldız",
+          "pos": "RW",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 20,
+          "name": "Arda Bilmez",
+          "pos": "RW",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 3,
+          "name": "Bedirhan Çetin",
+          "pos": "LB",
+          "age": 21,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "12 Bingölspor",
+      "coach": "Muhammet Emin Gül",
+      "stadium": "Bingöl Şehir Stadyumu",
+      "totalValueEUR": 1140000,
+      "players": [
+        {
+          "no": 34,
+          "name": "Baran Sarka",
+          "pos": "CAM",
+          "age": 25,
+          "valueEUR": 150000
+        },
+        {
+          "no": 5,
+          "name": "Furkan Özcan",
+          "pos": "CB",
+          "age": 27,
+          "valueEUR": 150000
+        },
+        {
+          "no": 99,
+          "name": "Mızhat Burak Sarı",
+          "pos": "GK",
+          "age": 27,
+          "valueEUR": 150000
+        },
+        {
+          "no": 32,
+          "name": "Hüseyin Öztürk",
+          "pos": "LB",
+          "age": 29,
+          "valueEUR": 100000
+        },
+        {
+          "no": 21,
+          "name": "Serkan Yavuz",
+          "pos": "RB",
+          "age": 30,
+          "valueEUR": 100000
+        },
+        {
+          "no": 88,
+          "name": "Talha Bulut",
+          "pos": "CAM",
+          "age": 25,
+          "valueEUR": 100000
+        },
+        {
+          "no": 10,
+          "name": "Hasan Ayaroğlu",
+          "pos": "LW",
+          "age": 31,
+          "valueEUR": 75000
+        },
+        {
+          "no": 14,
+          "name": "Berkay Muratoğlu",
+          "pos": "CB",
+          "age": 18,
+          "valueEUR": 50000
+        },
+        {
+          "no": 30,
+          "name": "Yusuf Karagöz",
+          "pos": "GK",
+          "age": 27,
+          "valueEUR": 50000
+        },
+        {
+          "no": 93,
+          "name": "Arda Berk Özüarap",
+          "pos": "RB",
+          "age": 21,
+          "valueEUR": 25000
+        },
+        {
+          "no": 7,
+          "name": "Cem Ekinci",
+          "pos": "LW",
+          "age": 36,
+          "valueEUR": 25000
+        },
+        {
+          "no": 23,
+          "name": "Emirhan Çavuş",
+          "pos": "CM",
+          "age": 24,
+          "valueEUR": 25000
+        },
+        {
+          "no": 22,
+          "name": "Koray Yağcı",
+          "pos": "ST",
+          "age": 23,
+          "valueEUR": 25000
+        },
+        {
+          "no": 48,
+          "name": "Mertan Öztürk",
+          "pos": "ST",
+          "age": 34,
+          "valueEUR": 25000
+        },
+        {
+          "no": 11,
+          "name": "Muhammed Eren",
+          "pos": "RW",
+          "age": 21,
+          "valueEUR": 25000
+        },
+        {
+          "no": 8,
+          "name": "Sergen Yatağan",
+          "pos": "CM",
+          "age": 27,
+          "valueEUR": 25000
+        },
+        {
+          "no": 15,
+          "name": "Aykut Hamdi Tezcan",
+          "pos": "CM",
+          "age": 19,
+          "valueEUR": 10000
+        },
+        {
+          "no": 47,
+          "name": "Cıvan Süer",
+          "pos": "RW",
+          "age": 20,
+          "valueEUR": 10000
+        },
+        {
+          "no": 6,
+          "name": "Kerem Çağatay",
+          "pos": "CDM",
+          "age": 32,
+          "valueEUR": 10000
+        },
+        {
+          "no": 12,
+          "name": "Ömer Yanık",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 10000
+        },
+        {
+          "no": 33,
+          "name": "Emre Çirkin",
+          "pos": "GK",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 3,
+          "name": "Mehmet Gence Çelik",
+          "pos": "LB",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 90,
+          "name": "Melih Alcu",
+          "pos": "LB",
+          "age": 26,
+          "valueEUR": null
+        },
+        {
+          "no": 20,
+          "name": "Muhammet Furkan Azak",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "MKE Ankaragücü",
+      "coach": "İlker Avcıbay",
+      "stadium": "Eryaman Stadyumu",
+      "totalValueEUR": 2215000,
+      "players": [
+        {
+          "no": 90,
+          "name": "Miraç Şimşek",
+          "pos": "LW",
+          "age": 19,
+          "valueEUR": 300000
+        },
+        {
+          "no": 1,
+          "name": "Görkem Cihan",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": 250000
+        },
+        {
+          "no": 9,
+          "name": "Atakan Güner",
+          "pos": "ST",
+          "age": 21,
+          "valueEUR": 200000
+        },
+        {
+          "no": 41,
+          "name": "Mervan Yiğit",
+          "pos": "ST",
+          "age": 25,
+          "valueEUR": 200000
+        },
+        {
+          "no": 16,
+          "name": "İsmail Çokçalış",
+          "pos": "RB",
+          "age": 26,
+          "valueEUR": 200000
+        },
+        {
+          "no": 70,
+          "name": "Enes Tepecik",
+          "pos": "CAM",
+          "age": 22,
+          "valueEUR": 150000
+        },
+        {
+          "no": 6,
+          "name": "Fatih Arhan",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": 150000
+        },
+        {
+          "no": 5,
+          "name": "Mesut Kesik",
+          "pos": "CDM",
+          "age": 23,
+          "valueEUR": 150000
+        },
+        {
+          "no": 20,
+          "name": "Arda Doğan",
+          "pos": "CDM",
+          "age": 19,
+          "valueEUR": 100000
+        },
+        {
+          "no": 23,
+          "name": "Hüseyin Sevgili",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": 100000
+        },
+        {
+          "no": 3,
+          "name": "İbrahim Pehlivan",
+          "pos": "LB",
+          "age": 33,
+          "valueEUR": 100000
+        },
+        {
+          "no": 55,
+          "name": "Batuhan Gürsoy",
+          "pos": "LW",
+          "age": 18,
+          "valueEUR": 50000
+        },
+        {
+          "no": 33,
+          "name": "Diogo Coelho",
+          "pos": "CB",
+          "age": 33,
+          "valueEUR": 50000
+        },
+        {
+          "no": 22,
+          "name": "Mert Can",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": 50000
+        },
+        {
+          "no": 61,
+          "name": "Arda Bayram",
+          "pos": "CAM",
+          "age": 19,
+          "valueEUR": 25000
+        },
+        {
+          "no": 21,
+          "name": "Mahmut Tekdemir",
+          "pos": "CDM",
+          "age": 38,
+          "valueEUR": 25000
+        },
+        {
+          "no": 83,
+          "name": "Mücahit Efe Poyraz",
+          "pos": "CDM",
+          "age": 18,
+          "valueEUR": 25000
+        },
+        {
+          "no": 88,
+          "name": "Osman Çelik",
+          "pos": "CDM",
+          "age": 34,
+          "valueEUR": 25000
+        },
+        {
+          "no": 10,
+          "name": "Yusuf Gültekin",
+          "pos": "CM",
+          "age": 33,
+          "valueEUR": 25000
+        },
+        {
+          "no": 99,
+          "name": "Efe Yiğit Toprak",
+          "pos": null,
+          "age": 18,
+          "valueEUR": 10000
+        },
+        {
+          "no": 98,
+          "name": "Fatih Demir",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": 10000
+        },
+        {
+          "no": 30,
+          "name": "Furkan Perker",
+          "pos": null,
+          "age": 17,
+          "valueEUR": 10000
+        },
+        {
+          "no": 15,
+          "name": "Yusuf Eren Göktaş",
+          "pos": "CB",
+          "age": 22,
+          "valueEUR": 10000
+        },
+        {
+          "no": 14,
+          "name": "Barış Yılmaz",
+          "pos": "CAM",
+          "age": 17,
+          "valueEUR": null
+        },
+        {
+          "no": 38,
+          "name": "Şükrü Kara",
+          "pos": null,
+          "age": 17,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "Kırklarelispor",
+      "coach": null,
+      "stadium": "Kırklareli Atatürk Stadı",
+      "totalValueEUR": 1235000,
+      "players": [
+        {
+          "no": 17,
+          "name": "Furkan Güneş",
+          "pos": "LW",
+          "age": 27,
+          "valueEUR": 100000
+        },
+        {
+          "no": 7,
+          "name": "Massis Gülük",
+          "pos": "CAM",
+          "age": 23,
+          "valueEUR": 100000
+        },
+        {
+          "no": 11,
+          "name": "Muhammet Akpınar",
+          "pos": "ST",
+          "age": 24,
+          "valueEUR": 100000
+        },
+        {
+          "no": 10,
+          "name": "İbrahim Can Köse",
+          "pos": "LW",
+          "age": 28,
+          "valueEUR": 100000
+        },
+        {
+          "no": 19,
+          "name": "Şükür Toğrak",
+          "pos": "CDM",
+          "age": 20,
+          "valueEUR": 100000
+        },
+        {
+          "no": 35,
+          "name": "Ulaş Zengin",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 75000
+        },
+        {
+          "no": 4,
+          "name": "Ömer Faruk Yücel",
+          "pos": "CM",
+          "age": 26,
+          "valueEUR": 75000
+        },
+        {
+          "no": 95,
+          "name": "Anıl Koç",
+          "pos": "RW",
+          "age": 31,
+          "valueEUR": 50000
+        },
+        {
+          "no": 70,
+          "name": "Arda Kılıç",
+          "pos": "LW",
+          "age": 21,
+          "valueEUR": 50000
+        },
+        {
+          "no": 99,
+          "name": "Berk Can Yıldızlı",
+          "pos": "ST",
+          "age": 21,
+          "valueEUR": 50000
+        },
+        {
+          "no": 1,
+          "name": "Hayrullah Akyüz",
+          "pos": "GK",
+          "age": 33,
+          "valueEUR": 50000
+        },
+        {
+          "no": 18,
+          "name": "Hozan Harman",
+          "pos": "CM",
+          "age": 23,
+          "valueEUR": 50000
+        },
+        {
+          "no": 67,
+          "name": "Onur Karakabak",
+          "pos": "LB",
+          "age": 34,
+          "valueEUR": 50000
+        },
+        {
+          "no": 6,
+          "name": "Semih Üstün",
+          "pos": "CDM",
+          "age": 27,
+          "valueEUR": 50000
+        },
+        {
+          "no": 13,
+          "name": "Serdar Cansu",
+          "pos": "RB",
+          "age": 34,
+          "valueEUR": 50000
+        },
+        {
+          "no": 12,
+          "name": "Utku Eriş",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": 50000
+        },
+        {
+          "no": 94,
+          "name": "Zihni Temelci",
+          "pos": "CDM",
+          "age": 27,
+          "valueEUR": 50000
+        },
+        {
+          "no": 30,
+          "name": "Ahmet Emre Uzun",
+          "pos": "CM",
+          "age": 18,
+          "valueEUR": 25000
+        },
+        {
+          "no": 34,
+          "name": "Koray Tekin Bulman",
+          "pos": "RB",
+          "age": 23,
+          "valueEUR": 25000
+        },
+        {
+          "no": 66,
+          "name": "Şener Kaya",
+          "pos": "LW",
+          "age": 23,
+          "valueEUR": 25000
+        },
+        {
+          "no": 59,
+          "name": "Caner Karakaş",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 10000
+        },
+        {
+          "no": 71,
+          "name": "Ahmet Ege Evsan",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 54,
+          "name": "Ahmet Emir Çarktan",
+          "pos": "RW",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 22,
+          "name": "Berke Can Özsoy",
+          "pos": "LB",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 58,
+          "name": "Enes Sarı",
+          "pos": "GK",
+          "age": 26,
+          "valueEUR": null
+        },
+        {
+          "no": 25,
+          "name": "Yusuf Kaan Arslanboğa",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": null
+        }
+      ],
+      "note": "Bilgin Erdem 1 Kasım 2026'da istifa etti; yeni teknik direktör doğrulanamadı."
+    },
+    {
+      "name": "Fethiyespor",
+      "coach": "Mustafa Ceviz",
+      "stadium": "Fethiye İlçe Stadyumu",
+      "totalValueEUR": 1945000,
+      "players": [
+        {
+          "no": 4,
+          "name": "Cengiz Demir",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 200000
+        },
+        {
+          "no": 99,
+          "name": "Enes Şahin",
+          "pos": "ST",
+          "age": 27,
+          "valueEUR": 150000
+        },
+        {
+          "no": 7,
+          "name": "Eren Erdoğan",
+          "pos": "RW",
+          "age": 25,
+          "valueEUR": 150000
+        },
+        {
+          "no": 22,
+          "name": "Fatih Kurucuk",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 150000
+        },
+        {
+          "no": 5,
+          "name": "Şahan Akyüz",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 150000
+        },
+        {
+          "no": 35,
+          "name": "Alberk Koç",
+          "pos": "LB",
+          "age": 29,
+          "valueEUR": 100000
+        },
+        {
+          "no": 97,
+          "name": "Deniz Erdoğan",
+          "pos": "LW",
+          "age": 29,
+          "valueEUR": 100000
+        },
+        {
+          "no": 11,
+          "name": "Eray Karataş",
+          "pos": "RW",
+          "age": 28,
+          "valueEUR": 100000
+        },
+        {
+          "no": 17,
+          "name": "Mehmet Kaan Türkmen",
+          "pos": "ST",
+          "age": 26,
+          "valueEUR": 100000
+        },
+        {
+          "no": 8,
+          "name": "Muhammed Akarslan",
+          "pos": "CM",
+          "age": 31,
+          "valueEUR": 100000
+        },
+        {
+          "no": 31,
+          "name": "Nurullah Aslan",
+          "pos": "GK",
+          "age": 29,
+          "valueEUR": 100000
+        },
+        {
+          "no": 14,
+          "name": "İrfan Akgün",
+          "pos": "CM",
+          "age": 30,
+          "valueEUR": 100000
+        },
+        {
+          "no": 20,
+          "name": "Bora Aydınlık",
+          "pos": "LW",
+          "age": 21,
+          "valueEUR": 75000
+        },
+        {
+          "no": 10,
+          "name": "Burak Süleyman",
+          "pos": "LW",
+          "age": 32,
+          "valueEUR": 75000
+        },
+        {
+          "no": 23,
+          "name": "Cihan Kazan",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 75000
+        },
+        {
+          "no": 9,
+          "name": "Yusuf Türk",
+          "pos": "ST",
+          "age": 28,
+          "valueEUR": 75000
+        },
+        {
+          "no": 48,
+          "name": "Kerem Pala",
+          "pos": "CM",
+          "age": 27,
+          "valueEUR": 25000
+        },
+        {
+          "no": 26,
+          "name": "Niyazi Özcan",
+          "pos": "RW",
+          "age": 22,
+          "valueEUR": 25000
+        },
+        {
+          "no": 77,
+          "name": "Ramazan Çevik",
+          "pos": "LW",
+          "age": 34,
+          "valueEUR": 25000
+        },
+        {
+          "no": 19,
+          "name": "Uğur Ayhan",
+          "pos": "CM",
+          "age": 34,
+          "valueEUR": 25000
+        },
+        {
+          "no": 24,
+          "name": "İsmail Erdoğan",
+          "pos": "RB",
+          "age": 33,
+          "valueEUR": 25000
+        },
+        {
+          "no": 21,
+          "name": "Berkay İşcan",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": 10000
+        },
+        {
+          "no": 1,
+          "name": "Berkin Özgür",
+          "pos": "GK",
+          "age": 22,
+          "valueEUR": 10000
+        },
+        {
+          "no": 16,
+          "name": "Fatih Ok",
+          "pos": "CM",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 44,
+          "name": "Jamal Camcı",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 6,
+          "name": "Mert Apat",
+          "pos": "CB",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 79,
+          "name": "Miraç Göktürk Özel",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 34,
+          "name": "Okan Dernek",
+          "pos": "CDM",
+          "age": 32,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "İnegölspor",
+      "coach": "İsmail Güldüren",
+      "stadium": "İnegöl İlçe Stadı",
+      "totalValueEUR": 1050000,
+      "players": [
+        {
+          "no": 58,
+          "name": "Abdussamed Karnuçu",
+          "pos": "CDM",
+          "age": 26,
+          "valueEUR": 100000
+        },
+        {
+          "no": 71,
+          "name": "Mehmet Yılmaz",
+          "pos": "RB",
+          "age": 31,
+          "valueEUR": 100000
+        },
+        {
+          "no": 20,
+          "name": "Orhan Aktaş",
+          "pos": "LB",
+          "age": 32,
+          "valueEUR": 100000
+        },
+        {
+          "no": 10,
+          "name": "Taha Recep Cebeci",
+          "pos": "RW",
+          "age": 20,
+          "valueEUR": 100000
+        },
+        {
+          "no": 5,
+          "name": "Yusuf Tursun",
+          "pos": "CM",
+          "age": 28,
+          "valueEUR": 100000
+        },
+        {
+          "no": 70,
+          "name": "Kaan Akyazı",
+          "pos": "LW",
+          "age": 21,
+          "valueEUR": 75000
+        },
+        {
+          "no": 4,
+          "name": "Behzat Taha Dede",
+          "pos": "CB",
+          "age": 18,
+          "valueEUR": 50000
+        },
+        {
+          "no": 30,
+          "name": "Emre Şeker",
+          "pos": "GK",
+          "age": 24,
+          "valueEUR": 50000
+        },
+        {
+          "no": 8,
+          "name": "Hasan Acar",
+          "pos": "CM",
+          "age": 31,
+          "valueEUR": 50000
+        },
+        {
+          "no": 9,
+          "name": "Koray Kılınç",
+          "pos": "ST",
+          "age": 26,
+          "valueEUR": 50000
+        },
+        {
+          "no": 16,
+          "name": "Mete Sevinç",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 50000
+        },
+        {
+          "no": 33,
+          "name": "Abdullah Başdere",
+          "pos": "LB",
+          "age": 19,
+          "valueEUR": 25000
+        },
+        {
+          "no": 6,
+          "name": "Efekan Karayazi",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 25000
+        },
+        {
+          "no": 11,
+          "name": "Emircan Altıntaş",
+          "pos": "LW",
+          "age": 31,
+          "valueEUR": 25000
+        },
+        {
+          "no": 91,
+          "name": "Görkem Demirel",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": 25000
+        },
+        {
+          "no": 19,
+          "name": "Kadir Bakırtaş",
+          "pos": "CM",
+          "age": 24,
+          "valueEUR": 25000
+        },
+        {
+          "no": 3,
+          "name": "Muratcan Tutal",
+          "pos": "LB",
+          "age": 20,
+          "valueEUR": 25000
+        },
+        {
+          "no": 17,
+          "name": "Oğuz Ceylan",
+          "pos": "RB",
+          "age": 35,
+          "valueEUR": 25000
+        },
+        {
+          "no": 24,
+          "name": "Erdem Aygül",
+          "pos": "CM",
+          "age": 25,
+          "valueEUR": 10000
+        },
+        {
+          "no": 61,
+          "name": "Furkan Sakı",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 10000
+        },
+        {
+          "no": 1,
+          "name": "Harun Tekin",
+          "pos": "GK",
+          "age": 37,
+          "valueEUR": 10000
+        },
+        {
+          "no": 7,
+          "name": "Kaan Tesneli",
+          "pos": "RW",
+          "age": 19,
+          "valueEUR": 10000
+        },
+        {
+          "no": 90,
+          "name": "Uğur Çetinkaya",
+          "pos": "CAM",
+          "age": 24,
+          "valueEUR": 10000
+        },
+        {
+          "no": 66,
+          "name": "Emre Oğuz",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 35,
+          "name": "Kerem Duran",
+          "pos": "CM",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 87,
+          "name": "Mehmet Efe Çelik",
+          "pos": "GK",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 77,
+          "name": "Salih Kaan Kılıçoğlu",
+          "pos": "LW",
+          "age": 19,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "Serikspor",
+      "coach": "Yusuf Şimşek",
+      "stadium": "Serik İsmail Oğan Stadı",
+      "totalValueEUR": 1245000,
+      "players": [
+        {
+          "no": 83,
+          "name": "Enes Öğrüce",
+          "pos": "CM",
+          "age": 19,
+          "valueEUR": 150000
+        },
+        {
+          "no": 4,
+          "name": "Fatih Yıldırım",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 100000
+        },
+        {
+          "no": 34,
+          "name": "Harun Alpsoy",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 100000
+        },
+        {
+          "no": 67,
+          "name": "Kamil Efe Üregen",
+          "pos": "CB",
+          "age": 18,
+          "valueEUR": 100000
+        },
+        {
+          "no": 77,
+          "name": "Siraç Susancak",
+          "pos": "LB",
+          "age": 26,
+          "valueEUR": 100000
+        },
+        {
+          "no": 17,
+          "name": "Caner Aktaş",
+          "pos": "LW",
+          "age": 28,
+          "valueEUR": 75000
+        },
+        {
+          "no": 99,
+          "name": "Ahmet Daniel Akyıldız",
+          "pos": "ST",
+          "age": 23,
+          "valueEUR": 50000
+        },
+        {
+          "no": 5,
+          "name": "Alihan Erdoğan",
+          "pos": "CDM",
+          "age": 20,
+          "valueEUR": 50000
+        },
+        {
+          "no": 66,
+          "name": "Alperen Köşker",
+          "pos": "CM",
+          "age": 23,
+          "valueEUR": 50000
+        },
+        {
+          "no": 1,
+          "name": "Baha Karakaya",
+          "pos": "GK",
+          "age": 21,
+          "valueEUR": 50000
+        },
+        {
+          "no": 27,
+          "name": "Kadir Ari",
+          "pos": "LW",
+          "age": 31,
+          "valueEUR": 50000
+        },
+        {
+          "no": 14,
+          "name": "Maksut Taşkıran",
+          "pos": "CM",
+          "age": 31,
+          "valueEUR": 50000
+        },
+        {
+          "no": 71,
+          "name": "Metin Uçar",
+          "pos": "GK",
+          "age": 35,
+          "valueEUR": 50000
+        },
+        {
+          "no": 15,
+          "name": "Oğuz Yılmaz",
+          "pos": "CB",
+          "age": 33,
+          "valueEUR": 50000
+        },
+        {
+          "no": 18,
+          "name": "Sadık Çiftpınar",
+          "pos": "CB",
+          "age": 33,
+          "valueEUR": 50000
+        },
+        {
+          "no": 26,
+          "name": "Sertan Yıldız",
+          "pos": "CDM",
+          "age": 19,
+          "valueEUR": 50000
+        },
+        {
+          "no": 20,
+          "name": "Şahin Fıstıkcı",
+          "pos": "RW",
+          "age": 31,
+          "valueEUR": 50000
+        },
+        {
+          "no": 43,
+          "name": "Abdullah Balıkuv",
+          "pos": "LB",
+          "age": 32,
+          "valueEUR": 25000
+        },
+        {
+          "no": 10,
+          "name": "Erhan Çelenk",
+          "pos": "LW",
+          "age": 37,
+          "valueEUR": 25000
+        },
+        {
+          "no": 8,
+          "name": "Emre Can Atila",
+          "pos": "CM",
+          "age": 30,
+          "valueEUR": 10000
+        },
+        {
+          "no": 7,
+          "name": "Sadık Baş",
+          "pos": "RW",
+          "age": 32,
+          "valueEUR": 10000
+        },
+        {
+          "no": 16,
+          "name": "Orkhan Tufan",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 30,
+          "name": "Yusuf İslam Atay",
+          "pos": "GK",
+          "age": 19,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "İskenderunspor",
+      "coach": "Görkem Öncü",
+      "stadium": "5 Temmuz Stadyumu",
+      "totalValueEUR": 700000,
+      "players": [
+        {
+          "no": 28,
+          "name": "Baran Aksaka",
+          "pos": "CDM",
+          "age": 23,
+          "valueEUR": 100000
+        },
+        {
+          "no": 41,
+          "name": "Cengizhan Şarli",
+          "pos": "GK",
+          "age": 25,
+          "valueEUR": 100000
+        },
+        {
+          "no": 33,
+          "name": "Hüseyin Biler",
+          "pos": "RB",
+          "age": 24,
+          "valueEUR": 100000
+        },
+        {
+          "no": 11,
+          "name": "Mustafa Kapı",
+          "pos": "CM",
+          "age": 24,
+          "valueEUR": 75000
+        },
+        {
+          "no": 9,
+          "name": "Sevan Albay",
+          "pos": "ST",
+          "age": 21,
+          "valueEUR": 50000
+        },
+        {
+          "no": 5,
+          "name": "Ulaş Yılmaz",
+          "pos": "CDM",
+          "age": 23,
+          "valueEUR": 50000
+        },
+        {
+          "no": 7,
+          "name": "İsmail Yaşar",
+          "pos": "LW",
+          "age": 18,
+          "valueEUR": 50000
+        },
+        {
+          "no": 99,
+          "name": "Efe Geçili",
+          "pos": "CAM",
+          "age": 24,
+          "valueEUR": 25000
+        },
+        {
+          "no": 31,
+          "name": "Erbay Eker",
+          "pos": "CB",
+          "age": 35,
+          "valueEUR": 25000
+        },
+        {
+          "no": 4,
+          "name": "Hüseyin İçlek",
+          "pos": "CB",
+          "age": 23,
+          "valueEUR": 25000
+        },
+        {
+          "no": 8,
+          "name": "Talha Erdoğan",
+          "pos": "CAM",
+          "age": 26,
+          "valueEUR": 25000
+        },
+        {
+          "no": 88,
+          "name": "Ömer Gür",
+          "pos": "RB",
+          "age": 32,
+          "valueEUR": 25000
+        },
+        {
+          "no": 14,
+          "name": "Ali Gücenmez",
+          "pos": null,
+          "age": 18,
+          "valueEUR": 10000
+        },
+        {
+          "no": 10,
+          "name": "Berkay Güverçinci",
+          "pos": "RW",
+          "age": 20,
+          "valueEUR": 10000
+        },
+        {
+          "no": 23,
+          "name": "Furkan Enes Uyar",
+          "pos": "LB",
+          "age": 19,
+          "valueEUR": 10000
+        },
+        {
+          "no": 1,
+          "name": "Muhammet Eren Kazancı",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": 10000
+        },
+        {
+          "no": 80,
+          "name": "Necati Gench",
+          "pos": "LB",
+          "age": 26,
+          "valueEUR": 10000
+        },
+        {
+          "no": 65,
+          "name": "Eymen Emir",
+          "pos": "CM",
+          "age": 17,
+          "valueEUR": null
+        },
+        {
+          "no": 19,
+          "name": "Mehmet Ali Eğe",
+          "pos": "CAM",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 27,
+          "name": "İhsan Çirkin",
+          "pos": "RB",
+          "age": 18,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "Altınordu FK",
+      "coach": null,
+      "stadium": null,
+      "totalValueEUR": 0,
+      "players": [],
+      "status": "WITHDRAWN_RELEGATED",
+      "note": "2026/27 sezonunda ligden çekildi ve 10 Temmuz 2026'da TFF tarafından 3. Lig'e düşürüldü; Kırmızı Grup fikstürü 17 aktif takımla oynanmaktadır."
+    }
+  ]
+}

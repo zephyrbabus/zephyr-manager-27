@@ -1,0 +1,273 @@
+import type { ChangelogEntry } from '../engine/whatsNew';
+
+/** Yeni sürüm çıkarken: APP_VERSION'ı artır ve yeni sürüm kaydını listenin başına ekle. */
+export const APP_VERSION = '27.40.3';
+
+const t = (tr: string, en: string) => ({ tr, en });
+
+export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '27.40.3',
+    date: '24.12.2026',
+    title: t(
+      'Uyruk Eşlemeleri, Türkçe Mevki/GÜÇ Etiketleri, Transfer Dengesi ve Fikstür Kaydırma',
+      'Nationality Mapping, Turkish Role/Rating Labels, Market Balance & Fixture Scrolling',
+    ),
+    items: [
+      t(
+        '[Veri] Eksik (-) uyruğu bulunan 7 Galatasaray oyuncusunun uyrukları genel haritaya eklendi: Jankat Yılmaz (Türkiye), Wilfried Singo (Fildişi Sahili), Lesley Ugochukwu (Fransa), İlkay Gündoğan (Almanya), Renato Nhaga (Gine-Bissau), Leroy Sané (Almanya) ve Deniz Gül (Türkiye).',
+        '[Data] Added missing nationalities for 7 Galatasaray players to the global nationality map.',
+      ),
+      t(
+        '[Arayüz] Oyuncu satırlarındaki `0G 0A` gol/asist rozetlerine dinamik tooltip ve erişilebilir `aria-label` açıklaması ("X Gol, Y Asist") eklendi.',
+        '[UI] Added dynamic tooltips and aria-labels ("X Goals, Y Assists") to compact goal/assist badges.',
+      ),
+      t(
+        '[Türkçeleştirme] Arayüzde OVR etiketleri GÜÇ (Min GÜÇ, En Yüksek GÜÇ), mevki kodları ise Türkçe kısaltmalarla (KL, STP, SLB, SĞB, ÖLB, MO, OOS, SLK, SĞK, SNT) gösteriliyor.',
+        '[Localization] Displayed GÜÇ instead of OVR and Turkish role abbreviations across UI screens without altering internal data.',
+      ),
+      t(
+        '[Denge] Yüksek potansiyelli/as genç yıldızlar (Pau Cubarsí, Dean Huijsen, Johan Manzambi, Antonio Nusa, Endrick, Matias Fernandez-Pardo, Josh King) otomatik Kiralık Listesinden çıkarıldı; yıldız oyunculara (Lamine Yamal, Michael Olise vb.) başlangıçta en az 2–4 yıl sözleşme tanımlandı.',
+        '[Balance] Excluded high-potential young stars from automatic loan listing and guaranteed 2–4 year starting contracts for star players.',
+      ),
+      t(
+        '[Yeni] Fikstür "Aktif Ligler" yatay sekme satırına tıklanabilir sol/sağ (`<` / `>`) kaydırma okları eklendi; dokunmatik kaydırma korundu.',
+        '[New] Added clickable left/right scroll arrows to the Fixtures "Active Leagues" tab strip while preserving touch scrolling.',
+      ),
+    ],
+  },
+  {
+    version: '27.40.2',
+    date: '23.12.2026',
+    title: t(
+      'Temiz 2026-27 Lig JSON Senkronizasyonu ve Mükerrer Oyuncu Temizliği',
+      'Clean 2026-27 League JSON Sync & Duplicate Player Cleanup',
+    ),
+    items: [
+      t(
+        '[Veri] Trendyol Süper Lig (18 kulüp / 488 oyuncu) temiz kaynak JSON ile birebir senkronize edildi: Konyaspor 27 oyuncu (Blaz Kramer yok), Galatasaray Rafael Leão & Aleksey Batrakov ve Trabzonspor Mohamed Salah korundu.',
+        '[Data] Synced Trendyol Süper Lig (18 clubs / 488 players) verbatim with clean source JSON: Konyaspor 27 players (no Blaz Kramer), kept Galatasaray Rafael Leão & Aleksey Batrakov and Trabzonspor Mohamed Salah.',
+      ),
+      t(
+        '[Veri] La Liga (20 kulüp / 572 oyuncu): Deportivo Alavés\'teki 21 yaş CB Álvaro García kaldırıldı (Alavés 34); Rayo Vallecano\'daki 34 yaş LW Álvaro García korundu.',
+        '[Data] La Liga (20 clubs / 572 players): removed Deportivo Alavés 21yo CB Álvaro García (Alavés 34); kept Rayo Vallecano 34yo LW Álvaro García.',
+      ),
+      t(
+        '[Veri] MLS (30 kulüp / 836 oyuncu) Seattle Sounders Danny Musovski mükerreri ve Saudi Pro League (18 kulüp / 700 oyuncu) 7 aynı-kulüp mükerreri temizlendi.',
+        '[Data] Removed Seattle Sounders Danny Musovski duplicate in MLS (30 clubs / 836 players) and 7 same-club duplicates in Saudi Pro League (18 clubs / 700 players).',
+      ),
+      t(
+        '[Veri] turkiye_2026_27_superlig_ve_1lig.json (38 kulüp / 1.078 oyuncu; İstanbulspor 38, Gençlerbirliği hocası Çağdaş Atan) güncel dosyalarla doğrulandı; diğer 13 lig ve tff_3lig_grup2 (18 kulüp / 53 oyuncu) değiştirilmedi.',
+        '[Data] Verified turkiye_2026_27_superlig_ve_1lig.json (38 clubs / 1,078 players; İstanbulspor 38, Gençlerbirliği coach Çağdaş Atan); left the other 13 leagues and tff_3lig_grup2 (18 clubs / 53 players) untouched.',
+      ),
+    ],
+  },
+  {
+    version: '27.40.1',
+    date: '23.12.2026',
+    title: t(
+      '1280px Arayüz Düzeltmeleri, Transfer Dengesi ve Veri Temizliği',
+      '1280px Layout Fixes, Transfer Balance & Data Cleanup',
+    ),
+    items: [
+      t(
+        '[Düzeltme] 1280px masaüstü çözünürlüğünde üst bar taşması ve sol menü boşlukları düzeltildi; hiçbir ikon veya metin kırpılmıyor.',
+        '[Fix] Resolved topbar right-edge overflow and sidebar spacing at 1280px desktop so no icons or headings clip.',
+      ),
+      t(
+        '[Denge] Transfer piyasasında satılık oranı gerçekçi %5–%15 bandına çekildi (yıldız oyuncular otomatik listelenmez) ve "Tümü" filtresindeki 40+ yaş sayaç uyuşmazlığı giderildi.',
+        '[Balance] Rebalanced transfer-listed ratio to a realistic 5–15% (excluding stars unless explicitly listed) and fixed the age 40+ filter count mismatch.',
+      ),
+      t(
+        '[Veri] Tüm oyuncu, kulüp ve kadro verileri v27.40 kaynak JSON dosyalarıyla birebir korunacak şekilde geri alındı.',
+        '[Data] Preserved all player, club, and squad datasets verbatim from the v27.40 source JSON files.',
+      ),
+      t(
+        '[Yeni] Sol menüye doğrudan "Fikstür" kısayolu eklendi; boş kayıt çıkış butonu "Açılış Ekranına Dön" olarak güncellendi.',
+        '[New] Added direct "Fixtures" shortcut in the left sidebar and updated empty-save exit button copy.',
+      ),
+      t(
+        '[İyileştirme] Kaleciler için varsayılan antrenman odağı Kalecilik yapıldı; Türkçe terminoloji (KL/DEF/ORT/FOR, Taktisyen, Gözlemci, %XX), haftalık idman kartları, taktik preset butonları ve fikstür kartı kırpılmaları düzeltildi.',
+        '[Improvement] Defaulted goalkeeper training focus to Goalkeeping; standardized Turkish labels (KL/DEF/ORT/FOR, Taktisyen, %XX) and fixed training, tactics, and fixture card truncation.',
+      ),
+    ],
+  },
+  {
+    version: '27.40',
+    date: '22.12.2026',
+    title: t(
+      '3D GLB Oyuncu/Kaleci Rig ve Modüler Stadyum Entegrasyonu',
+      '3D GLB Player/Goalkeeper Rig & Modular Stadium Integration',
+    ),
+    items: [
+      t(
+        '[Yeni] 3D maç motoruna yeni animasyonlu futbolcu (player_rig.glb) ve kaleci (goalkeeper_rig.glb) modelleri eklendi.',
+        '[New] Added new animated outfield player (player_rig.glb) and goalkeeper (goalkeeper_rig.glb) models to the 3D match engine.',
+      ),
+      t(
+        '[Yeni] Modüler gece stadyumu (stadium_modular.glb), FIFA ölçülerinde kale/file (goal_net.glb) ve saha kenarı ekipmanları (pitch_props.glb) sahneye entegre edildi.',
+        '[New] Integrated the modular night stadium (stadium_modular.glb), FIFA-regulation goal/net (goal_net.glb), and pitch-side props (pitch_props.glb) into the scene.',
+      ),
+      t(
+        '[İyileştirme] Kulüp forma, şort ve çorap renkleri çalışma zamanında (rig.ts) yeni 3D modellere dinamik olarak uygulanıyor.',
+        '[Improvement] Club jersey, shorts, and socks colors are dynamically applied at runtime (rig.ts) to the new 3D models.',
+      ),
+      t(
+        '[İyileştirme] Koşu, dripling, pas, şut ve kaleci kurtarış animasyonları maç motoru durumlarıyla eşleştirildi.',
+        '[Improvement] Running, dribbling, passing, shooting, and goalkeeper save animations are now mapped directly to match engine states.',
+      ),
+    ],
+  },
+  {
+    version: '27.39',
+    date: '22.12.2026',
+    title: t(
+      'Oyuncu Detay Kartı Responsive Düzen, Türkçe Antrenman Odağı ve Transfer/Kiralık Panelleri',
+      'Player Detail Modal Responsive Layout, Turkish Training Focus & Inline Transfer/Loan Panels',
+    ),
+    items: [
+      t(
+        '[Modal Düzeni] Oyuncu detay kartı sabit üst başlık (ad, forma no, mevki, yaş, OVR/POT, moral, gelişim ve kapatma butonu) ve ince koyu temalı özel kaydırmalı gövdeyle 1280×720 dahil tüm yatay tablet ve kısa ekranlarda taşmadan çalışacak şekilde güncellendi.',
+        '[Modal Layout] Updated player detail card with fixed header and slim dark custom-scrollbar body so nothing clips on landscape tablets or short screens (including 1280×720).',
+      ),
+      t(
+        '[Türkçe Antrenman Odağı] Dengeli, Fiziksel, Hücum, Savunma ve Toparlanma butonları Türkçeleştirildi; kalecilere özel Kalecilik odağı ile gelişim hızı, yorgunluk ve sakatlık riski (%XX) bilgi satırı eklendi.',
+        '[Training Focus] Localized Balanced, Physical, Attack, Defense, and Recovery focuses; added dedicated Goalkeeping focus for GKs plus weekly growth, fatigue, and injury risk percentages.',
+      ),
+      t(
+        '[Transfer & Kiralık Panelleri] Kadro statüsü butonları dengeli 5\'li satır düzenine alındı; Transfer Listesine Koy ve Kiralık Listesine Koy seçildiğinde modal içi detaylı ayar panelleri (bonservis kaydırıcı, fiyat tipi, takas, süre, maaş payı, satın alma maddesi, oyun süresi) açılıyor.',
+        '[Transfer & Loan Panels] Balanced the 5 status buttons into a single desktop row and added inline expandable Transfer List and Loan List configuration panels directly inside the player modal.',
+      ),
+      t(
+        '[Statü Etkileri] Satılamaz İlan Et (+4 moral, teklif akışı kısıtlama) ve Kadro Dışı Bırak (-12 moral, indirimli ilgi) seçimleri oyuncu moralini ve piyasa davranışını gerçek zamanlı etkileyip kalıcı olarak kaydediliyor.',
+        '[Status Effects] Not For Sale (+4 morale, suppressed bids) and Freeze Out (-12 morale, cut-price interest) now genuinely impact morale and market behavior and persist in saves.',
+      ),
+      t(
+        '[2D Maç HUD] 0\'-90\' zaman çizelgesi üst skor barının altına sabitlendi ve alt panel gizleme butonuyla çakışan yinelenen yazı kaldırıldı; akıllı isim etiketlerine çakışma önleme eklendi.',
+        '[2D Match HUD] Anchored the 0\'-90\' timeline under the scoreboard, removed duplicate bottom canvas readout behind the HUD toggle, and added smart label collision avoidance.',
+      ),
+    ],
+  },
+  {
+    version: '27.38',
+    date: '22.12.2026',
+    title: t(
+      'FM27 2D Maç Motoru, Detaylı Antrenman, Transfer/Kiralık Listesi ve QA Düzeltmeleri',
+      'FM27 2D Match Engine, Detailed Training, Transfer/Loan Listings & QA Fixes',
+    ),
+    items: [
+      t(
+        '[Kritik Düzeltme] Kulüp Seçimi ekranında lig değiştirip Esc ile Ana Menüye dönüldüğünde DEVAM ET kartının kaybolması sorunu giderildi.',
+        '[Critical Fix] Fixed the active career CONTINUE card disappearing after switching leagues in Club Select and pressing Esc.',
+      ),
+      t(
+        '[2D Maç Motoru] Tepeden bakış 2D görünümü yenilendi: yumuşak hareket interpolasyonu, kulüp renkli tokenlarda okunaklı forma numarası, gölge, hakem/yan hakem tokenları, top izi, yalnızca aktif oyuncular için akıllı isim etiketi.',
+        '[2D Match Engine] Upgraded top-down 2D view with smooth interpolation, club-colored shirt-number tokens, shadows, officials, ball trail, and smart key-player labels.',
+      ),
+      t(
+        '[Maç HUD] Olay bannerı küçültülerek köşeye taşındı; alt kısma canlı topa sahip olma/momentum çubuğu, tek satır spiker şeridi ve üst kısma 0\'-90\' önemli an noktaları eklendi.',
+        '[Match HUD] Shrunk and moved event banners to the corner; added live possession/momentum bar, single-line commentary strip, and 0\'-90\' timeline dots.',
+      ),
+      t(
+        '[Taktik İsimleri] 3D/2D taktik sahasında kırpılan futbolcu isimleri düzeltildi; oyuncu isim/soyadı ana etiket, mevki küçük ikincil rozet olarak gösteriliyor.',
+        '[Tactics Pitch] Fixed truncated player names on the 3D/2D tactics pitch; full name/surname is now primary with compact role tag.',
+      ),
+      t(
+        '[Antrenman] Pazartesi-Pazar 7 günlük program blokları, yoğunluk/sakatlık riski dengesi, bireysel rol/özellik/zayıf ayak odağı ve 4-12 haftalık gelişim trend okları eklendi.',
+        '[Training] Added Mon-Sun 7-day schedule blocks, intensity/injury risk balance, individual role/attribute/weak-foot focus, and 4-12 week trend arrows.',
+      ),
+      t(
+        '[Transfer & Kiralık] Tüm 18 ligi tarayan genişletilmiş pazar havuzu, Sözleşmesi Bitecekler sekmesi, detaylı Transfer/Kiralık Listesine Koy pencereleri (satış payı, bonuslar, maaş paylaşımı, opsiyon) ve Kadro Dışı/Satılamaz statüleri eklendi.',
+        '[Transfers & Loans] Expanded market across all 18 leagues with Expiring Contracts tab, detailed Transfer/Loan Listing modals (sell-on, bonuses, wage share, buy option), and Frozen/Not For Sale statuses.',
+      ),
+      t(
+        '[Veri & Arayüz] Gerçekçi olmayan kulüp-oyuncu eşleştirmeleri ve Trabzonspor Mohamed Salah kaydı temizlendi; üst bar kulüp adı kırpılması, boş kayıt çıkış uyarısı, ayarlar varsayılana sıfırlama, Türkçe %XX biçimi ve erişilebilirlik iyileştirildi.',
+        '[Data & UI] Cleaned unrealistic player-club assignments and removed Mohamed Salah from Trabzonspor; fixed top-bar club truncation, empty-save exit text, settings reset, Turkish %XX formatting, and accessibility.',
+      ),
+    ],
+  },
+  {
+    version: '27.37',
+    date: '20.12.2026',
+    title: t(
+      '3D Maç Motoru Akıcılık ve Performans İyileştirmesi',
+      '3D Match Engine Fluidity & Performance Update',
+    ),
+    items: [
+      t(
+        '[Düzeltme] 3D maç motorunda top kontrolü sonrası dripling ve şut öncesinde yaşanan duraksama (stop-and-go) sorunu giderildi.',
+        '[Fix] Resolved the stop-and-go hesitation during post-control dribbling and pre-shot sequences in the 3D match engine.',
+      ),
+      t(
+        '[İyileştirme] Oyuncu hız/ivmelenme geçişleri ve top sürme senkronizasyonu yumuşatılarak şut hazırlığı daha akıcı hale getirildi.',
+        '[Improvement] Smoothed player velocity/acceleration transitions and dribble-ball synchronization for more fluid shot preparation.',
+      ),
+      t(
+        '[Performans] Maç içi olay bildirimleri (değişiklik, kart vb.) sırasında oluşan mikro takılmalar azaltıldı.',
+        '[Performance] Reduced micro-stutters triggered during in-match event banners (substitutions, cards, etc.).',
+      ),
+    ],
+  },
+  {
+    version: '27.36',
+    title: t(
+      '18 LİGİN VERİLERİ YENİLENDİ – 2026/27 SEZONU',
+      'ALL 18 LEAGUES UPDATED – 2026/27 SEASON',
+    ),
+    items: [
+      t(
+        'Oyundaki tüm 18 lig 2026/27 sezonu verileriyle güncellendi.',
+        'All 18 leagues in the game are now updated with 2026/27 season data.',
+      ),
+      t(
+        'La Liga (20 kulüp / 573 oyuncu), Serie A (20 / 571), Bundesliga (18 / 500), Ligue 1 (18 / 527), MLS (30 / 837) ve Saudi Pro League (18 / 707) veri tabanına eklendi.',
+        'Added La Liga (20 clubs / 573 players), Serie A (20 / 571), Bundesliga (18 / 500), Ligue 1 (18 / 527), MLS (30 / 837), and Saudi Pro League (18 / 707).',
+      ),
+      t(
+        'Türkiye ligleri ve önceki Avrupa ligleri korundu (toplam 350 kulüp).',
+        'All Turkish leagues and previously integrated European leagues are preserved (350 clubs total).',
+      ),
+      t(
+        'Eksik oyuncu bilgileri (forma numarası, mevki, yaş, piyasa değeri) deterministik olarak tamamlandı; sıfır null/NaN/€0 garantilendi.',
+        'Missing player fields (shirt number, position, age, market value) were deterministically filled with zero null/NaN/€0 values.',
+      ),
+      t(
+        'Geçici teknik direktörler (MLS: 6, Suudi Arabistan: 1) "Geçici" etiketiyle doğru şekilde tanımlandı.',
+        'Interim/caretaker coaches (MLS: 6, Saudi Pro League: 1) are cleanly tagged with the "Interim" badge.',
+      ),
+      t(
+        'Kulüp ve oyuncu ID bütünlüğü, lisans yapısı (ZEPHYR-FULL) ve mevcut kariyer kayıtları korundu.',
+        'Club and player ID integrity, licensing (ZEPHYR-FULL), and existing career saves remain preserved.',
+      ),
+    ],
+  },
+  {
+    version: '27.35',
+    title: t(
+      'Akıllı Duran Toplar, 3D Animasyon Düzeltmeleri & Yenilenen Arayüz',
+      'Smart Set Pieces, 3D Animation Fixes & Refined Interface',
+    ),
+    items: [
+      t(
+        'Akıllı Duran Top & Kaptan Seçimi: Penaltıcı artık kaleciye, kornerler stoperlere düşmüyor; şut, pas ve mevki uyumuna göre otomatik atama ve "Otomatik En İyi Görevliler" butonu eklendi.',
+        'Smart Set-Piece & Captain Picker: Goalkeepers are no longer defaulted to penalties or centre-backs to corners; automatic role-aware assignment and a one-click "Auto-Assign Best Takers" button were added.',
+      ),
+      t(
+        '3\'lü/5\'li Savunma & İki Ayrı En İyi 11 Seçeneği: 3-5-2 ve benzeri dizilişlerde doğru LWB/RWB/LM/RM etiketleri kullanılıyor; "Mevcut Dizilişte En İyi 11" seçili dizilişi korurken "En İyi Taktik & 11 (⭐)" en güçlü şablonu kurar.',
+        'Back-3/5 Roles & Dual Best XI Options: 3-5-2 and similar formations use proper LWB/RWB/LM/RM labels and natural realignment; "Best XI in Current Formation" keeps your shape while "Best Tactics & XI (⭐)" picks the strongest overall setup.',
+      ),
+      t(
+        '3D Gol Tekrarı & Oyuncu Kariyeri Maç Düzeltmeleri: 3D gol tekrarı iskelet pozları düzeltildi, oyuncu kariyeri canlı kilit anları ve yedekten oyuna girme bağlantıları aktif edildi, 3D taktik kamerası iki kale ve kaleciyi ilk kareden gösterecek şekilde ayarlandı.',
+        '3D Goal Replay & Player Career Fixes: Fixed articulated pose mapping in 3D goal replays, restored Player Career key moments and bench sub-ins inside live matches, and widened the default 3D tactics camera to frame both goals and the GK from frame one.',
+      ),
+      t(
+        'Akıllı Yedek Önerisi & Sayaç Düzeltmesi: Canlı değişiklik önerisi artık uyumlu yan mevkilerdeki daha yüksek reytingli oyuncuları değerlendirir; değişiklik sonrası yedek kulübesindeki hatalı "kadro dışı" sayacı düzeltildi.',
+        'Smarter Sub Suggestions & Bench Counter Fix: In-match substitution advice now evaluates higher-rated compatible roles across nearby positions, and the erroneous post-sub "out of squad" counter was fixed.',
+      ),
+      t(
+        'Arayüz, Türkçe Yerelleştirme & Kararlılık: Tek satırlı üst bilgi çubuğu, tüm öğeleri (Ayarlar dahil) sığdıran sol menü, Türkçe mentalite/tempo etiketleri, çakışmayan ince çerez şeridi ve sıfır tip hatası sağlandı.',
+        'UI Polish, Localization & Stability: Introduced a single-row desktop header, tighter sidebar fitting all items without clipping, localized mentality/tempo labels, a non-overlapping compact consent bar, and clean TypeScript validation.',
+      ),
+    ],
+  },
+];

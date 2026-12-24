@@ -1,0 +1,233 @@
+import React, { useRef, useState } from 'react';
+import { Check, Copy, Download, FileKey2, FileText, Upload } from 'lucide-react';
+import { careerStore } from '../engine/saveStore';
+import { decodeSaveCode, encodeSaveCode } from '../engine/soulAndBalanceEngine';
+
+interface Props {
+  language: 'tr' | 'en' | string;
+  /** İçe aktarılan ham kayıt nesnesini uygulama durumuna uygular. */
+  onImport: (value: unknown) => void;
+}
+
+/** Kariyeri hem .json dosyası hem de tek tuşla Metin Kodu (ZM27:) olarak dışa/içe aktarır. */
+export const SaveBackupPanel: React.FC<Props> = ({ language, onImport }) => {
+  const tr = language === 'tr';
+  const fileRef = useRef<HTMLInputElement | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+  const [codeValue, setCodeValue] = useState<string>('');
+  const [showCodeBox, setShowCodeBox] = useState<boolean>(false);
+  const [copiedCode, setCopiedCode] = useState<boolean>(false);
+
+  const doExportFile = async () => {
+    careerStore.flush();
+    const text = careerStore.exportText();
+    if (!text) {
+      setMsg(tr ? 'Dışa aktarılacak kayıt bulunamadı.' : 'No save found to export.');
+      return;
+    }
+    const name = `zm27-kayit-${new Date().toISOString().slice(0, 10)}.json`;
+    try {
+      const file = new File([text], name, { type: 'application/json' });
+      const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
+      if (nav.canShare?.({ files: [file] })) {
+        await nav.share({ files: [file], title: 'ZM27 kayıt yedeği' });
+        setMsg(tr ? 'Yedek paylaşıldı.' : 'Backup shared.');
+        return;
+      }
+    } catch {
+      /* paylaşım iptal/başarısız: indirmeyi dene */
+    }
+    try {
+      const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      setMsg(tr ? 'JSON yedeği indirildi.' : 'JSON backup downloaded.');
+    } catch {
+      setMsg(tr ? 'Dışa aktarma başarısız.' : 'Export failed.');
+    }
+  };
+
+  const doGenerateTextCode = async () => {
+    careerStore.flush();
+    const text = careerStore.exportText();
+    if (!text) {
+      setMsg(tr ? 'Kod oluşturulacak aktif kayıt bulunamadı.' : 'No save found to encode.');
+      return;
+    }
+    const encoded = encodeSaveCode(text);
+    setCodeValue(encoded);
+    setShowCodeBox(true);
+    try {
+      await navigator.clipboard.writeText(encoded);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 2200);
+      setMsg(
+        tr
+          ? 'Kayıt metin kodu (ZM27:) oluşturuldu ve panoya kopyalandı! Notlarınıza yapıştırıp saklayabilirsiniz.'
+          : 'Save code (ZM27:) generated and copied to clipboard!'
+      );
+    } catch {
+      setMsg(
+        tr
+          ? 'Kayıt metin kodu oluşturuldu; aşağıdaki kutudan kopyalayabilirsiniz.'
+          : 'Save code generated below.'
+      );
+    }
+  };
+
+  const doImportFile = async (file: File | undefined) => {
+    if (!file) return;
+    const value = careerStore.parseImport(await file.text());
+    if (!value) {
+      setMsg(tr ? 'Geçersiz yedek dosyası.' : 'Invalid backup file.');
+      return;
+    }
+    careerStore.unlock();
+    onImport(value);
+    setMsg(tr ? 'JSON yedeği başarıyla yüklendi.' : 'JSON backup restored.');
+  };
+
+  const doImportTextCode = () => {
+    const decoded = decodeSaveCode(codeValue);
+    if (!decoded.valid) {
+      setMsg(decoded.reason);
+      return;
+    }
+    const value = careerStore.parseImport(decoded.jsonText);
+    if (!value) {
+      setMsg(tr ? 'Kayıt kodu çözüldü ancak kariyer yapısı doğrulanamadı.' : 'Invalid save payload.');
+      return;
+    }
+    careerStore.unlock();
+    onImport(value);
+    setMsg(tr ? 'Metin kodundan kariyer başarıyla geri yüklendi!' : 'Career restored from text code!');
+  };
+
+  return (
+    <section
+      aria-label={tr ? 'Kayıt Güvencesi' : 'Save Backup'}
+      className="relative overflow-hidden rounded-2xl border border-[#00e5ff]/55 bg-[#041224]/82 backdrop-blur-md p-4 sm:p-6 space-y-4 shadow-[0_0_28px_rgba(0,229,255,0.14)]"
+    >
+      {/* Top highlight hairline + subtle diagonal beam */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-10 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#00e5ff]/85 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-12 -top-8 bottom-0 w-72 -skew-x-12 bg-gradient-to-b from-[#00e5ff]/10 via-[#00e5ff]/5 to-transparent"
+      />
+
+      <div className="relative z-10 flex items-start gap-3.5">
+        <div
+          aria-hidden="true"
+          className="w-11 h-11 rounded-xl border border-[#00e5ff]/45 bg-[#061c33]/90 shadow-[inset_0_0_16px_rgba(0,229,255,0.22),0_0_18px_rgba(0,229,255,0.16)] flex items-center justify-center shrink-0"
+        >
+          <FileText className="w-5 h-5 text-[#00e5ff]" />
+        </div>
+        <div className="min-w-0">
+          <h3 className="font-display font-bold text-base sm:text-lg text-white leading-snug">
+            {tr ? 'Kayıt Güvencesi (JSON & Metin Kodu)' : 'Save Backup (JSON & Text Code)'}
+          </h3>
+          <p className="text-xs sm:text-[13px] text-slate-300/90 mt-0.5 leading-relaxed">
+            {tr
+              ? 'Tarayıcı önbelleği temizlense bile emeğinizin gitmemesi için tek tuşla .json dosyası veya ZM27 metin kodu alın.'
+              : 'Export your career as a .json file or a copyable ZM27 text code.'}
+          </p>
+        </div>
+      </div>
+
+      <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+        <button
+          type="button"
+          onClick={doExportFile}
+          className="min-h-[46px] px-4 py-2.5 rounded-xl bg-[#b7ff4a] hover:bg-[#c8ff70] text-[#041008] font-display font-extrabold text-xs sm:text-[13px] inline-flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(183,255,74,0.32)] transition-all cursor-pointer whitespace-nowrap"
+        >
+          <Download className="w-4 h-4 shrink-0" />
+          <span>{tr ? 'JSON Dışa Aktar' : 'Export JSON'}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => fileRef.current?.click()}
+          className="min-h-[46px] px-4 py-2.5 rounded-xl border border-[#00e5ff]/35 bg-[#06172a]/90 hover:border-[#00e5ff]/80 hover:bg-[#09213a] text-slate-100 font-display font-semibold text-xs sm:text-[13px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap"
+        >
+          <Upload className="w-4 h-4 text-[#7dd3fc] shrink-0" />
+          <span>{tr ? 'JSON Yükle' : 'Import JSON'}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => void doGenerateTextCode()}
+          className="min-h-[46px] px-4 py-2.5 rounded-xl border border-[#00e5ff]/55 bg-[#07213a]/90 hover:border-[#00e5ff] hover:bg-[#0b2b4a] text-white font-display font-semibold text-xs sm:text-[13px] inline-flex items-center justify-center gap-2 shadow-[0_0_16px_rgba(0,229,255,0.14)] transition-all cursor-pointer whitespace-nowrap"
+        >
+          {copiedCode ? (
+            <Check className="w-4 h-4 text-[#b7ff4a] shrink-0" />
+          ) : (
+            <Copy className="w-4 h-4 text-[#00e5ff] shrink-0" />
+          )}
+          <span>{tr ? 'Metin Kodu Oluştur & Kopyala' : 'Copy Save Code'}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setShowCodeBox((v) => !v)}
+          aria-expanded={showCodeBox}
+          className="min-h-[46px] px-4 py-2.5 rounded-xl border border-[#00e5ff]/35 bg-[#06172a]/90 hover:border-[#00e5ff]/80 hover:bg-[#09213a] text-slate-100 font-display font-semibold text-xs sm:text-[13px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap"
+        >
+          <FileKey2 className="w-4 h-4 text-[#7dd3fc] shrink-0" />
+          <span>
+            {showCodeBox ? (tr ? 'Kodu Gizle' : 'Hide Code') : tr ? 'Metin Kodu Yapıştır' : 'Paste Code'}
+          </span>
+        </button>
+
+        <input
+          ref={fileRef}
+          type="file"
+          accept="application/json,.json"
+          className="hidden"
+          onChange={(e) => {
+            void doImportFile(e.target.files?.[0]);
+            e.target.value = '';
+          }}
+        />
+      </div>
+
+      {showCodeBox && (
+        <div className="relative z-10 pt-3 space-y-2.5 border-t border-[#00e5ff]/25">
+          <label htmlFor="zm27-save-code-input" className="block text-xs text-slate-300">
+            {tr
+              ? 'Dışa aktardığınız ZM27:... kodunu saklayın veya buraya yapıştırıp "Koddan Geri Yükle" butonuna basın:'
+              : 'Copy or paste your ZM27:... save code below:'}
+          </label>
+          <textarea
+            id="zm27-save-code-input"
+            rows={3}
+            value={codeValue}
+            onChange={(e) => setCodeValue(e.target.value)}
+            placeholder="ZM27:..."
+            className="w-full rounded-xl bg-[#030d19]/95 border border-[#00e5ff]/35 px-3.5 py-2.5 text-xs font-mono text-slate-100 focus:outline-none focus:border-[#00e5ff]"
+          />
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={doImportTextCode}
+              className="min-h-[42px] px-5 py-2 rounded-xl bg-gradient-to-r from-[#22e8ff] to-[#00cce6] hover:from-[#53f0ff] hover:to-[#22e8ff] text-[#031320] text-xs font-display font-extrabold shadow-[0_0_16px_rgba(0,229,255,0.3)] cursor-pointer"
+            >
+              {tr ? 'Koddan Geri Yükle' : 'Restore From Code'}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {msg && (
+        <div role="status" className="relative z-10 text-xs text-[#00e5ff] font-medium">
+          {msg}
+        </div>
+      )}
+    </section>
+  );
+};

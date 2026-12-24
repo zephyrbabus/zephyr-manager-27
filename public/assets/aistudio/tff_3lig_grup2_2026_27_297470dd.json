@@ -1,0 +1,532 @@
+{
+  "season": "2026/27",
+  "league": "TFF 3. Lig - 2. Grup",
+  "updatedAt": "2026-12-19",
+  "sourceNote": "sporindex.com dizin kısıtı nedeniyle kısmi veri: teknik direktörler/stadyumlar ve Altay tam kadrosu (ofsayt.com) ile diğer kulüplerin doğrulanmış kısmi kayıtları",
+  "clubCount": 18,
+  "playerCount": 53,
+  "clubs": [
+    {
+      "name": "1922 Akşehirspor",
+      "coach": "Emre Özbayer",
+      "stadium": "Akşehir Nasrettin Hoca Stadı",
+      "totalValueEUR": null,
+      "players": [
+        {
+          "no": null,
+          "name": "Uğur Özder",
+          "pos": null,
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Osman Gümüş",
+          "pos": null,
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Akın Arıcan",
+          "pos": null,
+          "age": null,
+          "valueEUR": null
+        }
+      ],
+      "note": "sporindex.com kulüp sayfası dizinlenmediği için tam kadro doğrulanamadı; golcü listesinden 3 oyuncu eklendi."
+    },
+    {
+      "name": "Alanya 1221 FSK",
+      "coach": "Bulut Ferruhlar",
+      "stadium": "Milli Egemenlik Stadyumu",
+      "totalValueEUR": null,
+      "players": [],
+      "note": "Tam kadro açık kaynaklardan doğrulanamadı."
+    },
+    {
+      "name": "Altay SK",
+      "coach": "Tuna Üzümcü",
+      "stadium": "Alsancak Mustafa Denizli Stadı",
+      "totalValueEUR": null,
+      "players": [
+        {
+          "no": 1,
+          "name": "Ulaş Hasan Özçelik",
+          "pos": "GK",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 13,
+          "name": "Arhan Deniz",
+          "pos": null,
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 12,
+          "name": "Kerem Can Göksal",
+          "pos": null,
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Galip Semih Mendeş",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 28,
+          "name": "Nurullah Efe Kocatürk",
+          "pos": "LB",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 18,
+          "name": "Salih Oktay",
+          "pos": "LB",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 34,
+          "name": "Anıl Serhan Öztürk",
+          "pos": "RB",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 30,
+          "name": "Yunus Efe Sarıkaya",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 5,
+          "name": "Sefa Özdemir",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": null
+        },
+        {
+          "no": 20,
+          "name": "Mert Yıldırım",
+          "pos": "RB",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 15,
+          "name": "Ahmet Yakup Çoban",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 3,
+          "name": "İbrahim Kıravi",
+          "pos": "LB",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 4,
+          "name": "Arif Yanarlı",
+          "pos": "CB",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 32,
+          "name": "Yiğit Erdem Gençtürk",
+          "pos": null,
+          "age": 17,
+          "valueEUR": null
+        },
+        {
+          "no": 2,
+          "name": "Mert Tiyanşan",
+          "pos": "CB",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 35,
+          "name": "Ali Kızılkuyu",
+          "pos": "CAM",
+          "age": 25,
+          "valueEUR": null
+        },
+        {
+          "no": 33,
+          "name": "Özay Hepgüler",
+          "pos": "CDM",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 25,
+          "name": "İsa Toygar Ekinci",
+          "pos": "CDM",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 48,
+          "name": "Oktay Özdede",
+          "pos": "CAM",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 27,
+          "name": "Sani Gerçek",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 39,
+          "name": "Ahmet Enes Erdem",
+          "pos": null,
+          "age": 17,
+          "valueEUR": null
+        },
+        {
+          "no": 23,
+          "name": "Kemal Şen",
+          "pos": null,
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 24,
+          "name": "Osman Utkan Gülalan",
+          "pos": "CM",
+          "age": 17,
+          "valueEUR": null
+        },
+        {
+          "no": 21,
+          "name": "Çınar Taha Aydöner",
+          "pos": null,
+          "age": 17,
+          "valueEUR": null
+        },
+        {
+          "no": 22,
+          "name": "Mehmet Nur Kaymaz",
+          "pos": "RW",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 14,
+          "name": "Efe Pehlivan",
+          "pos": "LW",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 7,
+          "name": "Caner Baycan",
+          "pos": "LW",
+          "age": 24,
+          "valueEUR": null
+        },
+        {
+          "no": 11,
+          "name": "Murat Uluç",
+          "pos": "ST",
+          "age": 45,
+          "valueEUR": null
+        },
+        {
+          "no": 26,
+          "name": "Mehmet Baran Köse",
+          "pos": null,
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 29,
+          "name": "Barış Şentürk",
+          "pos": "RW",
+          "age": 17,
+          "valueEUR": null
+        },
+        {
+          "no": 99,
+          "name": "Ferhat Öncel",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Deniz Kadah",
+          "pos": "ST",
+          "age": 40,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Ünal Alihan Kavlak",
+          "pos": "ST",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 9,
+          "name": "Mehmet Onur Yıldız",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": null
+        }
+      ],
+      "note": "Kadro ofsayt.com (Aralık 2026) üzerinden alındı; piyasa değerleri kaynakta boş."
+    },
+    {
+      "name": "Ayvalıkgücü Belediyespor",
+      "coach": "Mehmet Yıkılmazdağ",
+      "stadium": null,
+      "totalValueEUR": null,
+      "players": [],
+      "note": "Tam kadro ve stadyum açık kaynaklardan doğrulanamadı."
+    },
+    {
+      "name": "Balıkesirspor",
+      "coach": "Cem Kavçak",
+      "stadium": "Balıkesir Atatürk Stadyumu",
+      "totalValueEUR": null,
+      "players": [
+        {
+          "no": 10,
+          "name": "Emre Gemici",
+          "pos": "ST",
+          "age": 32,
+          "valueEUR": null
+        }
+      ],
+      "note": "Tam kadro doğrulanamadı; sporindex.com üzerinden Emre Gemici doğrulandı."
+    },
+    {
+      "name": "Bigaspor",
+      "coach": "Cüneyt Aytürk",
+      "stadium": null,
+      "totalValueEUR": null,
+      "players": [],
+      "note": "Tam kadro ve stadyum açık kaynaklardan doğrulanamadı."
+    },
+    {
+      "name": "Bucaspor 1928",
+      "coach": null,
+      "stadium": "Yeni Buca Stadyumu",
+      "totalValueEUR": null,
+      "players": [],
+      "note": "Yasin Güleryüz 1 Aralık 2026'da istifa etti; yeni teknik direktör ve tam kadro doğrulanamadı."
+    },
+    {
+      "name": "Bursa Yıldırımspor",
+      "coach": "Fazlı Tan",
+      "stadium": null,
+      "totalValueEUR": null,
+      "players": [],
+      "note": "Tam kadro ve stadyum açık kaynaklardan doğrulanamadı."
+    },
+    {
+      "name": "Denizli İdman Yurdu 1959",
+      "coach": "Gökhan Kaynak",
+      "stadium": null,
+      "totalValueEUR": null,
+      "players": [],
+      "note": "Tam kadro ve stadyum açık kaynaklardan doğrulanamadı."
+    },
+    {
+      "name": "Eskişehir Anadolu SF",
+      "coach": "Özcan Sert",
+      "stadium": "Osmangazi Üniversitesi Futbol Sahası",
+      "totalValueEUR": null,
+      "players": [],
+      "note": "Tam kadro açık kaynaklardan doğrulanamadı."
+    },
+    {
+      "name": "Eskişehirspor",
+      "coach": "Hakan Şapcı",
+      "stadium": "Prof. Dr. Fethi Heper Stadyumu",
+      "totalValueEUR": null,
+      "players": [
+        {
+          "no": null,
+          "name": "Eren Damar",
+          "pos": null,
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Arda Okumuş",
+          "pos": null,
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Emre Tangeldi",
+          "pos": null,
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Osman Arslantaş",
+          "pos": null,
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Fırat Sarı",
+          "pos": null,
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Emre Sarıkaya",
+          "pos": null,
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Sarper Çağlar",
+          "pos": null,
+          "age": null,
+          "valueEUR": null
+        }
+      ],
+      "note": "Tam kadro doğrulanamadı; 19 Aralık 2026 kamp kadrosu haberinden 7 oyuncu eklendi."
+    },
+    {
+      "name": "Etimesgutspor",
+      "coach": "Aykan Atik",
+      "stadium": null,
+      "totalValueEUR": 190000,
+      "players": [
+        {
+          "no": null,
+          "name": "Hasan Kılıç",
+          "pos": null,
+          "age": null,
+          "valueEUR": 190000
+        }
+      ],
+      "note": "Tam kadro doğrulanamadı; Flashscore üzerinden Hasan Kılıç (190.000 EUR) doğrulandı."
+    },
+    {
+      "name": "Gaziemir GOG",
+      "coach": "Ulaş Şırlancı",
+      "stadium": "Bornova Aziz Kocaoğlu Stadyumu",
+      "totalValueEUR": null,
+      "players": [
+        {
+          "no": null,
+          "name": "Mustafa Çalışkan",
+          "pos": null,
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Miraç Furkan Türközü",
+          "pos": null,
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Işıkcan Koca",
+          "pos": null,
+          "age": null,
+          "valueEUR": null
+        }
+      ],
+      "note": "Tam kadro doğrulanamadı; sporindex.com golcü listesinden 3 oyuncu eklendi."
+    },
+    {
+      "name": "Gemlik Sümerbey",
+      "coach": "Mesut Çaytemel",
+      "stadium": null,
+      "totalValueEUR": null,
+      "players": [],
+      "note": "Tam kadro ve stadyum açık kaynaklardan doğrulanamadı."
+    },
+    {
+      "name": "Karşıyaka SK",
+      "coach": "Zafer Uysal",
+      "stadium": "Alsancak Mustafa Denizli Stadı",
+      "totalValueEUR": null,
+      "players": [
+        {
+          "no": null,
+          "name": "Ababacar Sarr",
+          "pos": "LW",
+          "age": 24,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Wes McDonald",
+          "pos": "LW",
+          "age": 29,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Mohamed Mbaye",
+          "pos": "CM",
+          "age": 26,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Yoane Lasme",
+          "pos": "ST",
+          "age": 27,
+          "valueEUR": null
+        }
+      ],
+      "note": "Tam kadro doğrulanamadı; fmag.tr (15 Aralık 2026) üzerinde listelenen 4 oyuncu eklendi."
+    },
+    {
+      "name": "Kepezspor",
+      "coach": "Serkan Söğüt",
+      "stadium": null,
+      "totalValueEUR": null,
+      "players": [],
+      "note": "Tam kadro ve stadyum açık kaynaklardan doğrulanamadı."
+    },
+    {
+      "name": "Söke 1970",
+      "coach": "Mustafa Ali Gözlükaya",
+      "stadium": null,
+      "totalValueEUR": null,
+      "players": [],
+      "note": "Tam kadro ve stadyum açık kaynaklardan doğrulanamadı."
+    },
+    {
+      "name": "Uşakspor",
+      "coach": "Engin Dursun",
+      "stadium": null,
+      "totalValueEUR": null,
+      "players": [],
+      "note": "Engin Dursun Aralık 2026'da beklenen/yeni görevlendirme; tam kadro ve stadyum doğrulanamadı."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zephyrmanager27.ai.studio/sitemap.xml

@@ -1,0 +1,5054 @@
+{
+  "season": "2026/27",
+  "league": "Saudi Pro League",
+  "updatedAt": "2026-12-23",
+  "sourceNote": "2026/27 Saudi Pro League sezonu: oyuncu kadroları, forma numaraları, yaş, mevki ve tahmini piyasa değerleri Total Sports Hub (2026-12-19); teknik direktörler ve stadyumlar Wikipedia 2026–27 Saudi Pro League sayfasından alınmıştır. Doğrulanamayan alanlar null bırakılmıştır.",
+  "clubCount": 18,
+  "playerCount": 700,
+  "clubs": [
+    {
+      "name": "Abha",
+      "coach": "Teo Pirija",
+      "stadium": "Al-Mahalah Stadium / Damac Club Stadium",
+      "totalValueEUR": 23000000,
+      "players": [
+        {
+          "no": 21,
+          "name": "Abdulrahman Al Bouq",
+          "pos": "GK",
+          "age": 27,
+          "valueEUR": 160000
+        },
+        {
+          "no": 16,
+          "name": "Donovan Léon",
+          "pos": "GK",
+          "age": 34,
+          "valueEUR": 670000
+        },
+        {
+          "no": 26,
+          "name": "Mustafa Malayekah",
+          "pos": "GK",
+          "age": 40,
+          "valueEUR": 90000
+        },
+        {
+          "no": null,
+          "name": "Mutaz bin Abdullah bin Issa Akjah",
+          "pos": "GK",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 22,
+          "name": "Abdou Diallo",
+          "pos": "CB",
+          "age": 30,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 37,
+          "name": "Abdulbasit Hindi",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 330000
+        },
+        {
+          "no": 19,
+          "name": "Abdullah Al Fahad",
+          "pos": "CB",
+          "age": 32,
+          "valueEUR": 80000
+        },
+        {
+          "no": null,
+          "name": "Feras Siraj Alghamdi",
+          "pos": "DF",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Hamad Al Bishi",
+          "pos": "DF",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 24,
+          "name": "Hazim Al-Zahrani",
+          "pos": "DF",
+          "age": 27,
+          "valueEUR": 260000
+        },
+        {
+          "no": null,
+          "name": "Hazim Hassan Muhammad Al Zahrani",
+          "pos": "DF",
+          "age": 27,
+          "valueEUR": null
+        },
+        {
+          "no": 3,
+          "name": "Juriën Gaari",
+          "pos": "CB",
+          "age": 32,
+          "valueEUR": 310000
+        },
+        {
+          "no": 12,
+          "name": "Khaled Al Shamrani",
+          "pos": "LB",
+          "age": 27,
+          "valueEUR": 130000
+        },
+        {
+          "no": 29,
+          "name": "Majed Dawran",
+          "pos": "RB",
+          "age": 23,
+          "valueEUR": 850000
+        },
+        {
+          "no": null,
+          "name": "Moayad Bunayyan",
+          "pos": "DF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Moayad Mohammed",
+          "pos": "DF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 23,
+          "name": "Mohammed Al Dossary",
+          "pos": "RB",
+          "age": 27,
+          "valueEUR": 910000
+        },
+        {
+          "no": 23,
+          "name": "Mohammed Al Oufi",
+          "pos": "LB",
+          "age": 24,
+          "valueEUR": 300000
+        },
+        {
+          "no": 29,
+          "name": "Mohammed Al Zaid",
+          "pos": "RB",
+          "age": 22,
+          "valueEUR": 500000
+        },
+        {
+          "no": null,
+          "name": "Motlag Alshamari",
+          "pos": "DF",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 66,
+          "name": "Nawaf Al Ghulaimish",
+          "pos": "RB",
+          "age": 21,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 80,
+          "name": "Safwan Saud",
+          "pos": "LB",
+          "age": 23,
+          "valueEUR": 1200000
+        },
+        {
+          "no": null,
+          "name": "Suleiman Bello",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 95,
+          "name": "Ali Mubarki",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 4,
+          "name": "Basil Al Sayyali",
+          "pos": "CM",
+          "age": 25,
+          "valueEUR": 1900000
+        },
+        {
+          "no": 6,
+          "name": "Faisal Al Subiani",
+          "pos": "CM",
+          "age": 23,
+          "valueEUR": 1000000
+        },
+        {
+          "no": null,
+          "name": "Faisal Ismail Alsubiani",
+          "pos": "CM",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 7,
+          "name": "Feras Al Ghamdi",
+          "pos": "CM",
+          "age": 27,
+          "valueEUR": 630000
+        },
+        {
+          "no": 32,
+          "name": "Loreintz Rosier",
+          "pos": "CDM",
+          "age": 28,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 55,
+          "name": "Mateo Borrell",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": 1200000
+        },
+        {
+          "no": null,
+          "name": "Mohamed Aedh Al Hamsal",
+          "pos": "CM",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Mohamed Al Hasaniyah",
+          "pos": "CM",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Mohammed Al Hamsal",
+          "pos": "CM",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Mohammed Al-Hamsal",
+          "pos": "CM",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Mubarak",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 10,
+          "name": "Nabil Fekir",
+          "pos": "CAM",
+          "age": 33,
+          "valueEUR": 1600000
+        },
+        {
+          "no": 8,
+          "name": "Nasser Al-Daajani",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 650000
+        },
+        {
+          "no": null,
+          "name": "Yasir Saidaan Al-Senan",
+          "pos": "CM",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 17,
+          "name": "Abdulkarim Darisi",
+          "pos": "ST",
+          "age": 23,
+          "valueEUR": 570000
+        },
+        {
+          "no": 11,
+          "name": "Alimami Gory",
+          "pos": "RW",
+          "age": 30,
+          "valueEUR": 980000
+        },
+        {
+          "no": 90,
+          "name": "Amar Al Yuhaybi",
+          "pos": "LW",
+          "age": 20,
+          "valueEUR": 480000
+        },
+        {
+          "no": 60,
+          "name": "Bader Al Mutairi",
+          "pos": "FW",
+          "age": 23,
+          "valueEUR": 400000
+        },
+        {
+          "no": 7,
+          "name": "Georges-Kévin N'Koudou",
+          "pos": "LW",
+          "age": 31,
+          "valueEUR": 1300000
+        },
+        {
+          "no": null,
+          "name": "Hassan Ali Ahmed Al Sulays",
+          "pos": "ST",
+          "age": 26,
+          "valueEUR": null
+        },
+        {
+          "no": 9,
+          "name": "Kamil Boumedmed",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": 1100000
+        },
+        {
+          "no": 20,
+          "name": "Keshim Al Qahtani",
+          "pos": "LW",
+          "age": 26,
+          "valueEUR": 220000
+        },
+        {
+          "no": null,
+          "name": "Koshaim Al Karani",
+          "pos": "ST",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 44,
+          "name": "Michy Batshuayi",
+          "pos": "ST",
+          "age": 33,
+          "valueEUR": 1200000
+        },
+        {
+          "no": null,
+          "name": "Motlaq Al Shammari",
+          "pos": "FW",
+          "age": 31,
+          "valueEUR": null
+        },
+        {
+          "no": 25,
+          "name": "Waleed Asiri",
+          "pos": "FW",
+          "age": 23,
+          "valueEUR": 280000
+        }
+      ]
+    },
+    {
+      "name": "Al Ahli",
+      "coach": "Marino Pušić",
+      "stadium": "King Abdullah Sports City Stadium / Prince Abdullah Al-Faisal Stadium",
+      "totalValueEUR": 202000000,
+      "players": [
+        {
+          "no": 62,
+          "name": "Abdullah Abdo",
+          "pos": "GK",
+          "age": 24,
+          "valueEUR": null
+        },
+        {
+          "no": 1,
+          "name": "Abdulrahman Al Sanbi",
+          "pos": "GK",
+          "age": 25,
+          "valueEUR": 440000
+        },
+        {
+          "no": null,
+          "name": "Ali Ahmed Ali Bakhshwin",
+          "pos": "GK",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 72,
+          "name": "Salman Al-Jadany",
+          "pos": "GK",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 16,
+          "name": "Édouard Mendy",
+          "pos": "GK",
+          "age": 34,
+          "valueEUR": 2200000
+        },
+        {
+          "no": 24,
+          "name": "Abubacarr Kinteh",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": 15400000
+        },
+        {
+          "no": 27,
+          "name": "Ali Majrashi",
+          "pos": "RB",
+          "age": 27,
+          "valueEUR": 1800000
+        },
+        {
+          "no": 28,
+          "name": "Merih Demiral",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 10000000
+        },
+        {
+          "no": 29,
+          "name": "Mohammed Abdulrahman",
+          "pos": "RB",
+          "age": 23,
+          "valueEUR": 4500000
+        },
+        {
+          "no": 5,
+          "name": "Mohammed Sulaiman",
+          "pos": "CB",
+          "age": 22,
+          "valueEUR": 1300000
+        },
+        {
+          "no": 46,
+          "name": "Rayan Hamed",
+          "pos": "CB",
+          "age": 24,
+          "valueEUR": 1300000
+        },
+        {
+          "no": 3,
+          "name": "Roger Ibañez",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 15600000
+        },
+        {
+          "no": 31,
+          "name": "Saad Yaslam",
+          "pos": "LB",
+          "age": 26,
+          "valueEUR": 810000
+        },
+        {
+          "no": 15,
+          "name": "Saeed Baattia",
+          "pos": "RB",
+          "age": 26,
+          "valueEUR": 490000
+        },
+        {
+          "no": 2,
+          "name": "Zakaria Hawsawi",
+          "pos": "LB",
+          "age": 25,
+          "valueEUR": 700000
+        },
+        {
+          "no": 19,
+          "name": "Artem Bondarenko",
+          "pos": "CM",
+          "age": 26,
+          "valueEUR": 5200000
+        },
+        {
+          "no": 8,
+          "name": "Eduard Spertsyan",
+          "pos": "CAM",
+          "age": 26,
+          "valueEUR": 23500000
+        },
+        {
+          "no": 25,
+          "name": "Faisal Ibrahim Fallatah",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 23,
+          "name": "Ibrahim Azzam",
+          "pos": "CM",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 4,
+          "name": "Ibrahima Diaby",
+          "pos": "CM",
+          "age": 19,
+          "valueEUR": 8500000
+        },
+        {
+          "no": 66,
+          "name": "Naif Masoud",
+          "pos": "CM",
+          "age": 25,
+          "valueEUR": 1100000
+        },
+        {
+          "no": 6,
+          "name": "Valentin Atangana",
+          "pos": "CDM",
+          "age": 21,
+          "valueEUR": 21200000
+        },
+        {
+          "no": 30,
+          "name": "Ziyad Al Johani",
+          "pos": "CDM",
+          "age": 25,
+          "valueEUR": 2000000
+        },
+        {
+          "no": null,
+          "name": "Ziyad Mallah",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 21,
+          "name": "Abdullah Radif",
+          "pos": "ST",
+          "age": 23,
+          "valueEUR": 920000
+        },
+        {
+          "no": 9,
+          "name": "Feras Al Brikan",
+          "pos": "ST",
+          "age": 26,
+          "valueEUR": 3400000
+        },
+        {
+          "no": 13,
+          "name": "Galeno",
+          "pos": "LW",
+          "age": 29,
+          "valueEUR": 19000000
+        },
+        {
+          "no": 17,
+          "name": "Ivan Toney",
+          "pos": "ST",
+          "age": 30,
+          "valueEUR": 13300000
+        },
+        {
+          "no": 20,
+          "name": "Matheus Gonçalves",
+          "pos": "LW",
+          "age": 21,
+          "valueEUR": 9100000
+        },
+        {
+          "no": 11,
+          "name": "Meshaal Al-Mutairi",
+          "pos": "LW",
+          "age": 27,
+          "valueEUR": 790000
+        },
+        {
+          "no": 87,
+          "name": "Ramez Al Attar",
+          "pos": "RW",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 47,
+          "name": "Saleh Abu Al Shamat",
+          "pos": "LW",
+          "age": 24,
+          "valueEUR": 1300000
+        },
+        {
+          "no": 49,
+          "name": "Salem Abdullah",
+          "pos": "LW",
+          "age": 18,
+          "valueEUR": 1900000
+        },
+        {
+          "no": 7,
+          "name": "Trincão",
+          "pos": "CAM",
+          "age": 26,
+          "valueEUR": 36600000
+        }
+      ]
+    },
+    {
+      "name": "Al Draih",
+      "coach": "Bruno Lage",
+      "stadium": "Prince Turki bin Abdul Aziz Stadium",
+      "totalValueEUR": 84500000,
+      "players": [
+        {
+          "no": 97,
+          "name": "Amin Al Bukhari",
+          "pos": "GK",
+          "age": 29,
+          "valueEUR": 180000
+        },
+        {
+          "no": 1,
+          "name": "Mutab Sharahili",
+          "pos": "GK",
+          "age": 34,
+          "valueEUR": 100000
+        },
+        {
+          "no": null,
+          "name": "Muteb Sharahili",
+          "pos": "GK",
+          "age": 34,
+          "valueEUR": null
+        },
+        {
+          "no": 23,
+          "name": "Nawaf Al Otaibi",
+          "pos": "GK",
+          "age": 33,
+          "valueEUR": null
+        },
+        {
+          "no": 22,
+          "name": "Nikola Vasilj",
+          "pos": "GK",
+          "age": 31,
+          "valueEUR": 2100000
+        },
+        {
+          "no": 33,
+          "name": "Waleed Abdullah",
+          "pos": "GK",
+          "age": 40,
+          "valueEUR": 70000
+        },
+        {
+          "no": null,
+          "name": "Abdallah Ben Sabeat",
+          "pos": "CB",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 2,
+          "name": "Abdulaziz Al Faraj",
+          "pos": "RB",
+          "age": 23,
+          "valueEUR": 1100000
+        },
+        {
+          "no": 20,
+          "name": "Abdulelah Al-Jaafari",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": 430000
+        },
+        {
+          "no": 19,
+          "name": "Berat Djimsiti",
+          "pos": "CB",
+          "age": 33,
+          "valueEUR": 2200000
+        },
+        {
+          "no": 99,
+          "name": "Chancel Mbemba",
+          "pos": "CB",
+          "age": 32,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 24,
+          "name": "Fahad Al Obaid",
+          "pos": "CB",
+          "age": 34,
+          "valueEUR": 100000
+        },
+        {
+          "no": 16,
+          "name": "Hussain Al Sibyani",
+          "pos": "LB",
+          "age": 25,
+          "valueEUR": 430000
+        },
+        {
+          "no": 78,
+          "name": "Khalid Al Asiri",
+          "pos": "LB",
+          "age": 22,
+          "valueEUR": 280000
+        },
+        {
+          "no": 21,
+          "name": "Mohamed Hameran",
+          "pos": "LB",
+          "age": 29,
+          "valueEUR": 310000
+        },
+        {
+          "no": 87,
+          "name": "Qasem Lajami",
+          "pos": "CB",
+          "age": 30,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 4,
+          "name": "Saeed Al Rubaie",
+          "pos": "CB",
+          "age": 32,
+          "valueEUR": 90000
+        },
+        {
+          "no": 12,
+          "name": "Taher Wadi",
+          "pos": "RB",
+          "age": 24,
+          "valueEUR": 380000
+        },
+        {
+          "no": 88,
+          "name": "Abdulelah Al Malki",
+          "pos": "CM",
+          "age": 32,
+          "valueEUR": 210000
+        },
+        {
+          "no": 20,
+          "name": "Enzo Millot",
+          "pos": "CM",
+          "age": 24,
+          "valueEUR": 22700000
+        },
+        {
+          "no": 52,
+          "name": "Hussain Al Qahtani",
+          "pos": "CDM",
+          "age": 31,
+          "valueEUR": 290000
+        },
+        {
+          "no": 5,
+          "name": "Idrissa Gueye",
+          "pos": "CDM",
+          "age": 37,
+          "valueEUR": 630000
+        },
+        {
+          "no": 39,
+          "name": "Mathys De Carvalho",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 6100000
+        },
+        {
+          "no": 6,
+          "name": "Sultan Farhan",
+          "pos": "CDM",
+          "age": 30,
+          "valueEUR": 210000
+        },
+        {
+          "no": 14,
+          "name": "Óscar Rodríguez",
+          "pos": "ST",
+          "age": 28,
+          "valueEUR": 1900000
+        },
+        {
+          "no": 32,
+          "name": "Abdullah Al Zaid",
+          "pos": "RW",
+          "age": 22,
+          "valueEUR": 470000
+        },
+        {
+          "no": 10,
+          "name": "Adil Boulbina",
+          "pos": "LW",
+          "age": 23,
+          "valueEUR": 6800000
+        },
+        {
+          "no": 17,
+          "name": "Clayton Diandy",
+          "pos": "RW",
+          "age": 20,
+          "valueEUR": 3700000
+        },
+        {
+          "no": 29,
+          "name": "Darwin Núñez",
+          "pos": "ST",
+          "age": 27,
+          "valueEUR": 27800000
+        },
+        {
+          "no": 9,
+          "name": "Gaëtan Laborde",
+          "pos": "ST",
+          "age": 32,
+          "valueEUR": 1900000
+        },
+        {
+          "no": 11,
+          "name": "Hattan Bahbri",
+          "pos": "ST",
+          "age": 34,
+          "valueEUR": 510000
+        },
+        {
+          "no": 25,
+          "name": "Lovro Chelfi",
+          "pos": "RW",
+          "age": 19,
+          "valueEUR": 680000
+        },
+        {
+          "no": 75,
+          "name": "Meshari Al Nemer",
+          "pos": "ST",
+          "age": 23,
+          "valueEUR": 480000
+        },
+        {
+          "no": 7,
+          "name": "Moussa Marega",
+          "pos": "RW",
+          "age": 35,
+          "valueEUR": 150000
+        }
+      ]
+    },
+    {
+      "name": "Al Ettifaq",
+      "coach": "Arthur Papas",
+      "stadium": "EGO Stadium",
+      "totalValueEUR": 54200000,
+      "players": [
+        {
+          "no": 22,
+          "name": "Abdulbasit Hawsawy",
+          "pos": "GK",
+          "age": 26,
+          "valueEUR": null
+        },
+        {
+          "no": 1,
+          "name": "Marek Rodák",
+          "pos": "GK",
+          "age": 30,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 92,
+          "name": "Turki Baljoush",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": 810000
+        },
+        {
+          "no": 14,
+          "name": "Abdullah Al Bishi",
+          "pos": "LB",
+          "age": 19,
+          "valueEUR": 890000
+        },
+        {
+          "no": 70,
+          "name": "Abdullah Khateeb",
+          "pos": "CB",
+          "age": 31,
+          "valueEUR": 400000
+        },
+        {
+          "no": 3,
+          "name": "Abdullah Madu",
+          "pos": "CB",
+          "age": 33,
+          "valueEUR": 210000
+        },
+        {
+          "no": 4,
+          "name": "Jack Hendry",
+          "pos": "CB",
+          "age": 31,
+          "valueEUR": 1300000
+        },
+        {
+          "no": 33,
+          "name": "Madallah Al Olayan",
+          "pos": "LB",
+          "age": 32,
+          "valueEUR": 290000
+        },
+        {
+          "no": 78,
+          "name": "Marzouq Tambakti",
+          "pos": "RB",
+          "age": 23,
+          "valueEUR": 620000
+        },
+        {
+          "no": 87,
+          "name": "Meshal Sibyani",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 300000
+        },
+        {
+          "no": 13,
+          "name": "Mishal Al-Alaeli",
+          "pos": "LB",
+          "age": 22,
+          "valueEUR": 2300000
+        },
+        {
+          "no": 5,
+          "name": "Pedro Henrique",
+          "pos": "CB",
+          "age": 31,
+          "valueEUR": 1600000
+        },
+        {
+          "no": 61,
+          "name": "Radhi Al Otaibi",
+          "pos": "RB",
+          "age": 26,
+          "valueEUR": 320000
+        },
+        {
+          "no": 39,
+          "name": "Turki Al-Madani",
+          "pos": "LB",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Abderrahman Salah Nabzah",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 42,
+          "name": "Abdoulaye Kanté",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 11000000
+        },
+        {
+          "no": 77,
+          "name": "Abdulelah Hawsawi",
+          "pos": "CM",
+          "age": 25,
+          "valueEUR": 440000
+        },
+        {
+          "no": null,
+          "name": "Abdullah bin Naif bin Mubarak Al Zahrani",
+          "pos": "CM",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 60,
+          "name": "Abdulrahman Ahmed Nabza",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 470000
+        },
+        {
+          "no": null,
+          "name": "Faisl Al Ghamdi",
+          "pos": "CM",
+          "age": 25,
+          "valueEUR": null
+        },
+        {
+          "no": 17,
+          "name": "Hassan Almusallam",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Mohammad Al-Qadhi",
+          "pos": "CM",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 11,
+          "name": "Ondrej Duda",
+          "pos": "CDM",
+          "age": 32,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 26,
+          "name": "Riyadh Sharahili",
+          "pos": "CM",
+          "age": 33,
+          "valueEUR": 150000
+        },
+        {
+          "no": 58,
+          "name": "Yasir Shammari",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 410000
+        },
+        {
+          "no": 10,
+          "name": "Álvaro Medrán",
+          "pos": "CM",
+          "age": 32,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 24,
+          "name": "Abdulhakim Maghfori",
+          "pos": "RW",
+          "age": 20,
+          "valueEUR": 870000
+        },
+        {
+          "no": 88,
+          "name": "Ali Al-Issa",
+          "pos": "FW",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 43,
+          "name": "Bersant Celina",
+          "pos": "LW",
+          "age": 30,
+          "valueEUR": 1400000
+        },
+        {
+          "no": 7,
+          "name": "Jalal Alsalem",
+          "pos": "ST",
+          "age": 21,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 17,
+          "name": "Jordan Larsson",
+          "pos": "RW",
+          "age": 29,
+          "valueEUR": 2800000
+        },
+        {
+          "no": 7,
+          "name": "Khalid Al Ghannam",
+          "pos": "LW",
+          "age": 26,
+          "valueEUR": 3200000
+        },
+        {
+          "no": 19,
+          "name": "Koka",
+          "pos": "ST",
+          "age": 33,
+          "valueEUR": 250000
+        },
+        {
+          "no": 71,
+          "name": "Matija Gluščević",
+          "pos": "ST",
+          "age": 22,
+          "valueEUR": 990000
+        },
+        {
+          "no": null,
+          "name": "Mohammed bin Saleh Al Eisa",
+          "pos": "ST",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 9,
+          "name": "Moussa Dembélé",
+          "pos": "ST",
+          "age": 30,
+          "valueEUR": 2700000
+        },
+        {
+          "no": 80,
+          "name": "Rayane Messi",
+          "pos": "RW",
+          "age": 19,
+          "valueEUR": 12300000
+        },
+        {
+          "no": null,
+          "name": "Sultan Ali Harun",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 77,
+          "name": "Sultan Harun",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": 910000
+        },
+        {
+          "no": 90,
+          "name": "Talal Haji",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": 2300000
+        },
+        {
+          "no": 29,
+          "name": "Ziyad Al-ghamdi",
+          "pos": "RW",
+          "age": 21,
+          "valueEUR": 540000
+        }
+      ]
+    },
+    {
+      "name": "Al Faisaly",
+      "coach": "Mohamed Dahmane (Caretaker)",
+      "stadium": "Al-Majma'ah Sports City Stadium",
+      "totalValueEUR": 13700000,
+      "players": [
+        {
+          "no": null,
+          "name": "Abdulelah Nassief",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 1,
+          "name": "Fernando Pacheco",
+          "pos": "GK",
+          "age": 34,
+          "valueEUR": 410000
+        },
+        {
+          "no": 26,
+          "name": "Mohammed Al-Hasawi",
+          "pos": "GK",
+          "age": 38,
+          "valueEUR": 130000
+        },
+        {
+          "no": 4,
+          "name": "Abdoulaye Seck",
+          "pos": "CB",
+          "age": 34,
+          "valueEUR": 320000
+        },
+        {
+          "no": 87,
+          "name": "Abdullah Al-Sabeat",
+          "pos": "CB",
+          "age": 22,
+          "valueEUR": 570000
+        },
+        {
+          "no": 18,
+          "name": "Abdulrahman Al Safari",
+          "pos": "RB",
+          "age": 33,
+          "valueEUR": 120000
+        },
+        {
+          "no": 5,
+          "name": "Andrei Girotto",
+          "pos": "CB",
+          "age": 34,
+          "valueEUR": 880000
+        },
+        {
+          "no": 82,
+          "name": "Hussain Al Zarie",
+          "pos": "LB",
+          "age": 22,
+          "valueEUR": 670000
+        },
+        {
+          "no": 3,
+          "name": "Khalid Al Harbi",
+          "pos": "RB",
+          "age": 24,
+          "valueEUR": 230000
+        },
+        {
+          "no": null,
+          "name": "Moayad Mohammed Saleem",
+          "pos": "DF",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Moayad Saleem",
+          "pos": "DF",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 50,
+          "name": "Mohammed Al Shanqiti",
+          "pos": "LB",
+          "age": 27,
+          "valueEUR": 900000
+        },
+        {
+          "no": 70,
+          "name": "Mohammed Jahfali",
+          "pos": "CB",
+          "age": 36,
+          "valueEUR": 160000
+        },
+        {
+          "no": 88,
+          "name": "Saud Haddad",
+          "pos": "RW",
+          "age": 20,
+          "valueEUR": 620000
+        },
+        {
+          "no": 2,
+          "name": "Yaseen Barnawi",
+          "pos": "RB",
+          "age": 33,
+          "valueEUR": 180000
+        },
+        {
+          "no": 14,
+          "name": "Abdullah Al Mogren",
+          "pos": "CM",
+          "age": 30,
+          "valueEUR": 670000
+        },
+        {
+          "no": 77,
+          "name": "Abdulrahman Al-Shereaf",
+          "pos": "CM",
+          "age": 30,
+          "valueEUR": 480000
+        },
+        {
+          "no": 95,
+          "name": "Ayman Fallatah",
+          "pos": "CAM",
+          "age": 23,
+          "valueEUR": 310000
+        },
+        {
+          "no": 6,
+          "name": "Eid Al Muwallad",
+          "pos": "CM",
+          "age": 25,
+          "valueEUR": 410000
+        },
+        {
+          "no": 8,
+          "name": "Flávio",
+          "pos": "CM",
+          "age": 30,
+          "valueEUR": 1000000
+        },
+        {
+          "no": null,
+          "name": "Hussain Hassan Al Nattar",
+          "pos": "CM",
+          "age": 26,
+          "valueEUR": null
+        },
+        {
+          "no": 6,
+          "name": "Jaber Issa",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 190000
+        },
+        {
+          "no": 20,
+          "name": "Jaime Seoane",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 480000
+        },
+        {
+          "no": 18,
+          "name": "Mohammed Al Aqeel",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 70000
+        },
+        {
+          "no": null,
+          "name": "Mohammed Al-Fuhaid",
+          "pos": "CM",
+          "age": 36,
+          "valueEUR": null
+        },
+        {
+          "no": 7,
+          "name": "Wael Kadan",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 360000
+        },
+        {
+          "no": 24,
+          "name": "Abdulaziz Al Bishi",
+          "pos": "LW",
+          "age": 32,
+          "valueEUR": 410000
+        },
+        {
+          "no": 19,
+          "name": "Alexandre Mendy",
+          "pos": "ST",
+          "age": 32,
+          "valueEUR": 790000
+        },
+        {
+          "no": 99,
+          "name": "André-Jordy Ella",
+          "pos": "LW",
+          "age": 21,
+          "valueEUR": 690000
+        },
+        {
+          "no": 29,
+          "name": "Ayman Al-Sahli",
+          "pos": "FW",
+          "age": 23,
+          "valueEUR": null
+        },
+        {
+          "no": 13,
+          "name": "Christian Bassogog",
+          "pos": "RW",
+          "age": 31,
+          "valueEUR": 560000
+        },
+        {
+          "no": 10,
+          "name": "Ibrahima Ndiaye",
+          "pos": "LB",
+          "age": 28,
+          "valueEUR": 420000
+        },
+        {
+          "no": 7,
+          "name": "Mohammed Al-Nakhli",
+          "pos": "ST",
+          "age": 25,
+          "valueEUR": null
+        },
+        {
+          "no": 10,
+          "name": "Théo Bongonda",
+          "pos": "RW",
+          "age": 31,
+          "valueEUR": 1300000
+        },
+        {
+          "no": 7,
+          "name": "Yousef Al Shammari",
+          "pos": "ST",
+          "age": 29,
+          "valueEUR": 380000
+        }
+      ]
+    },
+    {
+      "name": "Al Fateh",
+      "coach": "Jamal Sellami",
+      "stadium": "Maydan Tamweel Aloula",
+      "totalValueEUR": 33400000,
+      "players": [
+        {
+          "no": 1,
+          "name": "Adrian Šemper",
+          "pos": "GK",
+          "age": 28,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 31,
+          "name": "Habib Al Watyan",
+          "pos": "GK",
+          "age": 30,
+          "valueEUR": 70000
+        },
+        {
+          "no": 38,
+          "name": "Ibrahim Abdulaziz Alabood",
+          "pos": "GK",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 22,
+          "name": "Mahmoud Al Burayh",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 22,
+          "name": "Abdul Al Khaibre",
+          "pos": "RB",
+          "age": 26,
+          "valueEUR": 720000
+        },
+        {
+          "no": 78,
+          "name": "Abdulaziz Al Suwailem",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": 1400000
+        },
+        {
+          "no": 78,
+          "name": "Abdulaziz Al Swealem",
+          "pos": "CB",
+          "age": 35,
+          "valueEUR": 160000
+        },
+        {
+          "no": 16,
+          "name": "Abdulelah Al Khaibari",
+          "pos": "LB",
+          "age": 29,
+          "valueEUR": 180000
+        },
+        {
+          "no": 29,
+          "name": "Ali Al Masoud",
+          "pos": "LB",
+          "age": 22,
+          "valueEUR": 400000
+        },
+        {
+          "no": null,
+          "name": "Ali Alamine Ali",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 5,
+          "name": "Faisal Darisi",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 190000
+        },
+        {
+          "no": 3,
+          "name": "Kennedy Boateng",
+          "pos": "CB",
+          "age": 30,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 17,
+          "name": "Marwane Saadane",
+          "pos": "CB",
+          "age": 34,
+          "valueEUR": 260000
+        },
+        {
+          "no": null,
+          "name": "Montadhar Khaled Alshqaq",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 63,
+          "name": "Muntathir Alshaqaq",
+          "pos": "LB",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 87,
+          "name": "Sattam Al Tumbukti",
+          "pos": "RB",
+          "age": 25,
+          "valueEUR": 440000
+        },
+        {
+          "no": 4,
+          "name": "Ziyad Al Jari",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 720000
+        },
+        {
+          "no": 18,
+          "name": "Al Fawaz Abdulaziz",
+          "pos": "CM",
+          "age": 18,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 19,
+          "name": "Ali Al Hassan",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 490000
+        },
+        {
+          "no": 38,
+          "name": "Ali Al-Youssef",
+          "pos": "CDM",
+          "age": 18,
+          "valueEUR": 1400000
+        },
+        {
+          "no": 80,
+          "name": "Faisal Al Abdulwahed",
+          "pos": "CAM",
+          "age": 21,
+          "valueEUR": 630000
+        },
+        {
+          "no": 88,
+          "name": "Hassan Alghazal",
+          "pos": "CM",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 20,
+          "name": "Hossam Essadak",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 1200000
+        },
+        {
+          "no": null,
+          "name": "Jordan Harrison",
+          "pos": "CM",
+          "age": 24,
+          "valueEUR": null
+        },
+        {
+          "no": 24,
+          "name": "Mehdi Al Aboud",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 760000
+        },
+        {
+          "no": 8,
+          "name": "Mihai Lixandru",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 1600000
+        },
+        {
+          "no": 25,
+          "name": "Mohammed Al Sahihi",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": 900000
+        },
+        {
+          "no": 19,
+          "name": "Robin Kelder",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 28,
+          "name": "Zaydou Youssouf",
+          "pos": "CM",
+          "age": 27,
+          "valueEUR": 4600000
+        },
+        {
+          "no": null,
+          "name": "Ahmed Mahmoud Al Gabal",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 90,
+          "name": "Ahmed Metwally Gabal Elsayed",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": 800000
+        },
+        {
+          "no": 7,
+          "name": "Fahad Al Zubaidi",
+          "pos": "ST",
+          "age": 24,
+          "valueEUR": 480000
+        },
+        {
+          "no": 10,
+          "name": "Lukás Haraslín",
+          "pos": "LW",
+          "age": 30,
+          "valueEUR": 4200000
+        },
+        {
+          "no": 17,
+          "name": "Mohamed Refat Galal Abdelmaksoud",
+          "pos": "RW",
+          "age": 21,
+          "valueEUR": 560000
+        },
+        {
+          "no": null,
+          "name": "Mohammed Bu Muaykil",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 41,
+          "name": "Mohammed Bumuaykel",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": 1300000
+        },
+        {
+          "no": 11,
+          "name": "Mourad Batna",
+          "pos": "ST",
+          "age": 36,
+          "valueEUR": 200000
+        },
+        {
+          "no": 88,
+          "name": "Othman Al Othman",
+          "pos": "RW",
+          "age": 23,
+          "valueEUR": 1700000
+        },
+        {
+          "no": 21,
+          "name": "Ramos Jefferson",
+          "pos": "LW",
+          "age": 21,
+          "valueEUR": 250000
+        },
+        {
+          "no": 49,
+          "name": "Saad Al Sharfa",
+          "pos": "ST",
+          "age": 22,
+          "valueEUR": 260000
+        },
+        {
+          "no": 23,
+          "name": "Sorriso",
+          "pos": "LW",
+          "age": 21,
+          "valueEUR": 710000
+        },
+        {
+          "no": 9,
+          "name": "Wilfried Kanga",
+          "pos": "ST",
+          "age": 28,
+          "valueEUR": 3100000
+        }
+      ]
+    },
+    {
+      "name": "Al Feiha",
+      "coach": "Fábio Carille",
+      "stadium": "Majmaah Sports City Stadium",
+      "totalValueEUR": 20300000,
+      "players": [
+        {
+          "no": 1,
+          "name": "Abdulraouf Al Duqayl",
+          "pos": "GK",
+          "age": 31,
+          "valueEUR": 110000
+        },
+        {
+          "no": 52,
+          "name": "Orlando Mosquera",
+          "pos": "GK",
+          "age": 31,
+          "valueEUR": 660000
+        },
+        {
+          "no": 13,
+          "name": "Sattam Al Shammari",
+          "pos": "GK",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 70,
+          "name": "Abdulrahman Al Anazi",
+          "pos": "RB",
+          "age": 28,
+          "valueEUR": 120000
+        },
+        {
+          "no": 24,
+          "name": "Ahmed Bamasud",
+          "pos": "LB",
+          "age": 31,
+          "valueEUR": 470000
+        },
+        {
+          "no": 42,
+          "name": "Ali Al Harshan",
+          "pos": "DF",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Ali Dhafer Al Harshan",
+          "pos": "DF",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Ali Dhafir Saleh Al Harshan",
+          "pos": "CB",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 39,
+          "name": "Jeremie Kanon",
+          "pos": "CB",
+          "age": 22,
+          "valueEUR": 340000
+        },
+        {
+          "no": 2,
+          "name": "Makhir Al Rashidi",
+          "pos": "CB",
+          "age": 27,
+          "valueEUR": 480000
+        },
+        {
+          "no": 17,
+          "name": "Mikel Villanueva",
+          "pos": "CB",
+          "age": 33,
+          "valueEUR": 330000
+        },
+        {
+          "no": 22,
+          "name": "Mohammed Al Baqawi",
+          "pos": "RB",
+          "age": 31,
+          "valueEUR": 370000
+        },
+        {
+          "no": 47,
+          "name": "Mohammed Al Dowaish",
+          "pos": "RW",
+          "age": 22,
+          "valueEUR": 200000
+        },
+        {
+          "no": 15,
+          "name": "Omar Colley",
+          "pos": "CB",
+          "age": 34,
+          "valueEUR": 490000
+        },
+        {
+          "no": 15,
+          "name": "Paulo Oliveira",
+          "pos": "CB",
+          "age": 34,
+          "valueEUR": 460000
+        },
+        {
+          "no": 77,
+          "name": "Rayan Enad",
+          "pos": "LB",
+          "age": 25,
+          "valueEUR": 420000
+        },
+        {
+          "no": 12,
+          "name": "Turki Al Jaadi",
+          "pos": "LB",
+          "age": 23,
+          "valueEUR": 820000
+        },
+        {
+          "no": 21,
+          "name": "Ziyad Al-Sahafi",
+          "pos": "CB",
+          "age": 32,
+          "valueEUR": 230000
+        },
+        {
+          "no": 20,
+          "name": "Abdullah Al Qahtani",
+          "pos": "LW",
+          "age": 27,
+          "valueEUR": 320000
+        },
+        {
+          "no": 55,
+          "name": "Abdullah Khulaif Alanazi",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Al Baraa Adawi",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 6,
+          "name": "Al Hussain Boulahrech",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 1900000
+        },
+        {
+          "no": 30,
+          "name": "Alfa Semedo",
+          "pos": "CDM",
+          "age": 29,
+          "valueEUR": 970000
+        },
+        {
+          "no": 5,
+          "name": "Hugo Moura",
+          "pos": "CM",
+          "age": 28,
+          "valueEUR": 1300000
+        },
+        {
+          "no": 14,
+          "name": "Mansor Al Beshe",
+          "pos": "CM",
+          "age": 26,
+          "valueEUR": 290000
+        },
+        {
+          "no": 40,
+          "name": "Yago",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": 1100000
+        },
+        {
+          "no": 8,
+          "name": "Abdulhadi Al Harajin",
+          "pos": "LW",
+          "age": 32,
+          "valueEUR": 90000
+        },
+        {
+          "no": 11,
+          "name": "Abdullah Al Joui",
+          "pos": "RW",
+          "age": 31,
+          "valueEUR": 150000
+        },
+        {
+          "no": 9,
+          "name": "Al Malek",
+          "pos": "ST",
+          "age": 28,
+          "valueEUR": 200000
+        },
+        {
+          "no": 41,
+          "name": "Ammar Al-Khaibari",
+          "pos": "RW",
+          "age": 22,
+          "valueEUR": 310000
+        },
+        {
+          "no": 27,
+          "name": "Danyal Al Habeeb",
+          "pos": "RW",
+          "age": 20,
+          "valueEUR": 710000
+        },
+        {
+          "no": 43,
+          "name": "Fahad Al-Habishi",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": 790000
+        },
+        {
+          "no": 10,
+          "name": "Fashion Sakala",
+          "pos": "LW",
+          "age": 29,
+          "valueEUR": 2400000
+        },
+        {
+          "no": 23,
+          "name": "Jason",
+          "pos": "ST",
+          "age": 32,
+          "valueEUR": 770000
+        },
+        {
+          "no": 17,
+          "name": "Lázaro",
+          "pos": "ST",
+          "age": 24,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 72,
+          "name": "Mohammed Hakami",
+          "pos": "FW",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 92,
+          "name": "Mouath Al-Habib",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 7,
+          "name": "Nawaf Al Harthi",
+          "pos": "CM",
+          "age": 28,
+          "valueEUR": 440000
+        },
+        {
+          "no": 27,
+          "name": "Sultan Al-Jabri",
+          "pos": "FW",
+          "age": 27,
+          "valueEUR": 510000
+        }
+      ]
+    },
+    {
+      "name": "Al Hazem",
+      "coach": "Jalel Kadri",
+      "stadium": "Al-Hazem Club Stadium",
+      "totalValueEUR": 23400000,
+      "players": [
+        {
+          "no": 14,
+          "name": "Bruno Varela",
+          "pos": "GK",
+          "age": 32,
+          "valueEUR": 490000
+        },
+        {
+          "no": 23,
+          "name": "Ibrahim Zaied",
+          "pos": "GK",
+          "age": 36,
+          "valueEUR": 140000
+        },
+        {
+          "no": 36,
+          "name": "Jindřich Staněk",
+          "pos": "GK",
+          "age": 30,
+          "valueEUR": 870000
+        },
+        {
+          "no": 33,
+          "name": "Majed Al Ghamdi",
+          "pos": "GK",
+          "age": 28,
+          "valueEUR": 160000
+        },
+        {
+          "no": 1,
+          "name": "Yazan Al Ruwaili",
+          "pos": "GK",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 3,
+          "name": "Abdelmounaim Boutouil",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 370000
+        },
+        {
+          "no": 82,
+          "name": "Abdulaziz Al Harbi",
+          "pos": "RB",
+          "age": 23,
+          "valueEUR": 920000
+        },
+        {
+          "no": 13,
+          "name": "Abdullah Al Shanqiti",
+          "pos": "CB",
+          "age": 27,
+          "valueEUR": 250000
+        },
+        {
+          "no": 34,
+          "name": "Abdurahman Al Dakheel",
+          "pos": "CB",
+          "age": 30,
+          "valueEUR": 250000
+        },
+        {
+          "no": 27,
+          "name": "Ahmed Al Nakhli",
+          "pos": "LB",
+          "age": 24,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 70,
+          "name": "Ahmed Al shamrani",
+          "pos": "LB",
+          "age": 24,
+          "valueEUR": 230000
+        },
+        {
+          "no": 12,
+          "name": "Farhan Al Azzmi",
+          "pos": "RB",
+          "age": 31,
+          "valueEUR": 200000
+        },
+        {
+          "no": null,
+          "name": "Hussein Freej",
+          "pos": "CB",
+          "age": 24,
+          "valueEUR": null
+        },
+        {
+          "no": 95,
+          "name": "Jaser Ateeq",
+          "pos": "RB",
+          "age": 20,
+          "valueEUR": 350000
+        },
+        {
+          "no": 77,
+          "name": "Khalid Al Subaie",
+          "pos": "LB",
+          "age": 27,
+          "valueEUR": 550000
+        },
+        {
+          "no": 3,
+          "name": "Mohamed Ben Hamida",
+          "pos": "LB",
+          "age": 31,
+          "valueEUR": 640000
+        },
+        {
+          "no": 5,
+          "name": "Mohammed Issa",
+          "pos": "RB",
+          "age": 24,
+          "valueEUR": 590000
+        },
+        {
+          "no": 8,
+          "name": "Mory Konaté",
+          "pos": "CB",
+          "age": 33,
+          "valueEUR": 310000
+        },
+        {
+          "no": 2,
+          "name": "Saud Al Rashed",
+          "pos": "RB",
+          "age": 28,
+          "valueEUR": 1100000
+        },
+        {
+          "no": 4,
+          "name": "Sultan Tanker",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 440000
+        },
+        {
+          "no": 61,
+          "name": "Thamer Muhaddili",
+          "pos": "DF",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 15,
+          "name": "Abdulrahman Al Khaibary",
+          "pos": "CM",
+          "age": 38,
+          "valueEUR": 120000
+        },
+        {
+          "no": 24,
+          "name": "Aboubacar Bah",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 2700000
+        },
+        {
+          "no": 17,
+          "name": "Bonheur Mugisha",
+          "pos": "CDM",
+          "age": 26,
+          "valueEUR": 1600000
+        },
+        {
+          "no": 10,
+          "name": "Fábio Martins",
+          "pos": "LW",
+          "age": 33,
+          "valueEUR": 620000
+        },
+        {
+          "no": 28,
+          "name": "Sofiane Bendebka",
+          "pos": "CAM",
+          "age": 34,
+          "valueEUR": 540000
+        },
+        {
+          "no": null,
+          "name": "Sultan Al Sureihi",
+          "pos": "CM",
+          "age": 24,
+          "valueEUR": null
+        },
+        {
+          "no": 22,
+          "name": "Abdulaziz Al Dhuwayhi",
+          "pos": "RW",
+          "age": 26,
+          "valueEUR": 240000
+        },
+        {
+          "no": 30,
+          "name": "Abdulrazzaq Awaji",
+          "pos": "RW",
+          "age": 19,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 29,
+          "name": "Aboubacar Diakité",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 9,
+          "name": "Afimico Pululu",
+          "pos": "ST",
+          "age": 27,
+          "valueEUR": 3700000
+        },
+        {
+          "no": 21,
+          "name": "Amadou Bamba",
+          "pos": "ST",
+          "age": 21,
+          "valueEUR": 430000
+        },
+        {
+          "no": 10,
+          "name": "Amir Sayoud",
+          "pos": "ST",
+          "age": 36,
+          "valueEUR": 200000
+        },
+        {
+          "no": 98,
+          "name": "Ayman Al-Hujaili",
+          "pos": "ST",
+          "age": 28,
+          "valueEUR": 280000
+        },
+        {
+          "no": null,
+          "name": "Ayman Youssef Al-Hujaili Al-Hujaili",
+          "pos": "FW",
+          "age": 28,
+          "valueEUR": null
+        },
+        {
+          "no": 7,
+          "name": "Elton Acolatse",
+          "pos": "ST",
+          "age": 31,
+          "valueEUR": 640000
+        },
+        {
+          "no": 99,
+          "name": "Faiz Hausawi",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 90,
+          "name": "Hassan Idris",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 410000
+        },
+        {
+          "no": null,
+          "name": "Hassan Idriss",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Khaled Abduljawad",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Khalid Hasan Abduljawad",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 77,
+          "name": "Mohammed Al Hamdani",
+          "pos": "RW",
+          "age": 25,
+          "valueEUR": 280000
+        },
+        {
+          "no": 20,
+          "name": "Nawaf Al Bishri",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 9,
+          "name": "Omar Al Somah",
+          "pos": "ST",
+          "age": 37,
+          "valueEUR": 140000
+        },
+        {
+          "no": 11,
+          "name": "Walead Al-Shanqiti",
+          "pos": "ST",
+          "age": 32,
+          "valueEUR": 280000
+        }
+      ]
+    },
+    {
+      "name": "Al Hilal",
+      "coach": "Simone Inzaghi",
+      "stadium": "Kingdom Arena",
+      "totalValueEUR": 300000000,
+      "players": [
+        {
+          "no": 50,
+          "name": "Abdulilah Al Ghamdi",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 33,
+          "name": "Mohammed Al Owais",
+          "pos": "GK",
+          "age": 35,
+          "valueEUR": 510000
+        },
+        {
+          "no": 17,
+          "name": "Mohammed Al Yami",
+          "pos": "GK",
+          "age": 29,
+          "valueEUR": 250000
+        },
+        {
+          "no": 37,
+          "name": "Yassine Bounou",
+          "pos": "GK",
+          "age": 35,
+          "valueEUR": 2900000
+        },
+        {
+          "no": 78,
+          "name": "Ali Lajami",
+          "pos": "CB",
+          "age": 30,
+          "valueEUR": 420000
+        },
+        {
+          "no": 88,
+          "name": "Hamad Al Yami",
+          "pos": "RB",
+          "age": 27,
+          "valueEUR": 370000
+        },
+        {
+          "no": 87,
+          "name": "Hassan Tambakti",
+          "pos": "CB",
+          "age": 27,
+          "valueEUR": 2300000
+        },
+        {
+          "no": 3,
+          "name": "Kalidou Koulibaly",
+          "pos": "CB",
+          "age": 35,
+          "valueEUR": 1700000
+        },
+        {
+          "no": 55,
+          "name": "Mishaal Al-Dawood",
+          "pos": "CB",
+          "age": 18,
+          "valueEUR": 1600000
+        },
+        {
+          "no": 73,
+          "name": "Mohammed Alsurnukh",
+          "pos": "CB",
+          "age": 19,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 2,
+          "name": "Mohammed Mahzari",
+          "pos": "RB",
+          "age": 24,
+          "valueEUR": 2900000
+        },
+        {
+          "no": 24,
+          "name": "Moteb Al Harbi",
+          "pos": "RB",
+          "age": 26,
+          "valueEUR": 9300000
+        },
+        {
+          "no": 44,
+          "name": "Saad Al Muthary",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": 1100000
+        },
+        {
+          "no": 36,
+          "name": "Saud Harun",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 19,
+          "name": "Théo Hernández",
+          "pos": "LB",
+          "age": 29,
+          "valueEUR": 21900000
+        },
+        {
+          "no": 4,
+          "name": "Yusuf Akçiçek",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": 21100000
+        },
+        {
+          "no": 93,
+          "name": "Abdullah Al Anazi",
+          "pos": "CAM",
+          "age": 23,
+          "valueEUR": 580000
+        },
+        {
+          "no": 28,
+          "name": "Mohamed Kanno",
+          "pos": "CM",
+          "age": 32,
+          "valueEUR": 770000
+        },
+        {
+          "no": 18,
+          "name": "Murad Hawsawi",
+          "pos": "CM",
+          "age": 25,
+          "valueEUR": 2200000
+        },
+        {
+          "no": 6,
+          "name": "Nasser Al Dawsari",
+          "pos": "CM",
+          "age": 28,
+          "valueEUR": 1300000
+        },
+        {
+          "no": 8,
+          "name": "Rúben Neves",
+          "pos": "CDM",
+          "age": 29,
+          "valueEUR": 20300000
+        },
+        {
+          "no": 70,
+          "name": "Saïmon Bouabré",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": 8700000
+        },
+        {
+          "no": 22,
+          "name": "Sergej Milinkovic-Savic",
+          "pos": "CM",
+          "age": 31,
+          "valueEUR": 9300000
+        },
+        {
+          "no": null,
+          "name": "Simon Bouabre",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 79,
+          "name": "Abdulaziz Jurmush",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 38,
+          "name": "Crysencio Summerville",
+          "pos": "LW",
+          "age": 25,
+          "valueEUR": 50300000
+        },
+        {
+          "no": 7,
+          "name": "Gabriel Martinelli",
+          "pos": "RW",
+          "age": 25,
+          "valueEUR": 57300000
+        },
+        {
+          "no": 75,
+          "name": "Mohamed Meïté",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": 30500000
+        },
+        {
+          "no": 77,
+          "name": "Nawaf Al Habashi",
+          "pos": "LW",
+          "age": 28,
+          "valueEUR": 480000
+        },
+        {
+          "no": 11,
+          "name": "Ollie Watkins",
+          "pos": "ST",
+          "age": 30,
+          "valueEUR": 42300000
+        },
+        {
+          "no": 72,
+          "name": "Sabri Dahal",
+          "pos": "RW",
+          "age": 18,
+          "valueEUR": 6600000
+        },
+        {
+          "no": 29,
+          "name": "Salem Al Dawsari",
+          "pos": "LW",
+          "age": 35,
+          "valueEUR": 840000
+        },
+        {
+          "no": 96,
+          "name": "Suhayb Al Zaid",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 330000
+        },
+        {
+          "no": 27,
+          "name": "Sultan Mandash",
+          "pos": "RW",
+          "age": 32,
+          "valueEUR": 780000
+        },
+        {
+          "no": null,
+          "name": "Turki Mashour Al Ghamil",
+          "pos": "ST",
+          "age": 21,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "Al Ittihad",
+      "coach": "Jens Wissing",
+      "stadium": "King Abdullah Sports City Stadium / Prince Abdullah Al-Faisal Stadium",
+      "totalValueEUR": 154000000,
+      "players": [
+        {
+          "no": 50,
+          "name": "Mohammed Al Absi",
+          "pos": "GK",
+          "age": 24,
+          "valueEUR": 900000
+        },
+        {
+          "no": null,
+          "name": "Osama Al Mermesh",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": null
+        },
+        {
+          "no": 88,
+          "name": "Osama Moubarak Hajaj Al Marmash",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": 130000
+        },
+        {
+          "no": 1,
+          "name": "Predrag Rajković",
+          "pos": "GK",
+          "age": 31,
+          "valueEUR": 3400000
+        },
+        {
+          "no": 32,
+          "name": "Ahmed Al Julaydan",
+          "pos": "RB",
+          "age": 22,
+          "valueEUR": 2300000
+        },
+        {
+          "no": 20,
+          "name": "Ahmed Sharahili",
+          "pos": "CB",
+          "age": 32,
+          "valueEUR": 220000
+        },
+        {
+          "no": 2,
+          "name": "Danilo Pereira",
+          "pos": "CB",
+          "age": 35,
+          "valueEUR": 910000
+        },
+        {
+          "no": 35,
+          "name": "Faris Abdi",
+          "pos": "LB",
+          "age": 27,
+          "valueEUR": 1300000
+        },
+        {
+          "no": 15,
+          "name": "Hassan Kadish",
+          "pos": "CB",
+          "age": 34,
+          "valueEUR": 850000
+        },
+        {
+          "no": 4,
+          "name": "Jan-Carlo Šimić",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": 15300000
+        },
+        {
+          "no": 66,
+          "name": "Mohammed Barnawi",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": 620000
+        },
+        {
+          "no": 42,
+          "name": "Muath Faqihi",
+          "pos": "LB",
+          "age": 24,
+          "valueEUR": 730000
+        },
+        {
+          "no": 13,
+          "name": "Muhannad Al Shanqiti",
+          "pos": "RB",
+          "age": 27,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 6,
+          "name": "Saad Al Mosa",
+          "pos": "CB",
+          "age": 24,
+          "valueEUR": 2600000
+        },
+        {
+          "no": 30,
+          "name": "Dion Lopy",
+          "pos": "CDM",
+          "age": 24,
+          "valueEUR": 10600000
+        },
+        {
+          "no": 29,
+          "name": "Farhah Al Shamrani",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 23,
+          "name": "Georginio Wijnaldum",
+          "pos": "ST",
+          "age": 36,
+          "valueEUR": 830000
+        },
+        {
+          "no": 80,
+          "name": "Hamed Al Ghamdi",
+          "pos": "CM",
+          "age": 27,
+          "valueEUR": 630000
+        },
+        {
+          "no": 10,
+          "name": "Houssem Aouar",
+          "pos": "CAM",
+          "age": 28,
+          "valueEUR": 8100000
+        },
+        {
+          "no": 17,
+          "name": "Mahamadou Doumbia",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 12400000
+        },
+        {
+          "no": 41,
+          "name": "Mohammed Fallatah",
+          "pos": "CM",
+          "age": 19,
+          "valueEUR": 690000
+        },
+        {
+          "no": 8,
+          "name": "Mukhtar Ali",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 60,
+          "name": "Rakan Kaabi",
+          "pos": "CDM",
+          "age": 24,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 5,
+          "name": "Richard Ríos",
+          "pos": "CDM",
+          "age": 26,
+          "valueEUR": 19800000
+        },
+        {
+          "no": 27,
+          "name": "Ahmed Al Ghamdi",
+          "pos": "RW",
+          "age": 25,
+          "valueEUR": 810000
+        },
+        {
+          "no": 9,
+          "name": "George Ilenikhena",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": 21000000
+        },
+        {
+          "no": 22,
+          "name": "Marwan Al Sahafi",
+          "pos": "ST",
+          "age": 22,
+          "valueEUR": 1900000
+        },
+        {
+          "no": 7,
+          "name": "Roger",
+          "pos": "LW",
+          "age": 21,
+          "valueEUR": 24900000
+        },
+        {
+          "no": 11,
+          "name": "Saleh Al Shehri",
+          "pos": "ST",
+          "age": 33,
+          "valueEUR": 280000
+        },
+        {
+          "no": 34,
+          "name": "Steven Bergwijn",
+          "pos": "LW",
+          "age": 29,
+          "valueEUR": 7300000
+        },
+        {
+          "no": 21,
+          "name": "Youssef En-Nesyri",
+          "pos": "ST",
+          "age": 29,
+          "valueEUR": 10500000
+        }
+      ]
+    },
+    {
+      "name": "Al Khaleej",
+      "coach": "José Gomes",
+      "stadium": "Prince Mohamed bin Fahd Stadium",
+      "totalValueEUR": 21300000,
+      "players": [
+        {
+          "no": 49,
+          "name": "Anthony Moris",
+          "pos": "GK",
+          "age": 36,
+          "valueEUR": 290000
+        },
+        {
+          "no": 96,
+          "name": "Marwan Al Haidari",
+          "pos": "GK",
+          "age": 30,
+          "valueEUR": 110000
+        },
+        {
+          "no": 31,
+          "name": "Mohammed Al Ghanem",
+          "pos": "GK",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 1,
+          "name": "Mohammed Ibrahim",
+          "pos": "GK",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 90,
+          "name": "Rayan Al Dossary",
+          "pos": "GK",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 15,
+          "name": "Abdullah Al Ammar",
+          "pos": "LB",
+          "age": 32,
+          "valueEUR": 410000
+        },
+        {
+          "no": 17,
+          "name": "Abdullah Al Hafith",
+          "pos": "CB",
+          "age": 33,
+          "valueEUR": 190000
+        },
+        {
+          "no": 13,
+          "name": "Ahmed Asiri",
+          "pos": "CB",
+          "age": 35,
+          "valueEUR": 160000
+        },
+        {
+          "no": 14,
+          "name": "Ali Al Shaafi",
+          "pos": "LB",
+          "age": 24,
+          "valueEUR": 320000
+        },
+        {
+          "no": 33,
+          "name": "Bandar Al Mutairi",
+          "pos": "LB",
+          "age": 36,
+          "valueEUR": 250000
+        },
+        {
+          "no": 4,
+          "name": "Bart Schenkeveld",
+          "pos": "CB",
+          "age": 35,
+          "valueEUR": 160000
+        },
+        {
+          "no": 27,
+          "name": "Fawaz Al Soqoor",
+          "pos": "RB",
+          "age": 30,
+          "valueEUR": 630000
+        },
+        {
+          "no": 2,
+          "name": "Hamad Al Jayzani",
+          "pos": "RB",
+          "age": 33,
+          "valueEUR": 100000
+        },
+        {
+          "no": null,
+          "name": "Hamad Sulaiman Al Jayzani",
+          "pos": "DF",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Hamed Al-Zahri",
+          "pos": "DF",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 4,
+          "name": "Kiki Kouyaté",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 790000
+        },
+        {
+          "no": 3,
+          "name": "Mohammed Al Khabrani",
+          "pos": "CB",
+          "age": 33,
+          "valueEUR": 360000
+        },
+        {
+          "no": 5,
+          "name": "Pedro Rebocho",
+          "pos": "LB",
+          "age": 31,
+          "valueEUR": 350000
+        },
+        {
+          "no": 29,
+          "name": "Raed Al-Shanqiti",
+          "pos": "DF",
+          "age": 20,
+          "valueEUR": 840000
+        },
+        {
+          "no": 23,
+          "name": "Rakan Al-Kabi",
+          "pos": "RW",
+          "age": 22,
+          "valueEUR": 380000
+        },
+        {
+          "no": 39,
+          "name": "Saeed Al Hamsal",
+          "pos": "RB",
+          "age": 30,
+          "valueEUR": 220000
+        },
+        {
+          "no": 88,
+          "name": "Abdoulie Mboge",
+          "pos": "CM",
+          "age": 19,
+          "valueEUR": 710000
+        },
+        {
+          "no": null,
+          "name": "Abdulrahman Nasser Al turaiki",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 24,
+          "name": "Ali Abdulraouf",
+          "pos": "ST",
+          "age": 22,
+          "valueEUR": 230000
+        },
+        {
+          "no": 10,
+          "name": "Angelo Fulgini",
+          "pos": "CM",
+          "age": 30,
+          "valueEUR": 2800000
+        },
+        {
+          "no": 16,
+          "name": "Bader Munshi",
+          "pos": "CM",
+          "age": 27,
+          "valueEUR": 240000
+        },
+        {
+          "no": 11,
+          "name": "Fahad Al Rashidi",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 380000
+        },
+        {
+          "no": 12,
+          "name": "Majed Kanabah",
+          "pos": "CM",
+          "age": 34,
+          "valueEUR": 140000
+        },
+        {
+          "no": 15,
+          "name": "Mansour Hamzi",
+          "pos": "RW",
+          "age": 34,
+          "valueEUR": 100000
+        },
+        {
+          "no": 19,
+          "name": "Miguel Crespo",
+          "pos": "CM",
+          "age": 30,
+          "valueEUR": 1400000
+        },
+        {
+          "no": 19,
+          "name": "Mohammed Al Abdullah",
+          "pos": "RW",
+          "age": 24,
+          "valueEUR": null
+        },
+        {
+          "no": 8,
+          "name": "Omar Mascarell",
+          "pos": "CDM",
+          "age": 33,
+          "valueEUR": 640000
+        },
+        {
+          "no": null,
+          "name": "Zeyad Y Hantool",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Ziyad Hantol",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 71,
+          "name": "Abdullah Alzaynaldeen",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": 770000
+        },
+        {
+          "no": 92,
+          "name": "Abdulmajeed Al-Khathami",
+          "pos": "ST",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 25,
+          "name": "Arif Al Haydar",
+          "pos": "RW",
+          "age": 29,
+          "valueEUR": 170000
+        },
+        {
+          "no": 28,
+          "name": "Hussain Al Eissa",
+          "pos": "LW",
+          "age": 25,
+          "valueEUR": 820000
+        },
+        {
+          "no": 7,
+          "name": "Joshua King",
+          "pos": "ST",
+          "age": 34,
+          "valueEUR": 570000
+        },
+        {
+          "no": 9,
+          "name": "Mateo Benegas",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": 620000
+        },
+        {
+          "no": 99,
+          "name": "Musa Barrow",
+          "pos": "LW",
+          "age": 28,
+          "valueEUR": 2300000
+        },
+        {
+          "no": 18,
+          "name": "Nawaf Al Saadi",
+          "pos": "RW",
+          "age": 26,
+          "valueEUR": 700000
+        },
+        {
+          "no": null,
+          "name": "Sajad Al-Ogaili",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 11,
+          "name": "Saleh Al Amri",
+          "pos": "LW",
+          "age": 33,
+          "valueEUR": 350000
+        },
+        {
+          "no": 90,
+          "name": "Thamer Al Khaibri",
+          "pos": "ST",
+          "age": 21,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 20,
+          "name": "Witcha",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": 1300000
+        }
+      ]
+    },
+    {
+      "name": "Al Kholood",
+      "coach": "Des Buckingham",
+      "stadium": "Al-Hazem Club Stadium",
+      "totalValueEUR": 34900000,
+      "players": [
+        {
+          "no": null,
+          "name": "Fares Al-Zahrani",
+          "pos": "GK",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 1,
+          "name": "Hamed Yousef",
+          "pos": "GK",
+          "age": 21,
+          "valueEUR": 560000
+        },
+        {
+          "no": null,
+          "name": "Mohammed Al Shammari",
+          "pos": "GK",
+          "age": 35,
+          "valueEUR": null
+        },
+        {
+          "no": 30,
+          "name": "Mohammed Mazyad Al Shammari",
+          "pos": "GK",
+          "age": 35,
+          "valueEUR": 170000
+        },
+        {
+          "no": 48,
+          "name": "Muhannad Al Yahya",
+          "pos": "GK",
+          "age": 22,
+          "valueEUR": 230000
+        },
+        {
+          "no": 13,
+          "name": "Abdullah Masoud",
+          "pos": "DF",
+          "age": 24,
+          "valueEUR": null
+        },
+        {
+          "no": 47,
+          "name": "Abdulrahman Al Obaid",
+          "pos": "CB",
+          "age": 22,
+          "valueEUR": 250000
+        },
+        {
+          "no": 5,
+          "name": "Edgaras Utkus",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 2600000
+        },
+        {
+          "no": 25,
+          "name": "Mansour Camara",
+          "pos": "CB",
+          "age": 19,
+          "valueEUR": 1400000
+        },
+        {
+          "no": 24,
+          "name": "Odai Slimani",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": 450000
+        },
+        {
+          "no": 15,
+          "name": "Ramzi Solan",
+          "pos": "RB",
+          "age": 28,
+          "valueEUR": 430000
+        },
+        {
+          "no": 38,
+          "name": "Shaquille Pinas",
+          "pos": "LB",
+          "age": 28,
+          "valueEUR": 1700000
+        },
+        {
+          "no": 7,
+          "name": "Sultan Al Shehri",
+          "pos": "LB",
+          "age": 31,
+          "valueEUR": 360000
+        },
+        {
+          "no": 23,
+          "name": "Yazan Madani",
+          "pos": "RB",
+          "age": 21,
+          "valueEUR": 420000
+        },
+        {
+          "no": 39,
+          "name": "Abdulrahman Al Dosari",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 430000
+        },
+        {
+          "no": 17,
+          "name": "Adam Berry",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": 370000
+        },
+        {
+          "no": 34,
+          "name": "Fares Al Zahrani",
+          "pos": "CM",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 41,
+          "name": "Ibrahem Barabaa",
+          "pos": "CDM",
+          "age": 20,
+          "valueEUR": 770000
+        },
+        {
+          "no": 10,
+          "name": "Iker Kortajarena",
+          "pos": "ST",
+          "age": 26,
+          "valueEUR": 1900000
+        },
+        {
+          "no": 6,
+          "name": "John Buckley",
+          "pos": "CM",
+          "age": 27,
+          "valueEUR": 1600000
+        },
+        {
+          "no": 96,
+          "name": "Kévin N'Doram",
+          "pos": "CM",
+          "age": 30,
+          "valueEUR": 680000
+        },
+        {
+          "no": 67,
+          "name": "Mohammed Al Rashdi",
+          "pos": "RW",
+          "age": 24,
+          "valueEUR": 320000
+        },
+        {
+          "no": 8,
+          "name": "Seydouba Cissé",
+          "pos": "CM",
+          "age": 25,
+          "valueEUR": 2900000
+        },
+        {
+          "no": null,
+          "name": "Abdullah Ajyan",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 27,
+          "name": "Abdullah Al-Ajian",
+          "pos": "ST",
+          "age": 22,
+          "valueEUR": 370000
+        },
+        {
+          "no": 47,
+          "name": "Abdulmalik Al-Harbi",
+          "pos": "ST",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 77,
+          "name": "Antoin Essomba",
+          "pos": "ST",
+          "age": 23,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 11,
+          "name": "Coba da Costa",
+          "pos": "LW",
+          "age": 24,
+          "valueEUR": 2800000
+        },
+        {
+          "no": 99,
+          "name": "Guga",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": 6100000
+        },
+        {
+          "no": 22,
+          "name": "Julien Domingues",
+          "pos": "ST",
+          "age": 30,
+          "valueEUR": 560000
+        },
+        {
+          "no": null,
+          "name": "Mohammed Sawaan",
+          "pos": "FW",
+          "age": 26,
+          "valueEUR": null
+        },
+        {
+          "no": 70,
+          "name": "Muhammad Sawaan",
+          "pos": "LW",
+          "age": 26,
+          "valueEUR": 960000
+        },
+        {
+          "no": 9,
+          "name": "Myziane Maolida",
+          "pos": "LW",
+          "age": 27,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 57,
+          "name": "Rakan Jaman",
+          "pos": "RW",
+          "age": 21,
+          "valueEUR": 690000
+        },
+        {
+          "no": 18,
+          "name": "Ramiro Enrique",
+          "pos": "ST",
+          "age": 25,
+          "valueEUR": 3500000
+        },
+        {
+          "no": 26,
+          "name": "Yaseen Al Zubaidi",
+          "pos": "FW",
+          "age": 23,
+          "valueEUR": 360000
+        }
+      ]
+    },
+    {
+      "name": "Al Nassr",
+      "coach": "Ange Postecoglou",
+      "stadium": "Al-Awwal Park",
+      "totalValueEUR": 155000000,
+      "players": [
+        {
+          "no": 53,
+          "name": "Abdulrahman Alotaibi",
+          "pos": "GK",
+          "age": 18,
+          "valueEUR": 1400000
+        },
+        {
+          "no": 24,
+          "name": "Bento",
+          "pos": "GK",
+          "age": 27,
+          "valueEUR": 10500000
+        },
+        {
+          "no": 61,
+          "name": "Mubarak Al Buainain",
+          "pos": "GK",
+          "age": 21,
+          "valueEUR": 560000
+        },
+        {
+          "no": 1,
+          "name": "Nawaf Al Aqidi",
+          "pos": "GK",
+          "age": 26,
+          "valueEUR": 810000
+        },
+        {
+          "no": 36,
+          "name": "Raghid Al Najjar",
+          "pos": "GK",
+          "age": 30,
+          "valueEUR": 180000
+        },
+        {
+          "no": null,
+          "name": "Sultan Saad Al Mas",
+          "pos": "GK",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Abdulaziz Alfaraj",
+          "pos": "DF",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 5,
+          "name": "Abdulelah Al Amri",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 70,
+          "name": "Awad Aman",
+          "pos": "LB",
+          "age": 21,
+          "valueEUR": 310000
+        },
+        {
+          "no": 26,
+          "name": "Iñigo Martínez",
+          "pos": "CB",
+          "age": 35,
+          "valueEUR": 1600000
+        },
+        {
+          "no": 50,
+          "name": "Majed Qasheesh",
+          "pos": "LB",
+          "age": 25,
+          "valueEUR": 430000
+        },
+        {
+          "no": 3,
+          "name": "Mohamed Simakan",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 24700000
+        },
+        {
+          "no": 4,
+          "name": "Nader Al Sharari",
+          "pos": "CB",
+          "age": 30,
+          "valueEUR": 290000
+        },
+        {
+          "no": 12,
+          "name": "Nawaf Bu Washl",
+          "pos": "RB",
+          "age": 27,
+          "valueEUR": 4500000
+        },
+        {
+          "no": 6,
+          "name": "Saad Al Nasser",
+          "pos": "LB",
+          "age": 25,
+          "valueEUR": 1700000
+        },
+        {
+          "no": 83,
+          "name": "Salem Al Najdi",
+          "pos": "LB",
+          "age": 23,
+          "valueEUR": 3100000
+        },
+        {
+          "no": 2,
+          "name": "Sultan Al Ghannam",
+          "pos": "RB",
+          "age": 32,
+          "valueEUR": 800000
+        },
+        {
+          "no": 17,
+          "name": "Abdullah Al Khaibari",
+          "pos": "CM",
+          "age": 30,
+          "valueEUR": 820000
+        },
+        {
+          "no": 55,
+          "name": "Aser Hawsawi",
+          "pos": "CM",
+          "age": 24,
+          "valueEUR": 210000
+        },
+        {
+          "no": 8,
+          "name": "Hayder Tawfeeq",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 570000
+        },
+        {
+          "no": 79,
+          "name": "João Félix",
+          "pos": "CAM",
+          "age": 27,
+          "valueEUR": 23600000
+        },
+        {
+          "no": 56,
+          "name": "Rakan Al Ghamdi",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 14,
+          "name": "Sami Al Naji",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 250000
+        },
+        {
+          "no": 11,
+          "name": "Samú Costa",
+          "pos": "CM",
+          "age": 26,
+          "valueEUR": 19200000
+        },
+        {
+          "no": 20,
+          "name": "Ângelo",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 23200000
+        },
+        {
+          "no": 9,
+          "name": "Abdullah Al Hamddan",
+          "pos": "ST",
+          "age": 27,
+          "valueEUR": 4600000
+        },
+        {
+          "no": 29,
+          "name": "Abdulrahman Ghareeb",
+          "pos": "LW",
+          "age": 29,
+          "valueEUR": 820000
+        },
+        {
+          "no": 94,
+          "name": "Abdulrahman Sufyani",
+          "pos": "ST",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 23,
+          "name": "Aiman Yahya",
+          "pos": "LB",
+          "age": 25,
+          "valueEUR": 4100000
+        },
+        {
+          "no": 7,
+          "name": "Cristiano Ronaldo",
+          "pos": "ST",
+          "age": 41,
+          "valueEUR": 3000000
+        },
+        {
+          "no": null,
+          "name": "Faris Salem",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 21,
+          "name": "Kingsley Coman",
+          "pos": "RW",
+          "age": 30,
+          "valueEUR": 16100000
+        },
+        {
+          "no": 16,
+          "name": "Mohammed Marran",
+          "pos": "ST",
+          "age": 25,
+          "valueEUR": 690000
+        },
+        {
+          "no": 60,
+          "name": "Saad Haqawi",
+          "pos": "ST",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 10,
+          "name": "Sadio Mané",
+          "pos": "LW",
+          "age": 34,
+          "valueEUR": 4700000
+        }
+      ]
+    },
+    {
+      "name": "Al Qadisiyah",
+      "coach": "Brendan Rodgers",
+      "stadium": "Prince Mohamed bin Fahd Stadium / Aramco Stadium",
+      "totalValueEUR": 198000000,
+      "players": [
+        {
+          "no": 31,
+          "name": "Abdullah Essa Almuhaysin",
+          "pos": "GK",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 28,
+          "name": "Ahmed Al Kassar",
+          "pos": "GK",
+          "age": 35,
+          "valueEUR": 300000
+        },
+        {
+          "no": 1,
+          "name": "Koen Casteels",
+          "pos": "GK",
+          "age": 34,
+          "valueEUR": 1300000
+        },
+        {
+          "no": 50,
+          "name": "Meshari Sunyur",
+          "pos": "GK",
+          "age": 25,
+          "valueEUR": 680000
+        },
+        {
+          "no": 41,
+          "name": "Wafi Al Aklabi",
+          "pos": "GK",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 12,
+          "name": "Abdulelah Mohammed Abdulaziz Aljwayzan",
+          "pos": "DF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 6,
+          "name": "Ali Diabaté",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": 10900000
+        },
+        {
+          "no": 22,
+          "name": "Christopher Bonsu Baah",
+          "pos": "LB",
+          "age": 22,
+          "valueEUR": 23300000
+        },
+        {
+          "no": 17,
+          "name": "Gastón Álvarez",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 9100000
+        },
+        {
+          "no": 4,
+          "name": "Jehad Thakri",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 2,
+          "name": "Mohammed Aboulshamat",
+          "pos": "RB",
+          "age": 24,
+          "valueEUR": 4700000
+        },
+        {
+          "no": 6,
+          "name": "Nacho",
+          "pos": "CB",
+          "age": 36,
+          "valueEUR": 610000
+        },
+        {
+          "no": 7,
+          "name": "Turki Al Ammar",
+          "pos": "RB",
+          "age": 27,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 23,
+          "name": "Waleed Al Ahmad",
+          "pos": "CB",
+          "age": 27,
+          "valueEUR": 2400000
+        },
+        {
+          "no": 12,
+          "name": "Yasser Al Shahrani",
+          "pos": "LB",
+          "age": 34,
+          "valueEUR": 240000
+        },
+        {
+          "no": 18,
+          "name": "Abdulmalik Al Jaber",
+          "pos": "CDM",
+          "age": 22,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 35,
+          "name": "Ahmed Al Siyahi",
+          "pos": "CDM",
+          "age": 21,
+          "valueEUR": 510000
+        },
+        {
+          "no": 11,
+          "name": "Ali Hazazi",
+          "pos": "CM",
+          "age": 32,
+          "valueEUR": 250000
+        },
+        {
+          "no": null,
+          "name": "Bader Al Omair",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 200000
+        },
+        {
+          "no": null,
+          "name": "Basel Al Abadi",
+          "pos": "CM",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 27,
+          "name": "Eyad Houssa",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": 540000
+        },
+        {
+          "no": 5,
+          "name": "Julian Weigl",
+          "pos": "CDM",
+          "age": 31,
+          "valueEUR": 4200000
+        },
+        {
+          "no": 86,
+          "name": "Khalid Hazazi",
+          "pos": "CDM",
+          "age": 21,
+          "valueEUR": 530000
+        },
+        {
+          "no": 15,
+          "name": "Mohammed Al Qahtani",
+          "pos": "CM",
+          "age": 24,
+          "valueEUR": 1300000
+        },
+        {
+          "no": 24,
+          "name": "Mohammed Qassim",
+          "pos": "LB",
+          "age": 31,
+          "valueEUR": 120000
+        },
+        {
+          "no": 10,
+          "name": "Musab Al Juwayr",
+          "pos": "CM",
+          "age": 23,
+          "valueEUR": 15000000
+        },
+        {
+          "no": null,
+          "name": "Musab Fahad Aljuwayr",
+          "pos": "CM",
+          "age": 23,
+          "valueEUR": null
+        },
+        {
+          "no": 8,
+          "name": "Nahitan Nández",
+          "pos": "CM",
+          "age": 30,
+          "valueEUR": 2300000
+        },
+        {
+          "no": 56,
+          "name": "Talal Harthi",
+          "pos": "CB",
+          "age": 19,
+          "valueEUR": 1100000
+        },
+        {
+          "no": 14,
+          "name": "Tijjani Reijnders",
+          "pos": "CM",
+          "age": 28,
+          "valueEUR": 52600000
+        },
+        {
+          "no": 21,
+          "name": "Abdulaziz Al Elewai",
+          "pos": "RW",
+          "age": 22,
+          "valueEUR": 3900000
+        },
+        {
+          "no": 9,
+          "name": "Abdullah Al Salem",
+          "pos": "ST",
+          "age": 34,
+          "valueEUR": 240000
+        },
+        {
+          "no": 19,
+          "name": "Haitham Asiri",
+          "pos": "ST",
+          "age": 25,
+          "valueEUR": 520000
+        },
+        {
+          "no": 33,
+          "name": "Julián Quiñones",
+          "pos": "ST",
+          "age": 29,
+          "valueEUR": 17300000
+        },
+        {
+          "no": 30,
+          "name": "Mahamadou Sangaré",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 32,
+          "name": "Mateo Retegui",
+          "pos": "ST",
+          "age": 27,
+          "valueEUR": 34900000
+        },
+        {
+          "no": 70,
+          "name": "Suleman Sani",
+          "pos": "LW",
+          "age": 20,
+          "valueEUR": 4500000
+        }
+      ]
+    },
+    {
+      "name": "Al Riyadh",
+      "coach": "Maurício Dulac",
+      "stadium": "SHG Arena",
+      "totalValueEUR": 20000000,
+      "players": [
+        {
+          "no": 97,
+          "name": "Emad Fidaa",
+          "pos": "GK",
+          "age": 29,
+          "valueEUR": null
+        },
+        {
+          "no": 82,
+          "name": "Milan Borjan",
+          "pos": "GK",
+          "age": 39,
+          "valueEUR": 150000
+        },
+        {
+          "no": 17,
+          "name": "Abdullah Tarmin",
+          "pos": "RB",
+          "age": 29,
+          "valueEUR": 190000
+        },
+        {
+          "no": 32,
+          "name": "Awad Dahal",
+          "pos": "RB",
+          "age": 21,
+          "valueEUR": 360000
+        },
+        {
+          "no": 14,
+          "name": "Essam Bahri",
+          "pos": "LW",
+          "age": 21,
+          "valueEUR": 390000
+        },
+        {
+          "no": 79,
+          "name": "Fahad Al Jayzani",
+          "pos": "CDM",
+          "age": 22,
+          "valueEUR": 620000
+        },
+        {
+          "no": null,
+          "name": "Faisal Al Sobhi",
+          "pos": "CB",
+          "age": 27,
+          "valueEUR": null
+        },
+        {
+          "no": 23,
+          "name": "Hussain Qassem",
+          "pos": "LB",
+          "age": 29,
+          "valueEUR": 130000
+        },
+        {
+          "no": 5,
+          "name": "Hussam Majrashi",
+          "pos": "CB",
+          "age": 23,
+          "valueEUR": 630000
+        },
+        {
+          "no": 67,
+          "name": "Mohammed Al Khaibari",
+          "pos": "CB",
+          "age": 24,
+          "valueEUR": 810000
+        },
+        {
+          "no": 13,
+          "name": "Osama Al Bawardi",
+          "pos": "RB",
+          "age": 27,
+          "valueEUR": 440000
+        },
+        {
+          "no": 26,
+          "name": "Rodrigo Abascal",
+          "pos": "CB",
+          "age": 32,
+          "valueEUR": 480000
+        },
+        {
+          "no": 12,
+          "name": "Sulaiman Hazazi",
+          "pos": "LB",
+          "age": 23,
+          "valueEUR": 530000
+        },
+        {
+          "no": 2,
+          "name": "Sultan Alessa",
+          "pos": "RB",
+          "age": 21,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 24,
+          "name": "Abdulelah Al-Talae",
+          "pos": "LW",
+          "age": 19,
+          "valueEUR": 1100000
+        },
+        {
+          "no": 13,
+          "name": "Ahmed Khatir",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 43,
+          "name": "Bernard Mensah",
+          "pos": "CM",
+          "age": 32,
+          "valueEUR": 680000
+        },
+        {
+          "no": 96,
+          "name": "Cheikh Fall",
+          "pos": "CM",
+          "age": 19,
+          "valueEUR": 380000
+        },
+        {
+          "no": 16,
+          "name": "Faisal Al Subhi",
+          "pos": "CDM",
+          "age": 27,
+          "valueEUR": 720000
+        },
+        {
+          "no": 19,
+          "name": "Hussain Al-Shurafa",
+          "pos": "CM",
+          "age": 24,
+          "valueEUR": 510000
+        },
+        {
+          "no": 6,
+          "name": "Kader Keïta",
+          "pos": "CDM",
+          "age": 26,
+          "valueEUR": 1400000
+        },
+        {
+          "no": null,
+          "name": "Majed Nasser Al Qahtani",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 29,
+          "name": "Salman Matar",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 500000
+        },
+        {
+          "no": 20,
+          "name": "Tozé",
+          "pos": "CM",
+          "age": 33,
+          "valueEUR": 880000
+        },
+        {
+          "no": 22,
+          "name": "Victor Lekhal",
+          "pos": "CM",
+          "age": 32,
+          "valueEUR": 440000
+        },
+        {
+          "no": 24,
+          "name": "Abdulelah Al-Talea",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Battal Al Harthi",
+          "pos": "ST",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 11,
+          "name": "Hassan Al-Ali",
+          "pos": "ST",
+          "age": 25,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 17,
+          "name": "Hussain Al-Raqwani",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 410000
+        },
+        {
+          "no": 18,
+          "name": "Khaled Asbahi",
+          "pos": "LW",
+          "age": 23,
+          "valueEUR": 180000
+        },
+        {
+          "no": 77,
+          "name": "Leandro Antunes",
+          "pos": "ST",
+          "age": 29,
+          "valueEUR": 1300000
+        },
+        {
+          "no": 9,
+          "name": "Luca Ramirez",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": 350000
+        },
+        {
+          "no": null,
+          "name": "Saud Mohammed Haroun",
+          "pos": "ST",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 10,
+          "name": "Teddy Okou",
+          "pos": "RW",
+          "age": 28,
+          "valueEUR": 950000
+        },
+        {
+          "no": 10,
+          "name": "Thamer Al Dhafeeri",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 7,
+          "name": "Trezeguet",
+          "pos": "LW",
+          "age": 32,
+          "valueEUR": 1800000
+        }
+      ]
+    },
+    {
+      "name": "Al Shabab",
+      "coach": "Thomas Letsch",
+      "stadium": "SHG Arena",
+      "totalValueEUR": 53500000,
+      "players": [
+        {
+          "no": 23,
+          "name": "Abdulaziz Al Awardi",
+          "pos": "GK",
+          "age": 24,
+          "valueEUR": null
+        },
+        {
+          "no": 43,
+          "name": "Marcelo Grohe",
+          "pos": "GK",
+          "age": 39,
+          "valueEUR": 130000
+        },
+        {
+          "no": 33,
+          "name": "Mishal Saad",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 33,
+          "name": "Mohammed Al Mahasnah",
+          "pos": "GK",
+          "age": 29,
+          "valueEUR": 280000
+        },
+        {
+          "no": 60,
+          "name": "Mohammed Alotaibi",
+          "pos": "GK",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 99,
+          "name": "Mory Diaw",
+          "pos": "GK",
+          "age": 33,
+          "valueEUR": 680000
+        },
+        {
+          "no": null,
+          "name": "Muhammad Al Otaibi",
+          "pos": "GK",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 24,
+          "name": "Abdullah Al Hawsawi",
+          "pos": "RB",
+          "age": 30,
+          "valueEUR": 130000
+        },
+        {
+          "no": 55,
+          "name": "Ali Al Bulayhi",
+          "pos": "CB",
+          "age": 37,
+          "valueEUR": 120000
+        },
+        {
+          "no": 5,
+          "name": "Ali Makki",
+          "pos": "RB",
+          "age": 27,
+          "valueEUR": 460000
+        },
+        {
+          "no": 5,
+          "name": "Amjad Haraj",
+          "pos": "DF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 21,
+          "name": "Dhari Al Anazi",
+          "pos": "LB",
+          "age": 26,
+          "valueEUR": 730000
+        },
+        {
+          "no": 11,
+          "name": "Emad Qaysi",
+          "pos": "LB",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 15,
+          "name": "Lazar Stojanovic",
+          "pos": "LB",
+          "age": 21,
+          "valueEUR": 770000
+        },
+        {
+          "no": 3,
+          "name": "Mamadou Barry",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": 2800000
+        },
+        {
+          "no": 2,
+          "name": "Mohammed Al Shwirekh",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 870000
+        },
+        {
+          "no": 17,
+          "name": "Mohammed Al Thani",
+          "pos": "RB",
+          "age": 29,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 38,
+          "name": "Mohammed Harbush",
+          "pos": "RB",
+          "age": 23,
+          "valueEUR": 580000
+        },
+        {
+          "no": 6,
+          "name": "Nasser Al Bishi",
+          "pos": "RB",
+          "age": 19,
+          "valueEUR": 1400000
+        },
+        {
+          "no": 12,
+          "name": "Sultan",
+          "pos": "LB",
+          "age": 23,
+          "valueEUR": 380000
+        },
+        {
+          "no": 4,
+          "name": "Tin Jedvaj",
+          "pos": "CB",
+          "age": 31,
+          "valueEUR": 1400000
+        },
+        {
+          "no": null,
+          "name": "Yazeed Khaled Al Dosari",
+          "pos": "DF",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 71,
+          "name": "Abdulelah Daghar",
+          "pos": "CM",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 63,
+          "name": "Abdullah Al-Jamaan",
+          "pos": "CM",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 40,
+          "name": "Ali Al Asmari",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 420000
+        },
+        {
+          "no": 6,
+          "name": "Awad Al Nashri",
+          "pos": "CM",
+          "age": 24,
+          "valueEUR": 970000
+        },
+        {
+          "no": 8,
+          "name": "Josh Brownhill",
+          "pos": "CM",
+          "age": 31,
+          "valueEUR": 3600000
+        },
+        {
+          "no": 66,
+          "name": "Muqrin Abanumay",
+          "pos": "CM",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 16,
+          "name": "Talal Al Shubili",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 380000
+        },
+        {
+          "no": 18,
+          "name": "Thomas Partey",
+          "pos": "CM",
+          "age": 33,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 29,
+          "name": "Yacine Adli",
+          "pos": "CM",
+          "age": 26,
+          "valueEUR": 8700000
+        },
+        {
+          "no": 56,
+          "name": "Yazeed Al Dosari",
+          "pos": "CM",
+          "age": 18,
+          "valueEUR": 1300000
+        },
+        {
+          "no": 74,
+          "name": "Abdulaziz Hadhood",
+          "pos": "CDM",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 37,
+          "name": "Abdullah Matuq",
+          "pos": "RW",
+          "age": 23,
+          "valueEUR": 730000
+        },
+        {
+          "no": 24,
+          "name": "Abdulrahman Al Obud",
+          "pos": "RW",
+          "age": 31,
+          "valueEUR": 1300000
+        },
+        {
+          "no": null,
+          "name": "Adel Qasem",
+          "pos": "FW",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 13,
+          "name": "Carlos Júnior",
+          "pos": "ST",
+          "age": 31,
+          "valueEUR": 790000
+        },
+        {
+          "no": 11,
+          "name": "Daniel Podence",
+          "pos": "LW",
+          "age": 31,
+          "valueEUR": 1700000
+        },
+        {
+          "no": 99,
+          "name": "Hamad Al Khorayef",
+          "pos": "ST",
+          "age": 21,
+          "valueEUR": 600000
+        },
+        {
+          "no": 22,
+          "name": "Hammam Alhammami",
+          "pos": "RW",
+          "age": 22,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 11,
+          "name": "Mohamed Saeed Al-Dosari",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 10,
+          "name": "Morad Khodari",
+          "pos": "ST",
+          "age": 23,
+          "valueEUR": 650000
+        },
+        {
+          "no": 77,
+          "name": "Ricardo Mathias",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": 13800000
+        },
+        {
+          "no": 9,
+          "name": "Roger Martínez",
+          "pos": "ST",
+          "age": 32,
+          "valueEUR": 1400000
+        },
+        {
+          "no": null,
+          "name": "Unai Hernandez",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 10,
+          "name": "Yannick Carrasco",
+          "pos": "LW",
+          "age": 33,
+          "valueEUR": 2000000
+        }
+      ]
+    },
+    {
+      "name": "Al Taawon",
+      "coach": "Vuk Rašović",
+      "stadium": "King Abdullah Sports City Stadium Buraydah",
+      "totalValueEUR": 46800000,
+      "players": [
+        {
+          "no": 30,
+          "name": "Abdullah Al Jadani",
+          "pos": "GK",
+          "age": 35,
+          "valueEUR": 140000
+        },
+        {
+          "no": 39,
+          "name": "Abdulrahman Al Ghamdi",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": 480000
+        },
+        {
+          "no": 25,
+          "name": "Abdulrahman Al Senaid",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 1,
+          "name": "Mailson",
+          "pos": "GK",
+          "age": 30,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 70,
+          "name": "Abdulrahman Hindi",
+          "pos": "RB",
+          "age": 23,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 27,
+          "name": "Adeeb Hassan",
+          "pos": "RW",
+          "age": 22,
+          "valueEUR": 310000
+        },
+        {
+          "no": 33,
+          "name": "Anas Al Ghamdi",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 93,
+          "name": "Awn Al Saluli",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 390000
+        },
+        {
+          "no": 6,
+          "name": "Bassam Al Hurayji",
+          "pos": "RB",
+          "age": 26,
+          "valueEUR": 720000
+        },
+        {
+          "no": 26,
+          "name": "Ibrahim Al Shuayl",
+          "pos": "LB",
+          "age": 32,
+          "valueEUR": 150000
+        },
+        {
+          "no": 40,
+          "name": "Ibrahim Mahnashi",
+          "pos": "CB",
+          "age": 27,
+          "valueEUR": 1400000
+        },
+        {
+          "no": 55,
+          "name": "Jair Collahuazo",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": 640000
+        },
+        {
+          "no": 88,
+          "name": "Marin Petkov",
+          "pos": "LB",
+          "age": 23,
+          "valueEUR": 6800000
+        },
+        {
+          "no": 4,
+          "name": "Moustapha Sémbène",
+          "pos": "CB",
+          "age": 20,
+          "valueEUR": 890000
+        },
+        {
+          "no": 4,
+          "name": "Mustapha Samb",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": 540000
+        },
+        {
+          "no": 32,
+          "name": "Muteb Al Mufarrij",
+          "pos": "LB",
+          "age": 30,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 4,
+          "name": "Nasser Al Haleel",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 260000
+        },
+        {
+          "no": 43,
+          "name": "Nawaf Al-Hwairi",
+          "pos": "CB",
+          "age": 17,
+          "valueEUR": null
+        },
+        {
+          "no": 5,
+          "name": "Zineddine Belaïd",
+          "pos": "CB",
+          "age": 27,
+          "valueEUR": 2600000
+        },
+        {
+          "no": 6,
+          "name": "Abdulmalik Al-Marwani",
+          "pos": "LB",
+          "age": 21,
+          "valueEUR": 260000
+        },
+        {
+          "no": 6,
+          "name": "Adel Sami Fallatah",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 18,
+          "name": "Aschraf El Mahdioui",
+          "pos": "CDM",
+          "age": 30,
+          "valueEUR": 1800000
+        },
+        {
+          "no": 20,
+          "name": "Bassem Al-Arini",
+          "pos": "CAM",
+          "age": 22,
+          "valueEUR": 280000
+        },
+        {
+          "no": 6,
+          "name": "Faris Al Ghamdi",
+          "pos": "CM",
+          "age": 23,
+          "valueEUR": 680000
+        },
+        {
+          "no": 24,
+          "name": "Ibrahim Mohammed Al-Hazmi",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 67,
+          "name": "Mohammed Al Nuqaydan",
+          "pos": "CM",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 45,
+          "name": "Mohammed Alsaedi",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 610000
+        },
+        {
+          "no": 10,
+          "name": "Nedim Bajrami",
+          "pos": "LW",
+          "age": 27,
+          "valueEUR": 1600000
+        },
+        {
+          "no": 19,
+          "name": "Oscar Dorley",
+          "pos": "CM",
+          "age": 28,
+          "valueEUR": 3200000
+        },
+        {
+          "no": 23,
+          "name": "Rakan Al Tulayhi",
+          "pos": "CM",
+          "age": 24,
+          "valueEUR": 880000
+        },
+        {
+          "no": 9,
+          "name": "Abderrazak Hamdallah",
+          "pos": "ST",
+          "age": 36,
+          "valueEUR": 720000
+        },
+        {
+          "no": 39,
+          "name": "Ali Ahmed Sharahili",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 20,
+          "name": "Basim Hussain Al-Oraini",
+          "pos": "ST",
+          "age": 22,
+          "valueEUR": 300000
+        },
+        {
+          "no": null,
+          "name": "Cédric Amissi",
+          "pos": "FW",
+          "age": 36,
+          "valueEUR": null
+        },
+        {
+          "no": 85,
+          "name": "Ibrahim Alzahrani",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 17,
+          "name": "Mohammed Al Aqel",
+          "pos": "ST",
+          "age": 26,
+          "valueEUR": 510000
+        },
+        {
+          "no": 7,
+          "name": "Mohammed Al Kuwaykibi",
+          "pos": "RW",
+          "age": 32,
+          "valueEUR": 280000
+        },
+        {
+          "no": 8,
+          "name": "Parfait Guiagon",
+          "pos": "LW",
+          "age": 25,
+          "valueEUR": 5500000
+        },
+        {
+          "no": 14,
+          "name": "Saif Rajab",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": 330000
+        },
+        {
+          "no": null,
+          "name": "Yafaye Kande",
+          "pos": "FW",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 47,
+          "name": "Younes El Bahraoui",
+          "pos": "ST",
+          "age": 21,
+          "valueEUR": 10100000
+        }
+      ]
+    },
+    {
+      "name": "NEOM",
+      "coach": "Christophe Galtier",
+      "stadium": "King Khalid Sport City Stadium",
+      "totalValueEUR": 79400000,
+      "players": [
+        {
+          "no": 33,
+          "name": "Abdulrahman Dagriri",
+          "pos": "GK",
+          "age": 36,
+          "valueEUR": 120000
+        },
+        {
+          "no": 81,
+          "name": "Luís Maximiano",
+          "pos": "GK",
+          "age": 27,
+          "valueEUR": 2700000
+        },
+        {
+          "no": 1,
+          "name": "Marcin Bułka",
+          "pos": "GK",
+          "age": 27,
+          "valueEUR": 10100000
+        },
+        {
+          "no": 93,
+          "name": "Mohammed Alhakim",
+          "pos": "GK",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 15,
+          "name": "Abdulmalik Al-Oyayari",
+          "pos": "RB",
+          "age": 23,
+          "valueEUR": 580000
+        },
+        {
+          "no": 26,
+          "name": "Ahmed Hegazy",
+          "pos": "CB",
+          "age": 35,
+          "valueEUR": null
+        },
+        {
+          "no": 27,
+          "name": "Islam Hawsawi",
+          "pos": "LB",
+          "age": 24,
+          "valueEUR": 490000
+        },
+        {
+          "no": 75,
+          "name": "Khaled Al Rammah",
+          "pos": "LB",
+          "age": 21,
+          "valueEUR": 240000
+        },
+        {
+          "no": 4,
+          "name": "Khalifah Al Dawsari",
+          "pos": "RB",
+          "age": 27,
+          "valueEUR": 600000
+        },
+        {
+          "no": 5,
+          "name": "Malang Sarr",
+          "pos": "CB",
+          "age": 27,
+          "valueEUR": 14100000
+        },
+        {
+          "no": 2,
+          "name": "Mohammed Al Burayk",
+          "pos": "RB",
+          "age": 34,
+          "valueEUR": 160000
+        },
+        {
+          "no": 55,
+          "name": "Mohammed Al Dossary",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 360000
+        },
+        {
+          "no": 19,
+          "name": "Mohannad Abu Taha",
+          "pos": "LW",
+          "age": 23,
+          "valueEUR": 1100000
+        },
+        {
+          "no": 44,
+          "name": "Nathan Zézé",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": 19300000
+        },
+        {
+          "no": 6,
+          "name": "Abbas Al Hassan",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 450000
+        },
+        {
+          "no": 59,
+          "name": "Abdulaziz Al-Khanani",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 18,
+          "name": "Alaa Hejji",
+          "pos": "CM",
+          "age": 31,
+          "valueEUR": 2700000
+        },
+        {
+          "no": 72,
+          "name": "Amadou Koné",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 13500000
+        },
+        {
+          "no": 8,
+          "name": "Faisal Al Ghamdi",
+          "pos": "CM",
+          "age": 25,
+          "valueEUR": 1600000
+        },
+        {
+          "no": 88,
+          "name": "Fares Ali Al Ghafli",
+          "pos": "CM",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 57,
+          "name": "Geovanny Balanta",
+          "pos": "CM",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 7,
+          "name": "Salman Al Faraj",
+          "pos": "CM",
+          "age": 37,
+          "valueEUR": 40000
+        },
+        {
+          "no": 23,
+          "name": "Valentín Vada",
+          "pos": "CM",
+          "age": 30,
+          "valueEUR": 870000
+        },
+        {
+          "no": 18,
+          "name": "Younes Al-Shanqeeti",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 9,
+          "name": "Abdulaziz Al Othman",
+          "pos": "ST",
+          "age": 22,
+          "valueEUR": 890000
+        },
+        {
+          "no": 24,
+          "name": "Abdulaziz Noor",
+          "pos": "RW",
+          "age": 27,
+          "valueEUR": 560000
+        },
+        {
+          "no": 71,
+          "name": "Ahmed Abdu",
+          "pos": "ST",
+          "age": 32,
+          "valueEUR": 190000
+        },
+        {
+          "no": 22,
+          "name": "Ahmed Al Anazi",
+          "pos": "RW",
+          "age": 22,
+          "valueEUR": 140000
+        },
+        {
+          "no": 91,
+          "name": "Alexandre Lacazette",
+          "pos": "ST",
+          "age": 35,
+          "valueEUR": 1300000
+        },
+        {
+          "no": 61,
+          "name": "Gharawi Yahya Mousa",
+          "pos": "ST",
+          "age": null,
+          "valueEUR": 360000
+        },
+        {
+          "no": 7,
+          "name": "Giorgos Masouras",
+          "pos": "LW",
+          "age": 32,
+          "valueEUR": 1100000
+        },
+        {
+          "no": 70,
+          "name": "Haroune Camara",
+          "pos": "ST",
+          "age": 28,
+          "valueEUR": 650000
+        },
+        {
+          "no": 51,
+          "name": "José Carabalí",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 14,
+          "name": "Khalil Al Absi",
+          "pos": "LW",
+          "age": 25,
+          "valueEUR": 500000
+        },
+        {
+          "no": 77,
+          "name": "Muhannad Al Saad",
+          "pos": "RW",
+          "age": 23,
+          "valueEUR": 400000
+        },
+        {
+          "no": 10,
+          "name": "Saïd Benrahma",
+          "pos": "LW",
+          "age": 31,
+          "valueEUR": 4300000
+        },
+        {
+          "no": null,
+          "name": "Yahia Gharwi",
+          "pos": "ST",
+          "age": null,
+          "valueEUR": null
+        }
+      ]
+    }
+  ]
+}

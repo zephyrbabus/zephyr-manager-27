@@ -1,0 +1,4499 @@
+{
+  "season": "2026/27",
+  "league": "Jupiler Pro League",
+  "updatedAt": "2026-12-19",
+  "sourceNote": "2026/27 verileri: fmag.tr (Kasım 2026), Total Sports Hub (2026-12-15), FootballTransfers ETV ve Google Sports. Doğrulanamayan alanlar null bırakılmıştır.",
+  "clubCount": 18,
+  "playerCount": 620,
+  "clubs": [
+    {
+      "name": "Anderlecht",
+      "coach": "Vítor Bruno",
+      "stadium": "Lotto Park",
+      "totalValueEUR": 92500000,
+      "players": [
+        {
+          "no": 26,
+          "name": "Colin Coosemans",
+          "pos": "GK",
+          "age": 34,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 32,
+          "name": "Justin Heekeren",
+          "pos": "GK",
+          "age": 26,
+          "valueEUR": 500000
+        },
+        {
+          "no": 33,
+          "name": "Mattis Seghers",
+          "pos": "GK",
+          "age": 17,
+          "valueEUR": 200000
+        },
+        {
+          "no": 66,
+          "name": "Michiel Haentjens",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": 200000
+        },
+        {
+          "no": 4,
+          "name": "Giulian Biancone",
+          "pos": "DF",
+          "age": 26,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 12,
+          "name": "Andrew Omobamidele",
+          "pos": "DF",
+          "age": 24,
+          "valueEUR": 7500000
+        },
+        {
+          "no": 7,
+          "name": "Ilay Camara",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": 4000000
+        },
+        {
+          "no": 54,
+          "name": "Killian Sardella",
+          "pos": "DF",
+          "age": 24,
+          "valueEUR": 3500000
+        },
+        {
+          "no": 79,
+          "name": "Ali Maamar",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 2,
+          "name": "Zoumana Keita",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": 400000
+        },
+        {
+          "no": 3,
+          "name": "Lucas Hey",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": 3500000
+        },
+        {
+          "no": 50,
+          "name": "Kaïs Barry",
+          "pos": "DF",
+          "age": 20,
+          "valueEUR": 300000
+        },
+        {
+          "no": 5,
+          "name": "Oleg Reabciuk",
+          "pos": "DF",
+          "age": 28,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 6,
+          "name": "Ludwig Augustinsson",
+          "pos": "DF",
+          "age": 32,
+          "valueEUR": 1900000
+        },
+        {
+          "no": 27,
+          "name": "Léo Petrot",
+          "pos": "DF",
+          "age": 29,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 62,
+          "name": "Basile Vroninks",
+          "pos": "DF",
+          "age": 19,
+          "valueEUR": 400000
+        },
+        {
+          "no": 5,
+          "name": "Moussa N'Diaye",
+          "pos": "DF",
+          "age": 24,
+          "valueEUR": 4000000
+        },
+        {
+          "no": 30,
+          "name": "Ilias Koutsoupias",
+          "pos": "MF",
+          "age": 25,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 68,
+          "name": "Noah Kalonji",
+          "pos": "MF",
+          "age": 17,
+          "valueEUR": null
+        },
+        {
+          "no": 24,
+          "name": "Enric Llansana",
+          "pos": "MF",
+          "age": 25,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 55,
+          "name": "Marco Kana",
+          "pos": "MF",
+          "age": 24,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 8,
+          "name": "Romeo Amane",
+          "pos": "MF",
+          "age": 23,
+          "valueEUR": 5000000
+        },
+        {
+          "no": 18,
+          "name": "Lukas Ambros",
+          "pos": "MF",
+          "age": 22,
+          "valueEUR": 5000000
+        },
+        {
+          "no": 19,
+          "name": "Thelo Aasgaard",
+          "pos": "MF",
+          "age": 24,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 29,
+          "name": "Mario Stroeykens",
+          "pos": "MF",
+          "age": 22,
+          "valueEUR": 6000000
+        },
+        {
+          "no": 13,
+          "name": "Nathan Saliba",
+          "pos": "MF",
+          "age": 22,
+          "valueEUR": 9500000
+        },
+        {
+          "no": 10,
+          "name": "Marten Winkler",
+          "pos": "FW",
+          "age": 24,
+          "valueEUR": 1400000
+        },
+        {
+          "no": 11,
+          "name": "Oliver Antman",
+          "pos": "FW",
+          "age": 25,
+          "valueEUR": 4000000
+        },
+        {
+          "no": 61,
+          "name": "Joshua Nga Kana",
+          "pos": "FW",
+          "age": 17,
+          "valueEUR": 600000
+        },
+        {
+          "no": 83,
+          "name": "Tristan Degreef",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 9,
+          "name": "Mihajlo Cvetković",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": 6000000
+        },
+        {
+          "no": 14,
+          "name": "Danylo Sikan",
+          "pos": "FW",
+          "age": 25,
+          "valueEUR": 5000000
+        },
+        {
+          "no": 21,
+          "name": "Tawfik Bentayeb",
+          "pos": "FW",
+          "age": 24,
+          "valueEUR": 8500000
+        },
+        {
+          "no": 91,
+          "name": "Adriano Bertaccini",
+          "pos": "FW",
+          "age": 26,
+          "valueEUR": 5000000
+        },
+        {
+          "no": 49,
+          "name": "Jayden Seke",
+          "pos": "FW",
+          "age": 17,
+          "valueEUR": 500000
+        },
+        {
+          "no": 53,
+          "name": "Ojea Cobiella",
+          "pos": "FW",
+          "age": 17,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "Antwerp",
+      "coach": "Marvin Compper",
+      "stadium": "Bosuilstadion",
+      "totalValueEUR": 42700000,
+      "players": [
+        {
+          "no": null,
+          "name": "Lowie Piselé",
+          "pos": "GK",
+          "age": 17,
+          "valueEUR": null
+        },
+        {
+          "no": 15,
+          "name": "Yannick Thoelen",
+          "pos": "GK",
+          "age": 36,
+          "valueEUR": 200000
+        },
+        {
+          "no": 41,
+          "name": "Taishi Nozawa",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 81,
+          "name": "Niels Devalckeneer",
+          "pos": "GK",
+          "age": 22,
+          "valueEUR": 100000
+        },
+        {
+          "no": null,
+          "name": "Andreas Verstraeten",
+          "pos": "DF",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 17,
+          "name": "Semm Renders",
+          "pos": "DF",
+          "age": 18,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 44,
+          "name": "Maxime Busi",
+          "pos": "DF",
+          "age": 27,
+          "valueEUR": 1400000
+        },
+        {
+          "no": 3,
+          "name": "Álvaro Cortés",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": 4000000
+        },
+        {
+          "no": 4,
+          "name": "Yuto Tsunashima",
+          "pos": "DF",
+          "age": 26,
+          "valueEUR": null
+        },
+        {
+          "no": 20,
+          "name": "Rein Van Helden",
+          "pos": "DF",
+          "age": 24,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 28,
+          "name": "Luca Schelfhout",
+          "pos": "DF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 5,
+          "name": "Daam Foulon",
+          "pos": "DF",
+          "age": 27,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 27,
+          "name": "Eran Tuypens",
+          "pos": "DF",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 46,
+          "name": "Aaron Ibrahim",
+          "pos": "DF",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 6,
+          "name": "Bahmed Deuff",
+          "pos": "MF",
+          "age": 20,
+          "valueEUR": 100000
+        },
+        {
+          "no": 8,
+          "name": "Mauricio Benítez",
+          "pos": "MF",
+          "age": 22,
+          "valueEUR": 500000
+        },
+        {
+          "no": 24,
+          "name": "Thibo Somers",
+          "pos": "MF",
+          "age": 27,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 14,
+          "name": "Xander Dierickx",
+          "pos": "MF",
+          "age": 17,
+          "valueEUR": null
+        },
+        {
+          "no": 16,
+          "name": "Louie Van Gelder",
+          "pos": "MF",
+          "age": 17,
+          "valueEUR": null
+        },
+        {
+          "no": 25,
+          "name": "Modibo Fofana",
+          "pos": "MF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 30,
+          "name": "Christopher Scott",
+          "pos": "MF",
+          "age": 24,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 43,
+          "name": "Youssef Hamdaoui",
+          "pos": "MF",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 48,
+          "name": "Arthur Vermeeren",
+          "pos": "MF",
+          "age": 21,
+          "valueEUR": 21000000
+        },
+        {
+          "no": 22,
+          "name": "Farouck Adekami",
+          "pos": "MF",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 6,
+          "name": "Jules Ahoka",
+          "pos": "MF",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Orseer Achihi",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 77,
+          "name": "Ibrahim Salah",
+          "pos": "FW",
+          "age": 25,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 19,
+          "name": "Mukhammadali Urinboev",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 450000
+        },
+        {
+          "no": 29,
+          "name": "Jeff Godelaine",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 80,
+          "name": "Carlos Mejia",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 9,
+          "name": "Michael Frey",
+          "pos": "FW",
+          "age": 32,
+          "valueEUR": 500000
+        },
+        {
+          "no": 33,
+          "name": "Snayder Porozo",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": 250000
+        },
+        {
+          "no": 99,
+          "name": "Luis Narh",
+          "pos": "FW",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 23,
+          "name": "Koki Ando",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 7,
+          "name": "Anthony Valencia",
+          "pos": "FW",
+          "age": 23,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 11,
+          "name": "Geoffry Hairemans",
+          "pos": "FW",
+          "age": 35,
+          "valueEUR": 400000
+        },
+        {
+          "no": 18,
+          "name": "Gerard Vandeplas",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": 950000
+        },
+        {
+          "no": 92,
+          "name": "David Jesus",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "Beveren",
+      "coach": "Tim Bakens",
+      "stadium": "Freethiel Stadion",
+      "totalValueEUR": 19150000,
+      "players": [
+        {
+          "no": 33,
+          "name": "Victor Olatunji",
+          "pos": "ST",
+          "age": 27,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 35,
+          "name": "Yoni Gomis",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 17,
+          "name": "Jearl Margaritha",
+          "pos": "LW",
+          "age": 26,
+          "valueEUR": 1800000
+        },
+        {
+          "no": 1,
+          "name": "Johannes Schenk",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 25,
+          "name": "Cheick Oumar Konaté",
+          "pos": "RB",
+          "age": 22,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 5,
+          "name": "Chris Lokesa",
+          "pos": "LW",
+          "age": 22,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 8,
+          "name": "Ferre Slegers",
+          "pos": "CAM",
+          "age": 21,
+          "valueEUR": 800000
+        },
+        {
+          "no": 9,
+          "name": "Elohim Kaboré",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": 800000
+        },
+        {
+          "no": 18,
+          "name": "Sieben Dewaele",
+          "pos": "CDM",
+          "age": 27,
+          "valueEUR": 800000
+        },
+        {
+          "no": 3,
+          "name": "Viktor Boone",
+          "pos": "CB",
+          "age": 28,
+          "valueEUR": 700000
+        },
+        {
+          "no": 44,
+          "name": "Cheick Condé",
+          "pos": "CDM",
+          "age": 26,
+          "valueEUR": 700000
+        },
+        {
+          "no": 24,
+          "name": "Arno Verschueren",
+          "pos": "CAM",
+          "age": 29,
+          "valueEUR": 700000
+        },
+        {
+          "no": 14,
+          "name": "Léandre Kuavita",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 500000
+        },
+        {
+          "no": 10,
+          "name": "Guillaume De Schryver",
+          "pos": "CAM",
+          "age": 30,
+          "valueEUR": 500000
+        },
+        {
+          "no": 34,
+          "name": "Kurt Abrahams",
+          "pos": "RW",
+          "age": 29,
+          "valueEUR": 500000
+        },
+        {
+          "no": 48,
+          "name": "Jannik Robatsch",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": 500000
+        },
+        {
+          "no": 4,
+          "name": "Christophe Janssens",
+          "pos": "LB",
+          "age": 28,
+          "valueEUR": 500000
+        },
+        {
+          "no": 2,
+          "name": "Dominic Thompson",
+          "pos": "LB",
+          "age": 26,
+          "valueEUR": 400000
+        },
+        {
+          "no": 77,
+          "name": "Stephane Keller",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 400000
+        },
+        {
+          "no": 7,
+          "name": "Ilyes Najim",
+          "pos": "LW",
+          "age": 23,
+          "valueEUR": 300000
+        },
+        {
+          "no": 31,
+          "name": "Bruno Godeau",
+          "pos": "CB",
+          "age": 34,
+          "valueEUR": 300000
+        },
+        {
+          "no": 92,
+          "name": "Lennart Mertens",
+          "pos": "ST",
+          "age": 34,
+          "valueEUR": 300000
+        },
+        {
+          "no": 26,
+          "name": "Noah Mawete",
+          "pos": "CDM",
+          "age": 21,
+          "valueEUR": 250000
+        },
+        {
+          "no": 21,
+          "name": "Laurent Jans",
+          "pos": "RB",
+          "age": 34,
+          "valueEUR": 250000
+        },
+        {
+          "no": 22,
+          "name": "Christian Brüls",
+          "pos": "CAM",
+          "age": 38,
+          "valueEUR": 150000
+        },
+        {
+          "no": null,
+          "name": "Maxim Deman",
+          "pos": "GK",
+          "age": 25,
+          "valueEUR": 100000
+        },
+        {
+          "no": 11,
+          "name": "Junior Diouf",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": 100000
+        },
+        {
+          "no": 84,
+          "name": "Josua Lusamba",
+          "pos": "GK",
+          "age": 21,
+          "valueEUR": 50000
+        },
+        {
+          "no": 20,
+          "name": "Milan De Schutter",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": 50000
+        }
+      ],
+      "note": "Kadro değerleri, yaş ve pozisyonlar fmag.tr (2026-11-26) verisiyle güncellendi."
+    },
+    {
+      "name": "Cercle Brugge",
+      "coach": "Pedro Caixinha",
+      "stadium": "Jan Breydelstadion",
+      "totalValueEUR": 32200000,
+      "players": [
+        {
+          "no": 1,
+          "name": "Gaetan Coucke",
+          "pos": "GK",
+          "age": 27,
+          "valueEUR": 950000
+        },
+        {
+          "no": 21,
+          "name": "Yann Lienard",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": 100000
+        },
+        {
+          "no": 94,
+          "name": "Tiemen De Bel",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 84,
+          "name": "Bas Langenbick",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": 50000
+        },
+        {
+          "no": 21,
+          "name": "Maxime Delanghe",
+          "pos": "GK",
+          "age": 25,
+          "valueEUR": 1900000
+        },
+        {
+          "no": 82,
+          "name": "Louis Colman",
+          "pos": "DF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 2,
+          "name": "Ibrahim Diakité",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": 1300000
+        },
+        {
+          "no": 5,
+          "name": "Emmanuel Kakou",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 15,
+          "name": "Gary Magnée",
+          "pos": "DF",
+          "age": 27,
+          "valueEUR": 2200000
+        },
+        {
+          "no": null,
+          "name": "Yago Lincoln",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": 50000
+        },
+        {
+          "no": 24,
+          "name": "Geoffrey Kondo",
+          "pos": "DF",
+          "age": 24,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 33,
+          "name": "Royer Caicedo",
+          "pos": "DF",
+          "age": 20,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 75,
+          "name": "Sebbe Gheerardyns",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 12,
+          "name": "Valy Konaté",
+          "pos": "DF",
+          "age": 19,
+          "valueEUR": 1300000
+        },
+        {
+          "no": 45,
+          "name": "Tayo Adaramola",
+          "pos": "DF",
+          "age": 22,
+          "valueEUR": 800000
+        },
+        {
+          "no": 66,
+          "name": "Christiaan Ravych",
+          "pos": "DF",
+          "age": 24,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "Ilian Temperman",
+          "pos": "MF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 18,
+          "name": "Luke Le Roux",
+          "pos": "MF",
+          "age": 26,
+          "valueEUR": 800000
+        },
+        {
+          "no": 88,
+          "name": "Sam Behaeghe",
+          "pos": "MF",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 8,
+          "name": "Erick Nunes",
+          "pos": "MF",
+          "age": 22,
+          "valueEUR": 800000
+        },
+        {
+          "no": 28,
+          "name": "Van der Bruggen",
+          "pos": "MF",
+          "age": 33,
+          "valueEUR": 500000
+        },
+        {
+          "no": 42,
+          "name": "Lukas Mondele",
+          "pos": "MF",
+          "age": 22,
+          "valueEUR": 400000
+        },
+        {
+          "no": 10,
+          "name": "Lazare Amani",
+          "pos": "MF",
+          "age": 28,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 71,
+          "name": "Viggo Martens",
+          "pos": "MF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 73,
+          "name": "Lukas Torres",
+          "pos": "MF",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 19,
+          "name": "Ibrahima Diaby",
+          "pos": "MF",
+          "age": 19,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 6,
+          "name": "Lawrence Agyekum",
+          "pos": "MF",
+          "age": 22,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 7,
+          "name": "Abdoul Ouattara",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 600000
+        },
+        {
+          "no": 20,
+          "name": "Abdoulie Manneh",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 30,
+          "name": "Babatunde Akinsola",
+          "pos": "FW",
+          "age": 23,
+          "valueEUR": 800000
+        },
+        {
+          "no": 9,
+          "name": "Steve Ngoura",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 5000000
+        },
+        {
+          "no": 13,
+          "name": "Dante Vanzeir",
+          "pos": "FW",
+          "age": 28,
+          "valueEUR": 1900000
+        },
+        {
+          "no": 11,
+          "name": "Charles Herrmann",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": 950000
+        },
+        {
+          "no": 17,
+          "name": "Joel Ndala",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 22,
+          "name": "Lucas Michal",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 500000
+        },
+        {
+          "no": 41,
+          "name": "Krys-Anthony Kouassi",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Prince Zagadou",
+          "pos": "FW",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 23,
+          "name": "Heriberto Jurado",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 750000
+        }
+      ]
+    },
+    {
+      "name": "Charleroi",
+      "coach": "Mario Kohnen",
+      "stadium": "Stade du Pays de Charleroi",
+      "totalValueEUR": 30650000,
+      "players": [
+        {
+          "no": 95,
+          "name": "Check Keita",
+          "pos": "CB",
+          "age": 23,
+          "valueEUR": 3500000
+        },
+        {
+          "no": 4,
+          "name": "Aiham Ousou",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 3,
+          "name": "Kevin Van Den Kerkhof",
+          "pos": "RB",
+          "age": 30,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 30,
+          "name": "Mohamed Koné",
+          "pos": "GK",
+          "age": 24,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 8,
+          "name": "Jakob Napoleon Romsaas",
+          "pos": "CAM",
+          "age": 22,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 6,
+          "name": "Amine Boukamir",
+          "pos": "CDM",
+          "age": 20,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 21,
+          "name": "Aurélien Scheidler",
+          "pos": "ST",
+          "age": 28,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 14,
+          "name": "Patrick Pflücke",
+          "pos": "RW",
+          "age": 29,
+          "valueEUR": 1800000
+        },
+        {
+          "no": 24,
+          "name": "Mardochée Nzita",
+          "pos": "LB",
+          "age": 26,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 17,
+          "name": "Antoine Bernier",
+          "pos": "RW",
+          "age": 29,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 2,
+          "name": "Triston Rowe",
+          "pos": "RB",
+          "age": 20,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 20,
+          "name": "Freddy Mbemba",
+          "pos": "LW",
+          "age": 23,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 9,
+          "name": "Adama Bojang",
+          "pos": "ST",
+          "age": 22,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 1,
+          "name": "Martin Delavallée",
+          "pos": "GK",
+          "age": 22,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 19,
+          "name": "Isaac Cissé",
+          "pos": "CDM",
+          "age": 20,
+          "valueEUR": 800000
+        },
+        {
+          "no": 44,
+          "name": "Massamba Sow",
+          "pos": "CB",
+          "age": 22,
+          "valueEUR": 700000
+        },
+        {
+          "no": 25,
+          "name": "Antoine Colassin",
+          "pos": "ST",
+          "age": 25,
+          "valueEUR": 600000
+        },
+        {
+          "no": 13,
+          "name": "Gaku Nawata",
+          "pos": "CAM",
+          "age": 20,
+          "valueEUR": 500000
+        },
+        {
+          "no": 33,
+          "name": "Noah Solheid",
+          "pos": "CB",
+          "age": 23,
+          "valueEUR": 400000
+        },
+        {
+          "no": 51,
+          "name": "Mory Kera",
+          "pos": "CDM",
+          "age": 18,
+          "valueEUR": 150000
+        },
+        {
+          "no": 54,
+          "name": "Naël Piron",
+          "pos": "CB",
+          "age": 18,
+          "valueEUR": 150000
+        },
+        {
+          "no": 23,
+          "name": "Boubakar Dembaga",
+          "pos": "CDM",
+          "age": 20,
+          "valueEUR": 150000
+        },
+        {
+          "no": 16,
+          "name": "Arthur Cremer",
+          "pos": "GK",
+          "age": 26,
+          "valueEUR": 100000
+        },
+        {
+          "no": 65,
+          "name": "Rafaël Teugels",
+          "pos": "LB",
+          "age": 20,
+          "valueEUR": 100000
+        }
+      ],
+      "note": "Kadro değerleri, yaş ve pozisyonlar fmag.tr (2026-11-13) verisiyle güncellendi."
+    },
+    {
+      "name": "Club Brugge",
+      "coach": "Ivan Leko",
+      "stadium": "Jan Breydelstadion",
+      "totalValueEUR": 209650000,
+      "players": [
+        {
+          "no": 1,
+          "name": "Yann Sommer",
+          "pos": "GK",
+          "age": 37,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 29,
+          "name": "Nordin Jackers",
+          "pos": "GK",
+          "age": 29,
+          "valueEUR": 1400000
+        },
+        {
+          "no": 71,
+          "name": "Axl de Corte",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": 400000
+        },
+        {
+          "no": 81,
+          "name": "Argus Vanden Driessche",
+          "pos": "GK",
+          "age": 19,
+          "valueEUR": 500000
+        },
+        {
+          "no": null,
+          "name": "Samuel van Hoogen",
+          "pos": "DF",
+          "age": 20,
+          "valueEUR": 400000
+        },
+        {
+          "no": null,
+          "name": "Andre Garcia",
+          "pos": "DF",
+          "age": 19,
+          "valueEUR": 550000
+        },
+        {
+          "no": null,
+          "name": "Vince Osuji",
+          "pos": "DF",
+          "age": 20,
+          "valueEUR": 800000
+        },
+        {
+          "no": null,
+          "name": "Wout Verlinden",
+          "pos": "DF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 41,
+          "name": "Hugo Siquet",
+          "pos": "DF",
+          "age": 24,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 64,
+          "name": "Kyriani Sabbe",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": 8000000
+        },
+        {
+          "no": 3,
+          "name": "Lee Han-beom",
+          "pos": "DF",
+          "age": 24,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 4,
+          "name": "Joel Ordóñez",
+          "pos": "DF",
+          "age": 22,
+          "valueEUR": 33000000
+        },
+        {
+          "no": 44,
+          "name": "Brandon Mechele",
+          "pos": "DF",
+          "age": 33,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 58,
+          "name": "Jorne Spileers",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 54,
+          "name": "Samba Coulibaly",
+          "pos": "DF",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 32,
+          "name": "Matteo Dams",
+          "pos": "DF",
+          "age": 22,
+          "valueEUR": 4000000
+        },
+        {
+          "no": 65,
+          "name": "Joaquin Seys",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": 20000000
+        },
+        {
+          "no": 14,
+          "name": "Bjorn Meijer",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": 3000000
+        },
+        {
+          "no": null,
+          "name": "Naïm Amengai",
+          "pos": "MF",
+          "age": 18,
+          "valueEUR": 300000
+        },
+        {
+          "no": null,
+          "name": "Jessi da Silva",
+          "pos": "MF",
+          "age": 18,
+          "valueEUR": 300000
+        },
+        {
+          "no": 8,
+          "name": "Freddie Potts",
+          "pos": "MF",
+          "age": 23,
+          "valueEUR": 10000000
+        },
+        {
+          "no": 86,
+          "name": "Gianluca Okon",
+          "pos": "MF",
+          "age": 17,
+          "valueEUR": 400000
+        },
+        {
+          "no": 62,
+          "name": "Lynnt Audoor",
+          "pos": "MF",
+          "age": 23,
+          "valueEUR": 1900000
+        },
+        {
+          "no": 10,
+          "name": "Hugo Vetlesen",
+          "pos": "MF",
+          "age": 26,
+          "valueEUR": 5000000
+        },
+        {
+          "no": 80,
+          "name": "Félix Lemaréchal",
+          "pos": "MF",
+          "age": 23,
+          "valueEUR": 8500000
+        },
+        {
+          "no": 16,
+          "name": "Cheveyo Tsawa",
+          "pos": "MF",
+          "age": 19,
+          "valueEUR": 5000000
+        },
+        {
+          "no": 70,
+          "name": "Alejandro Granados",
+          "pos": "MF",
+          "age": 20,
+          "valueEUR": 500000
+        },
+        {
+          "no": 20,
+          "name": "Hans Vanaken",
+          "pos": "MF",
+          "age": 34,
+          "valueEUR": 5000000
+        },
+        {
+          "no": 85,
+          "name": "Tian Koren",
+          "pos": "MF",
+          "age": 17,
+          "valueEUR": 1300000
+        },
+        {
+          "no": 11,
+          "name": "Cisse Sandra",
+          "pos": "MF",
+          "age": 22,
+          "valueEUR": 2000000
+        },
+        {
+          "no": null,
+          "name": "Shandre Campbell",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 1000000
+        },
+        {
+          "no": null,
+          "name": "Yanis Musuayi",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 39,
+          "name": "Milan Robberechts",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": 400000
+        },
+        {
+          "no": 9,
+          "name": "Carlos Forbs",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": 23000000
+        },
+        {
+          "no": 67,
+          "name": "Mamadou Diakhon",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 8500000
+        },
+        {
+          "no": 7,
+          "name": "Nicolò Tresoldi",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": 25000000
+        },
+        {
+          "no": 17,
+          "name": "Romeo Vermant",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": 9000000
+        },
+        {
+          "no": 77,
+          "name": "Andrej Vasovic",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 11,
+          "name": "Jan Virgili",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": 15000000
+        },
+        {
+          "no": 27,
+          "name": "Wisdom Mike",
+          "pos": "FW",
+          "age": 18,
+          "valueEUR": 5000000
+        },
+        {
+          "no": null,
+          "name": "Christos Tzolis",
+          "pos": "FW",
+          "age": 24,
+          "valueEUR": 40000000
+        }
+      ]
+    },
+    {
+      "name": "Genk",
+      "coach": "Timmy Simons",
+      "stadium": "Cegeka Arena",
+      "totalValueEUR": 99200000,
+      "players": [
+        {
+          "no": 1,
+          "name": "Tobe Leysen",
+          "pos": "GK",
+          "age": 24,
+          "valueEUR": 4000000
+        },
+        {
+          "no": 1,
+          "name": "Hendrik Van Crombrugge",
+          "pos": "GK",
+          "age": 33,
+          "valueEUR": 1800000
+        },
+        {
+          "no": 26,
+          "name": "Tobias Lawal",
+          "pos": "GK",
+          "age": 26,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 28,
+          "name": "Lucca Brughmans",
+          "pos": "GK",
+          "age": 18,
+          "valueEUR": 4000000
+        },
+        {
+          "no": 97,
+          "name": "Emile Doucouré",
+          "pos": "GK",
+          "age": 19,
+          "valueEUR": 500000
+        },
+        {
+          "no": 5,
+          "name": "Christiaan Ravych",
+          "pos": "DF",
+          "age": 24,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 25,
+          "name": "Milan Roganovic",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": 3500000
+        },
+        {
+          "no": 20,
+          "name": "Kevin Amaro",
+          "pos": "DF",
+          "age": 22,
+          "valueEUR": 3500000
+        },
+        {
+          "no": null,
+          "name": "Sami El Morabet",
+          "pos": "DF",
+          "age": 17,
+          "valueEUR": null
+        },
+        {
+          "no": 2,
+          "name": "Kayden Pierre",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": 300000
+        },
+        {
+          "no": 27,
+          "name": "Ken Nkuba",
+          "pos": "DF",
+          "age": 24,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 65,
+          "name": "Christian Akpan",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": 200000
+        },
+        {
+          "no": 84,
+          "name": "Emmanuel Sarfo",
+          "pos": "DF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 6,
+          "name": "Matte Smets",
+          "pos": "DF",
+          "age": 22,
+          "valueEUR": 11000000
+        },
+        {
+          "no": 44,
+          "name": "Josue Kongolo",
+          "pos": "DF",
+          "age": 20,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 73,
+          "name": "Elie Mbavu",
+          "pos": "DF",
+          "age": 17,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 22,
+          "name": "Brad Manguelle",
+          "pos": "DF",
+          "age": 19,
+          "valueEUR": 550000
+        },
+        {
+          "no": 34,
+          "name": "Adrián Palacios",
+          "pos": "DF",
+          "age": 22,
+          "valueEUR": 950000
+        },
+        {
+          "no": 18,
+          "name": "Joris Kayembe",
+          "pos": "DF",
+          "age": 32,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "Wout Kapers",
+          "pos": "DF",
+          "age": 18,
+          "valueEUR": 200000
+        },
+        {
+          "no": 19,
+          "name": "Yaimar Medina",
+          "pos": "DF",
+          "age": 22,
+          "valueEUR": 4000000
+        },
+        {
+          "no": 77,
+          "name": "Zakaria El Ouahdi",
+          "pos": "DF",
+          "age": 24,
+          "valueEUR": 18000000
+        },
+        {
+          "no": 4,
+          "name": "Benjamin Tahirovic",
+          "pos": "MF",
+          "age": 23,
+          "valueEUR": 4500000
+        },
+        {
+          "no": 21,
+          "name": "Ibrahima Bangoura",
+          "pos": "MF",
+          "age": 22,
+          "valueEUR": 6000000
+        },
+        {
+          "no": 24,
+          "name": "Nikolas Sattlberger",
+          "pos": "MF",
+          "age": 22,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 8,
+          "name": "Bryan Heynen",
+          "pos": "MF",
+          "age": 29,
+          "valueEUR": 7500000
+        },
+        {
+          "no": 86,
+          "name": "Kenan Haroun",
+          "pos": "MF",
+          "age": 20,
+          "valueEUR": 400000
+        },
+        {
+          "no": 56,
+          "name": "August De Wannemacker",
+          "pos": "MF",
+          "age": 17,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 11,
+          "name": "Jeppe Erenbjerg",
+          "pos": "MF",
+          "age": 26,
+          "valueEUR": 4000000
+        },
+        {
+          "no": 38,
+          "name": "Daan Heymans",
+          "pos": "MF",
+          "age": 27,
+          "valueEUR": 5000000
+        },
+        {
+          "no": null,
+          "name": "Jelle Driessen",
+          "pos": "MF",
+          "age": 17,
+          "valueEUR": 200000
+        },
+        {
+          "no": 10,
+          "name": "Junya Ito",
+          "pos": "FW",
+          "age": 33,
+          "valueEUR": 3500000
+        },
+        {
+          "no": null,
+          "name": "Kiyan Achahbar",
+          "pos": "FW",
+          "age": 17,
+          "valueEUR": null
+        },
+        {
+          "no": 33,
+          "name": "Jerry Afriyie",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 17,
+          "name": "Rafiu Durosinmi",
+          "pos": "FW",
+          "age": 23,
+          "valueEUR": 7000000
+        },
+        {
+          "no": 23,
+          "name": "Aaron Bibout",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": 1900000
+        },
+        {
+          "no": 30,
+          "name": "Ayumu Yokoyama",
+          "pos": "FW",
+          "age": 23,
+          "valueEUR": null
+        },
+        {
+          "no": 32,
+          "name": "Noah Adedeji",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 5000000
+        },
+        {
+          "no": 7,
+          "name": "Jarne Steuckers",
+          "pos": "FW",
+          "age": 24,
+          "valueEUR": 7500000
+        },
+        {
+          "no": 14,
+          "name": "Yira Sor",
+          "pos": "FW",
+          "age": 26,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 29,
+          "name": "Robin Mirisola",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "Gent",
+      "coach": "Rik De Mil",
+      "stadium": "Planet Group Arena",
+      "totalValueEUR": 59100000,
+      "players": [
+        {
+          "no": 23,
+          "name": "Tom Vandenberghe",
+          "pos": "GK",
+          "age": 34,
+          "valueEUR": 300000
+        },
+        {
+          "no": 33,
+          "name": "Davy Roef",
+          "pos": "GK",
+          "age": 32,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 50,
+          "name": "Noa Vandenabeele",
+          "pos": "GK",
+          "age": 16,
+          "valueEUR": null
+        },
+        {
+          "no": 30,
+          "name": "Kjell Peersman",
+          "pos": "GK",
+          "age": 22,
+          "valueEUR": 400000
+        },
+        {
+          "no": 31,
+          "name": "Bas Evers",
+          "pos": "GK",
+          "age": 18,
+          "valueEUR": 100000
+        },
+        {
+          "no": 51,
+          "name": "Victor De Coninck",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Lars Cooman",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": null
+        },
+        {
+          "no": 5,
+          "name": "Mouhamed Ngom",
+          "pos": "DF",
+          "age": 26,
+          "valueEUR": null
+        },
+        {
+          "no": 35,
+          "name": "Gilles De Meyer",
+          "pos": "DF",
+          "age": 20,
+          "valueEUR": 500000
+        },
+        {
+          "no": 3,
+          "name": "Maksim Paskotsi",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": 3500000
+        },
+        {
+          "no": 16,
+          "name": "Christian Burgess",
+          "pos": "DF",
+          "age": 35,
+          "valueEUR": 1900000
+        },
+        {
+          "no": 44,
+          "name": "Siebe Van der Heyden",
+          "pos": "DF",
+          "age": 28,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 57,
+          "name": "Matties Volckaert",
+          "pos": "DF",
+          "age": 24,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 54,
+          "name": "Hannes Vernemmen",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 56,
+          "name": "Mamadou Diallo",
+          "pos": "DF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 20,
+          "name": "Tiago Araújo",
+          "pos": "DF",
+          "age": 25,
+          "valueEUR": 5000000
+        },
+        {
+          "no": 39,
+          "name": "Abdoul Ayindé",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": 300000
+        },
+        {
+          "no": null,
+          "name": "Pieter Gerkens",
+          "pos": "MF",
+          "age": 31,
+          "valueEUR": 750000
+        },
+        {
+          "no": null,
+          "name": "Alseny Soumah",
+          "pos": "MF",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Ali Donny Sylla",
+          "pos": "MF",
+          "age": 19,
+          "valueEUR": 150000
+        },
+        {
+          "no": null,
+          "name": "Gyano Vanderdonck",
+          "pos": "MF",
+          "age": 20,
+          "valueEUR": 150000
+        },
+        {
+          "no": 8,
+          "name": "Laszlo Benes",
+          "pos": "MF",
+          "age": 29,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "Yassin Mohammed",
+          "pos": "MF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 28,
+          "name": "Mohammed El Adfaoui",
+          "pos": "MF",
+          "age": 18,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 18,
+          "name": "Matisse Samoise",
+          "pos": "MF",
+          "age": 25,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 22,
+          "name": "Leonardo Lopes",
+          "pos": "MF",
+          "age": 28,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 37,
+          "name": "Abdelkahar Kadri",
+          "pos": "MF",
+          "age": 26,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 10,
+          "name": "Aimé Omgba",
+          "pos": "MF",
+          "age": 24,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 17,
+          "name": "Mathias Delorge",
+          "pos": "MF",
+          "age": 22,
+          "valueEUR": 9500000
+        },
+        {
+          "no": 27,
+          "name": "Tibe De Vlieger",
+          "pos": "MF",
+          "age": 21,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 47,
+          "name": "Josué Vergara",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 14,
+          "name": "Kyrell Wilson",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 61,
+          "name": "Abubakar Abdullahi",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": 300000
+        },
+        {
+          "no": 21,
+          "name": "Max Dean",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 45,
+          "name": "Christ Goore",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 4000000
+        },
+        {
+          "no": 75,
+          "name": "Ibrahima Cissé",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": 500000
+        },
+        {
+          "no": 19,
+          "name": "Moctar Diop",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 750000
+        },
+        {
+          "no": 59,
+          "name": "El Hadji Seck",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 7,
+          "name": "Michel Balikwisha",
+          "pos": "FW",
+          "age": 25,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 11,
+          "name": "Momodou Sonko",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "Ruslan Vydysh",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 7,
+          "name": "Wilfried Kanga",
+          "pos": "FW",
+          "age": 28,
+          "valueEUR": 3000000
+        }
+      ]
+    },
+    {
+      "name": "Kortrijk",
+      "coach": "Daniel Beichler",
+      "stadium": "Guldensporen Stadion",
+      "totalValueEUR": null,
+      "players": [
+        {
+          "no": 1,
+          "name": "Patrik Gunnarsson",
+          "pos": "GK",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 13,
+          "name": "Ebbe De Vlaeminck",
+          "pos": "GK",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 31,
+          "name": "Marko Ilić",
+          "pos": "GK",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 77,
+          "name": "Alliet Tristen",
+          "pos": "GK",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 3,
+          "name": "Matthew Anderson",
+          "pos": "LB",
+          "age": null,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 4,
+          "name": "Harrison Murray-Campbell",
+          "pos": "CB",
+          "age": null,
+          "valueEUR": 1400000
+        },
+        {
+          "no": 5,
+          "name": "James Ndjeungoue",
+          "pos": "DF",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 8,
+          "name": "Nayel Mehssatou",
+          "pos": "CM",
+          "age": null,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 15,
+          "name": "Mohamed Lei Fofana",
+          "pos": "RB",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 17,
+          "name": "Storman",
+          "pos": "CDM",
+          "age": 22,
+          "valueEUR": 800000
+        },
+        {
+          "no": 20,
+          "name": "Gilles Dewaele",
+          "pos": "DF",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 21,
+          "name": "Axel Drouhin",
+          "pos": "DF",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 22,
+          "name": "Gilles Ruyssen",
+          "pos": "DF",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 25,
+          "name": "Basile Vroninks",
+          "pos": "RB",
+          "age": null,
+          "valueEUR": 900000
+        },
+        {
+          "no": 36,
+          "name": "Rudy Kohon",
+          "pos": "CB",
+          "age": null,
+          "valueEUR": 1100000
+        },
+        {
+          "no": 45,
+          "name": "Guust Lamerand",
+          "pos": "DF",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 6,
+          "name": "Liam De Smet",
+          "pos": "MF",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 7,
+          "name": "Suf Podgoreanu",
+          "pos": "MF",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 10,
+          "name": "Goduine Koyalipou",
+          "pos": "MF",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 18,
+          "name": "Jellert van Landschoot",
+          "pos": "MF",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 19,
+          "name": "Brecht Dejaegere",
+          "pos": "MF",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 24,
+          "name": "Jamie Roche",
+          "pos": "CDM",
+          "age": null,
+          "valueEUR": 1900000
+        },
+        {
+          "no": 35,
+          "name": "Boris Lambert",
+          "pos": "MF",
+          "age": 26,
+          "valueEUR": 750000
+        },
+        {
+          "no": 71,
+          "name": "Ken Masui",
+          "pos": "LM",
+          "age": null,
+          "valueEUR": 800000
+        },
+        {
+          "no": null,
+          "name": "Lennard Hens",
+          "pos": "MF",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 11,
+          "name": "Shandre Campbell",
+          "pos": "RW",
+          "age": null,
+          "valueEUR": 1400000
+        },
+        {
+          "no": 14,
+          "name": "Lenn De Smet",
+          "pos": "FW",
+          "age": null,
+          "valueEUR": 900000
+        },
+        {
+          "no": 39,
+          "name": "Bryan Adinany",
+          "pos": "FW",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 68,
+          "name": "Thierry Ambrose",
+          "pos": "FW",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 70,
+          "name": "Anthony Philips",
+          "pos": "FW",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 90,
+          "name": "Sixtus Ogbuehi",
+          "pos": "FW",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 99,
+          "name": "Abdou Diop",
+          "pos": "FW",
+          "age": null,
+          "valueEUR": null
+        }
+      ],
+      "note": "10 oyuncunun FootballTransfers ETV verisi eklendi; tam kadro piyasa değeri ve kalan yaş/değer verileri açık kaynaklarda indekslenmediği için null bırakıldı."
+    },
+    {
+      "name": "La Louvière",
+      "coach": "Sven Vandenbroeck",
+      "stadium": "Easi Arena",
+      "totalValueEUR": 19050000,
+      "players": [
+        {
+          "no": 16,
+          "name": "Tiago Pereira Cardoso",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": 1600000
+        },
+        {
+          "no": 21,
+          "name": "Marcos Peano",
+          "pos": "GK",
+          "age": 28,
+          "valueEUR": 1600000
+        },
+        {
+          "no": 71,
+          "name": "Lucas Monteiro",
+          "pos": "GK",
+          "age": 21,
+          "valueEUR": 100000
+        },
+        {
+          "no": 91,
+          "name": "Théo Radelet",
+          "pos": "GK",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Manu Verbruggen",
+          "pos": "DF",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 18,
+          "name": "Shaquil Delos",
+          "pos": "DF",
+          "age": 27,
+          "valueEUR": 500000
+        },
+        {
+          "no": 4,
+          "name": "Wagane Faye",
+          "pos": "DF",
+          "age": 33,
+          "valueEUR": 400000
+        },
+        {
+          "no": 22,
+          "name": "Siad Gourville",
+          "pos": "DF",
+          "age": 26,
+          "valueEUR": 850000
+        },
+        {
+          "no": 25,
+          "name": "Djibril Lamego",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 33,
+          "name": "Patrick Nkoa",
+          "pos": "DF",
+          "age": 27,
+          "valueEUR": 850000
+        },
+        {
+          "no": 44,
+          "name": "Mehdi Boukamir",
+          "pos": "DF",
+          "age": 22,
+          "valueEUR": 500000
+        },
+        {
+          "no": 99,
+          "name": "Yllan Okou",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 3,
+          "name": "Nolan Gillot",
+          "pos": "DF",
+          "age": 24,
+          "valueEUR": 500000
+        },
+        {
+          "no": 5,
+          "name": "Thierry Lutonda",
+          "pos": "DF",
+          "age": 26,
+          "valueEUR": 600000
+        },
+        {
+          "no": null,
+          "name": "Máté Kovács",
+          "pos": "MF",
+          "age": 25,
+          "valueEUR": null
+        },
+        {
+          "no": 29,
+          "name": "Marius Courcoul",
+          "pos": "MF",
+          "age": 19,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 7,
+          "name": "Matyas Kovacs",
+          "pos": "MF",
+          "age": 23,
+          "valueEUR": null
+        },
+        {
+          "no": 10,
+          "name": "Mame Wade",
+          "pos": "MF",
+          "age": 24,
+          "valueEUR": null
+        },
+        {
+          "no": 48,
+          "name": "Ismaila Coulibaly",
+          "pos": "MF",
+          "age": 25,
+          "valueEUR": 700000
+        },
+        {
+          "no": 78,
+          "name": "Anas Tajaouart",
+          "pos": "MF",
+          "age": 21,
+          "valueEUR": 400000
+        },
+        {
+          "no": 19,
+          "name": "Timéo Kerckhofs",
+          "pos": "MF",
+          "age": 17,
+          "valueEUR": null
+        },
+        {
+          "no": 20,
+          "name": "Noah Makembo",
+          "pos": "MF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 23,
+          "name": "Joël Ito",
+          "pos": "MF",
+          "age": 28,
+          "valueEUR": 950000
+        },
+        {
+          "no": 28,
+          "name": "Bryan Soumaré",
+          "pos": "MF",
+          "age": 27,
+          "valueEUR": 150000
+        },
+        {
+          "no": 8,
+          "name": "Samuel Gueulette",
+          "pos": "MF",
+          "age": 26,
+          "valueEUR": 500000
+        },
+        {
+          "no": 15,
+          "name": "Sami Lahssaini",
+          "pos": "MF",
+          "age": 28,
+          "valueEUR": 600000
+        },
+        {
+          "no": 30,
+          "name": "Zsombor Gruber",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": 1600000
+        },
+        {
+          "no": 43,
+          "name": "Quentin Benaets",
+          "pos": "FW",
+          "age": 23,
+          "valueEUR": null
+        },
+        {
+          "no": 9,
+          "name": "Elias Filet",
+          "pos": "FW",
+          "age": 24,
+          "valueEUR": 500000
+        },
+        {
+          "no": 11,
+          "name": "Mustapha Isah",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": 750000
+        },
+        {
+          "no": 14,
+          "name": "Menaour Belkheir",
+          "pos": "FW",
+          "age": 27,
+          "valueEUR": null
+        },
+        {
+          "no": 90,
+          "name": "Léandro Rousseau",
+          "pos": "FW",
+          "age": 23,
+          "valueEUR": 500000
+        },
+        {
+          "no": 17,
+          "name": "Mohamed Guindo",
+          "pos": "FW",
+          "age": 23,
+          "valueEUR": null
+        },
+        {
+          "no": 27,
+          "name": "Nachon Nsingi",
+          "pos": "FW",
+          "age": 25,
+          "valueEUR": 300000
+        }
+      ]
+    },
+    {
+      "name": "Lommel SK",
+      "coach": "Lee Johnson",
+      "stadium": "Soevereinstadion",
+      "totalValueEUR": 25900000,
+      "players": [
+        {
+          "no": 41,
+          "name": "Sverre Nypan",
+          "pos": "CM",
+          "age": 19,
+          "valueEUR": 10000000
+        },
+        {
+          "no": 9,
+          "name": "Don-Angelo Konadu",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 23,
+          "name": "Matthias Pieklak",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 79,
+          "name": "Sam de Grand",
+          "pos": "LB",
+          "age": 22,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 11,
+          "name": "Stredair Appuah",
+          "pos": "RW",
+          "age": 22,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 7,
+          "name": "Juho Talvitie",
+          "pos": "RW",
+          "age": 21,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 2,
+          "name": "Jason van Duiven",
+          "pos": "RB",
+          "age": 21,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 4,
+          "name": "Shawn Adewoye",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 900000
+        },
+        {
+          "no": 10,
+          "name": "Tom Reyners",
+          "pos": "RW",
+          "age": 26,
+          "valueEUR": 900000
+        },
+        {
+          "no": 5,
+          "name": "Dries Wouters",
+          "pos": "CB",
+          "age": 29,
+          "valueEUR": 800000
+        },
+        {
+          "no": 15,
+          "name": "Lucas Schoofs",
+          "pos": "CM",
+          "age": 29,
+          "valueEUR": 700000
+        },
+        {
+          "no": 12,
+          "name": "Elijah Odede",
+          "pos": "LW",
+          "age": 19,
+          "valueEUR": 600000
+        },
+        {
+          "no": 3,
+          "name": "Timothy Eyoma",
+          "pos": "CB",
+          "age": 26,
+          "valueEUR": 600000
+        },
+        {
+          "no": null,
+          "name": "Djordje Gordic",
+          "pos": "CM",
+          "age": 22,
+          "valueEUR": 500000
+        },
+        {
+          "no": 44,
+          "name": "Isaiah Dada-Mascoll",
+          "pos": "CDM",
+          "age": 20,
+          "valueEUR": 500000
+        },
+        {
+          "no": 13,
+          "name": "Jhon Banguera",
+          "pos": "CB",
+          "age": 22,
+          "valueEUR": 400000
+        },
+        {
+          "no": 34,
+          "name": "Henry Oware",
+          "pos": "CB",
+          "age": 22,
+          "valueEUR": 400000
+        },
+        {
+          "no": 8,
+          "name": "Nicolas Rommens",
+          "pos": "CM",
+          "age": 31,
+          "valueEUR": 400000
+        },
+        {
+          "no": 6,
+          "name": "Joey Pelupessy",
+          "pos": "CDM",
+          "age": 33,
+          "valueEUR": 400000
+        },
+        {
+          "no": 14,
+          "name": "Jesper Tolinsson",
+          "pos": "CB",
+          "age": 23,
+          "valueEUR": 400000
+        },
+        {
+          "no": 1,
+          "name": "Nikola Ivezic",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": 200000
+        },
+        {
+          "no": 46,
+          "name": "Niek Corthouts",
+          "pos": "RW",
+          "age": 20,
+          "valueEUR": 150000
+        },
+        {
+          "no": 73,
+          "name": "Alexander Reumers",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": 150000
+        },
+        {
+          "no": 30,
+          "name": "Ralf Seuntjens",
+          "pos": "ST",
+          "age": 37,
+          "valueEUR": 150000
+        },
+        {
+          "no": 33,
+          "name": "Rik Vercauteren",
+          "pos": "GK",
+          "age": 25,
+          "valueEUR": 100000
+        },
+        {
+          "no": 17,
+          "name": "Emile Vandecraen",
+          "pos": "CB",
+          "age": 18,
+          "valueEUR": 100000
+        },
+        {
+          "no": null,
+          "name": "Josias Lama",
+          "pos": "CB",
+          "age": 21,
+          "valueEUR": 50000
+        }
+      ],
+      "note": "Kadro değerleri, yaş ve pozisyonlar fmag.tr (2026-11-22) verisiyle güncellendi."
+    },
+    {
+      "name": "Mechelen",
+      "coach": "Frédéric Vanderbiest",
+      "stadium": "AFAS-stadion Achter de Kazerne",
+      "totalValueEUR": 40500000,
+      "players": [
+        {
+          "no": 1,
+          "name": "Ortwin De Wolf",
+          "pos": "GK",
+          "age": 30,
+          "valueEUR": 500000
+        },
+        {
+          "no": 13,
+          "name": "Nacho Miras",
+          "pos": "GK",
+          "age": 29,
+          "valueEUR": 3500000
+        },
+        {
+          "no": 15,
+          "name": "Tijn Van Ingelgom",
+          "pos": "GK",
+          "age": 19,
+          "valueEUR": 100000
+        },
+        {
+          "no": 32,
+          "name": "Axel Willockx",
+          "pos": "GK",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 3,
+          "name": "José Marsà",
+          "pos": "DF",
+          "age": 24,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 4,
+          "name": "Gora Diouf",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 18,
+          "name": "Ian Struyf",
+          "pos": "DF",
+          "age": 19,
+          "valueEUR": 400000
+        },
+        {
+          "no": 23,
+          "name": "Simion Michez",
+          "pos": "DF",
+          "age": 24,
+          "valueEUR": 650000
+        },
+        {
+          "no": 7,
+          "name": "Thérence Koudou",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 20,
+          "name": "Kobe Corbanie",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": 950000
+        },
+        {
+          "no": 2,
+          "name": "Luc Marijnissen",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 33,
+          "name": "Tommy St. Jago",
+          "pos": "DF",
+          "age": 26,
+          "valueEUR": 1800000
+        },
+        {
+          "no": 44,
+          "name": "Mike Eerdhuijzen",
+          "pos": "DF",
+          "age": 26,
+          "valueEUR": 1300000
+        },
+        {
+          "no": 5,
+          "name": "Leo Hjelde",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": 1600000
+        },
+        {
+          "no": 23,
+          "name": "Moncef Zekri",
+          "pos": "DF",
+          "age": 18,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 22,
+          "name": "Lovro Golic",
+          "pos": "DF",
+          "age": 20,
+          "valueEUR": 300000
+        },
+        {
+          "no": null,
+          "name": "Yanis Asghir",
+          "pos": "MF",
+          "age": 17,
+          "valueEUR": null
+        },
+        {
+          "no": 10,
+          "name": "Maxim Kireev",
+          "pos": "MF",
+          "age": 22,
+          "valueEUR": 700000
+        },
+        {
+          "no": 11,
+          "name": "Bilal Bafdili",
+          "pos": "MF",
+          "age": 22,
+          "valueEUR": 1600000
+        },
+        {
+          "no": 30,
+          "name": "Marco Decherf",
+          "pos": "MF",
+          "age": 20,
+          "valueEUR": 50000
+        },
+        {
+          "no": 39,
+          "name": "Massimo Decoene",
+          "pos": "MF",
+          "age": 22,
+          "valueEUR": 200000
+        },
+        {
+          "no": 40,
+          "name": "Amine Ouahabi",
+          "pos": "MF",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 8,
+          "name": "Dikeni Salifou",
+          "pos": "MF",
+          "age": 23,
+          "valueEUR": 750000
+        },
+        {
+          "no": 26,
+          "name": "Dennis Praet",
+          "pos": "MF",
+          "age": 32,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 34,
+          "name": "Ryan Teague",
+          "pos": "MF",
+          "age": 24,
+          "valueEUR": 550000
+        },
+        {
+          "no": 49,
+          "name": "Mats Van Helden",
+          "pos": "MF",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 6,
+          "name": "Fredrik Hammar",
+          "pos": "MF",
+          "age": 25,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 30,
+          "name": "Noah Makanza",
+          "pos": "MF",
+          "age": 21,
+          "valueEUR": 250000
+        },
+        {
+          "no": null,
+          "name": "Xavi Everaert",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 9,
+          "name": "Myron Van Brederode",
+          "pos": "FW",
+          "age": 23,
+          "valueEUR": 4500000
+        },
+        {
+          "no": 14,
+          "name": "Benito Raman",
+          "pos": "FW",
+          "age": 32,
+          "valueEUR": 950000
+        },
+        {
+          "no": 19,
+          "name": "Malcolm Lohunanu-Mbasi",
+          "pos": "FW",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 27,
+          "name": "Keano Van Rafelghem",
+          "pos": "FW",
+          "age": 23,
+          "valueEUR": 1400000
+        },
+        {
+          "no": 38,
+          "name": "Bill Antonio",
+          "pos": "FW",
+          "age": 24,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 21,
+          "name": "Halil Özdemir",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 400000
+        },
+        {
+          "no": 16,
+          "name": "Adeshina Ayodele",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 28,
+          "name": "Bouke Boersma",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 17,
+          "name": "Cedric Van Meirvenne",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 200000
+        }
+      ]
+    },
+    {
+      "name": "OH Leuven",
+      "coach": "Dirk Kuyt",
+      "stadium": "Den Dreef",
+      "totalValueEUR": 19750000,
+      "players": [
+        {
+          "no": null,
+          "name": "Kiany Vroman",
+          "pos": "GK",
+          "age": 22,
+          "valueEUR": 500000
+        },
+        {
+          "no": 16,
+          "name": "Dani Van de Heuvel",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": 400000
+        },
+        {
+          "no": 61,
+          "name": "Owen Jochmans",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": 150000
+        },
+        {
+          "no": 81,
+          "name": "Marcel Dijck",
+          "pos": "GK",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 1,
+          "name": "Tobe Leysen",
+          "pos": "GK",
+          "age": 24,
+          "valueEUR": 4000000
+        },
+        {
+          "no": null,
+          "name": "Alessandro Fontanarosa",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 5,
+          "name": "Jamie Lawrence",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": 750000
+        },
+        {
+          "no": 26,
+          "name": "Takuya Ogiwara",
+          "pos": "DF",
+          "age": 26,
+          "valueEUR": null
+        },
+        {
+          "no": 27,
+          "name": "Óscar Gil",
+          "pos": "DF",
+          "age": 28,
+          "valueEUR": 700000
+        },
+        {
+          "no": 77,
+          "name": "Thibault Vlietinck",
+          "pos": "DF",
+          "age": 29,
+          "valueEUR": 500000
+        },
+        {
+          "no": 99,
+          "name": "Davis Opoku",
+          "pos": "DF",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 3,
+          "name": "Noë Dussenne",
+          "pos": "DF",
+          "age": 34,
+          "valueEUR": 400000
+        },
+        {
+          "no": 15,
+          "name": "Viktor Damjanic",
+          "pos": "DF",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 28,
+          "name": "Ewoud Pletinckx",
+          "pos": "DF",
+          "age": 25,
+          "valueEUR": 1700000
+        },
+        {
+          "no": 34,
+          "name": "Roggerio Nyakossi",
+          "pos": "DF",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 63,
+          "name": "Christ Souanga",
+          "pos": "DF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 4,
+          "name": "Birger Verstraete",
+          "pos": "MF",
+          "age": 32,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 25,
+          "name": "Manuel Osifo",
+          "pos": "MF",
+          "age": 23,
+          "valueEUR": 400000
+        },
+        {
+          "no": 6,
+          "name": "Wouter George",
+          "pos": "MF",
+          "age": 24,
+          "valueEUR": 700000
+        },
+        {
+          "no": 8,
+          "name": "Siebe Schrijvers",
+          "pos": "MF",
+          "age": 30,
+          "valueEUR": 1400000
+        },
+        {
+          "no": 24,
+          "name": "Lukasz Lakomy",
+          "pos": "MF",
+          "age": 25,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 48,
+          "name": "Bryang Kayo",
+          "pos": "MF",
+          "age": 24,
+          "valueEUR": null
+        },
+        {
+          "no": 72,
+          "name": "Sebastian Murru",
+          "pos": "MF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 80,
+          "name": "Matteo Heremans",
+          "pos": "MF",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 21,
+          "name": "William Balikwisha",
+          "pos": "MF",
+          "age": 27,
+          "valueEUR": 400000
+        },
+        {
+          "no": 42,
+          "name": "Hasan Bulut",
+          "pos": "MF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 11,
+          "name": "Henok Teklab",
+          "pos": "FW",
+          "age": 27,
+          "valueEUR": 650000
+        },
+        {
+          "no": 18,
+          "name": "Robin Mirisola",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 7,
+          "name": "Emmanuel Addai",
+          "pos": "FW",
+          "age": 25,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 10,
+          "name": "Thibaut Verlinden",
+          "pos": "FW",
+          "age": 27,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 9,
+          "name": "Abdoul Traoré",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 17,
+          "name": "Kyan Vaesen",
+          "pos": "FW",
+          "age": 25,
+          "valueEUR": 700000
+        },
+        {
+          "no": 19,
+          "name": "Chukwu Ikwuemesi",
+          "pos": "FW",
+          "age": 25,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 20,
+          "name": "Shin Yamada",
+          "pos": "FW",
+          "age": 26,
+          "valueEUR": 800000
+        },
+        {
+          "no": 89,
+          "name": "Chike Van De Ven",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": null
+        }
+      ]
+    },
+    {
+      "name": "Sint-Truiden",
+      "coach": "Jonas De Roeck",
+      "stadium": "Stayen",
+      "totalValueEUR": 46500000,
+      "players": [
+        {
+          "no": 40,
+          "name": "Ahmad Abu Rasen",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": 160000
+        },
+        {
+          "no": 12,
+          "name": "Jo Coppens",
+          "pos": "GK",
+          "age": 35,
+          "valueEUR": null
+        },
+        {
+          "no": 16,
+          "name": "Leo Kokubo",
+          "pos": "GK",
+          "age": 25,
+          "valueEUR": 3200000
+        },
+        {
+          "no": 21,
+          "name": "Matt Lendfers",
+          "pos": "GK",
+          "age": 20,
+          "valueEUR": 2200000
+        },
+        {
+          "no": 27,
+          "name": "Jeremy Mbambi",
+          "pos": "CB",
+          "age": 18,
+          "valueEUR": 1600000
+        },
+        {
+          "no": 23,
+          "name": "Joedrick Pupe",
+          "pos": "LB",
+          "age": 29,
+          "valueEUR": 880000
+        },
+        {
+          "no": 4,
+          "name": "Kota Takai",
+          "pos": "CB",
+          "age": 22,
+          "valueEUR": 7200000
+        },
+        {
+          "no": 60,
+          "name": "Robert-Jan Vanwesemael",
+          "pos": "RB",
+          "age": 24,
+          "valueEUR": 3400000
+        },
+        {
+          "no": 39,
+          "name": "Rune Verheyden",
+          "pos": "DF",
+          "age": 19,
+          "valueEUR": 540000
+        },
+        {
+          "no": 5,
+          "name": "Shogo Taniguchi",
+          "pos": "CB",
+          "age": 35,
+          "valueEUR": 370000
+        },
+        {
+          "no": 3,
+          "name": "Taiga Hata",
+          "pos": "LB",
+          "age": 24,
+          "valueEUR": 2300000
+        },
+        {
+          "no": 26,
+          "name": "Visar Musliu",
+          "pos": "CB",
+          "age": 32,
+          "valueEUR": 560000
+        },
+        {
+          "no": 22,
+          "name": "Wolke Janssens",
+          "pos": "RB",
+          "age": 31,
+          "valueEUR": 240000
+        },
+        {
+          "no": 8,
+          "name": "Abdoulaye Sissako",
+          "pos": "CDM",
+          "age": 28,
+          "valueEUR": 2200000
+        },
+        {
+          "no": 33,
+          "name": "Alouis Diriken",
+          "pos": "CDM",
+          "age": 22,
+          "valueEUR": 540000
+        },
+        {
+          "no": 31,
+          "name": "Illyès Benachour",
+          "pos": "MF",
+          "age": 19,
+          "valueEUR": 430000
+        },
+        {
+          "no": 18,
+          "name": "Nelson Ishiwatari",
+          "pos": "CM",
+          "age": 21,
+          "valueEUR": 1600000
+        },
+        {
+          "no": 14,
+          "name": "Ryan Merlen",
+          "pos": "CDM",
+          "age": 24,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 99,
+          "name": "Shion Shinkawa",
+          "pos": "ST",
+          "age": 19,
+          "valueEUR": 2400000
+        },
+        {
+          "no": 7,
+          "name": "Arbnor Muja",
+          "pos": "RW",
+          "age": 28,
+          "valueEUR": 1900000
+        },
+        {
+          "no": 19,
+          "name": "Frédéric Soèllé Soèllé",
+          "pos": "ST",
+          "age": 20,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 10,
+          "name": "Ilias Sebaoui",
+          "pos": "LW",
+          "age": 25,
+          "valueEUR": 3900000
+        },
+        {
+          "no": 38,
+          "name": "Kaito Matsuzawa",
+          "pos": "LW",
+          "age": 25,
+          "valueEUR": 960000
+        },
+        {
+          "no": 11,
+          "name": "Nathanaël Mbuku",
+          "pos": "RW",
+          "age": 24,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 77,
+          "name": "Oumar Diouf",
+          "pos": "ST",
+          "age": 23,
+          "valueEUR": 1900000
+        },
+        {
+          "no": 71,
+          "name": "Ryotaro Araki",
+          "pos": "CAM",
+          "age": 24,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 9,
+          "name": "Samed Baždar",
+          "pos": "ST",
+          "age": 22,
+          "valueEUR": 2300000
+        }
+      ],
+      "note": "Kadro değerleri, yaş ve pozisyonlar Total Sports Hub (2026-12-15) verisiyle güncellendi."
+    },
+    {
+      "name": "Standard Liège",
+      "coach": "Vincent Euvrard",
+      "stadium": "Stade Maurice Dufrasne",
+      "totalValueEUR": 39950000,
+      "players": [
+        {
+          "no": null,
+          "name": "Quentin Durka",
+          "pos": "GK",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 1,
+          "name": "Matthieu Epolo",
+          "pos": "GK",
+          "age": 21,
+          "valueEUR": 5000000
+        },
+        {
+          "no": 21,
+          "name": "Lucas Pirard",
+          "pos": "GK",
+          "age": 31,
+          "valueEUR": 200000
+        },
+        {
+          "no": 35,
+          "name": "Belmin Dizdarevic",
+          "pos": "GK",
+          "age": 25,
+          "valueEUR": 100000
+        },
+        {
+          "no": null,
+          "name": "Ange-Gabriel Kokora",
+          "pos": "DF",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 13,
+          "name": "Marlon Fossey",
+          "pos": "RB",
+          "age": 28,
+          "valueEUR": 4000000
+        },
+        {
+          "no": 18,
+          "name": "Henry Lawrence",
+          "pos": "RB",
+          "age": 25,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 20,
+          "name": "Ibrahim Karamoko",
+          "pos": "CB",
+          "age": 25,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 24,
+          "name": "Josué Homawoo",
+          "pos": "DF",
+          "age": 29,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 25,
+          "name": "Ibe Hautekiet",
+          "pos": "CB",
+          "age": 24,
+          "valueEUR": 3500000
+        },
+        {
+          "no": 29,
+          "name": "Daan Dierckx",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": 1600000
+        },
+        {
+          "no": 4,
+          "name": "Dimitri Lavalée",
+          "pos": "DF",
+          "age": 29,
+          "valueEUR": 1600000
+        },
+        {
+          "no": 34,
+          "name": "Noah Sy",
+          "pos": "DF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 3,
+          "name": "Gustav Mortensen",
+          "pos": "LB",
+          "age": 22,
+          "valueEUR": 1600000
+        },
+        {
+          "no": null,
+          "name": "Jordi Makiese",
+          "pos": "MF",
+          "age": 17,
+          "valueEUR": null
+        },
+        {
+          "no": 23,
+          "name": "Marco Ilaimaharitra",
+          "pos": "CM",
+          "age": 31,
+          "valueEUR": 750000
+        },
+        {
+          "no": 7,
+          "name": "Tobias Mohr",
+          "pos": "MF",
+          "age": 31,
+          "valueEUR": 950000
+        },
+        {
+          "no": 22,
+          "name": "Alexis Trouillet",
+          "pos": "CM",
+          "age": 25,
+          "valueEUR": 800000
+        },
+        {
+          "no": 80,
+          "name": "Ryan Fosso",
+          "pos": "MF",
+          "age": 24,
+          "valueEUR": 1900000
+        },
+        {
+          "no": 94,
+          "name": "Casper Nielsen",
+          "pos": "CM",
+          "age": 32,
+          "valueEUR": 1500000
+        },
+        {
+          "no": null,
+          "name": "Charli Spoden",
+          "pos": "MF",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 6,
+          "name": "Laurens Goemaere",
+          "pos": "MF",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 84,
+          "name": "Rayan Touzghar",
+          "pos": "CM",
+          "age": 23,
+          "valueEUR": null
+        },
+        {
+          "no": 27,
+          "name": "Mo El Hankouri",
+          "pos": "MF",
+          "age": 29,
+          "valueEUR": 1500000
+        },
+        {
+          "no": 9,
+          "name": "Andi Zeqiri",
+          "pos": "FW",
+          "age": 27,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 11,
+          "name": "Abid Adnane",
+          "pos": "LW",
+          "age": 23,
+          "valueEUR": 1300000
+        },
+        {
+          "no": 77,
+          "name": "Bruny Nsimba",
+          "pos": "FW",
+          "age": 26,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 10,
+          "name": "Dennis Ayensa",
+          "pos": "ST",
+          "age": 29,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 17,
+          "name": "Bernard Nguene",
+          "pos": "RW",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 15,
+          "name": "Salieu Drammeh",
+          "pos": "RW",
+          "age": 23,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 19,
+          "name": "Sylvester Jasper",
+          "pos": "FW",
+          "age": 25,
+          "valueEUR": 950000
+        },
+        {
+          "no": 19,
+          "name": "René Mitongo",
+          "pos": "FW",
+          "age": 18,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 9,
+          "name": "Thomas Henry",
+          "pos": "FW",
+          "age": 32,
+          "valueEUR": 800000
+        },
+        {
+          "no": 59,
+          "name": "Timothé Nkada",
+          "pos": "FW",
+          "age": 27,
+          "valueEUR": 2000000
+        }
+      ]
+    },
+    {
+      "name": "Union SG",
+      "coach": "David Hubert",
+      "stadium": "Stade Joseph Marien",
+      "totalValueEUR": 110250000,
+      "players": [
+        {
+          "no": null,
+          "name": "Mathis Roete",
+          "pos": "GK",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 99,
+          "name": "Hervé Koffi",
+          "pos": "GK",
+          "age": 30,
+          "valueEUR": 5500000
+        },
+        {
+          "no": 1,
+          "name": "Vic Chambaere",
+          "pos": "GK",
+          "age": 23,
+          "valueEUR": 650000
+        },
+        {
+          "no": 18,
+          "name": "Giorgi Kavlashvili",
+          "pos": "GK",
+          "age": 19,
+          "valueEUR": 100000
+        },
+        {
+          "no": 71,
+          "name": "Keo Boets",
+          "pos": "GK",
+          "age": 22,
+          "valueEUR": 50000
+        },
+        {
+          "no": 33,
+          "name": "Dennis Egel",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": 100000
+        },
+        {
+          "no": 21,
+          "name": "Denzel De Roeve",
+          "pos": "DF",
+          "age": 22,
+          "valueEUR": 1900000
+        },
+        {
+          "no": 27,
+          "name": "Louis Patris",
+          "pos": "DF",
+          "age": 25,
+          "valueEUR": 4200000
+        },
+        {
+          "no": 4,
+          "name": "Nohim Chibani",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": 400000
+        },
+        {
+          "no": 5,
+          "name": "Kevin Mac Allister",
+          "pos": "DF",
+          "age": 29,
+          "valueEUR": 12000000
+        },
+        {
+          "no": 26,
+          "name": "Ross Sykes",
+          "pos": "DF",
+          "age": 27,
+          "valueEUR": 4500000
+        },
+        {
+          "no": 29,
+          "name": "Massiré Sylla",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": 4800000
+        },
+        {
+          "no": 55,
+          "name": "Nikki Havenaar",
+          "pos": "DF",
+          "age": 31,
+          "valueEUR": 500000
+        },
+        {
+          "no": 43,
+          "name": "Daniel Tshilanda",
+          "pos": "DF",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 48,
+          "name": "Fedde Leysen",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": 6500000
+        },
+        {
+          "no": 39,
+          "name": "Youssef Hamoutahar",
+          "pos": "MF",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 6,
+          "name": "Kamiel Van de Perre",
+          "pos": "MF",
+          "age": 22,
+          "valueEUR": 11000000
+        },
+        {
+          "no": 80,
+          "name": "Ondrej Kricfalusi",
+          "pos": "MF",
+          "age": 22,
+          "valueEUR": 3500000
+        },
+        {
+          "no": 8,
+          "name": "Adem Zorgane",
+          "pos": "MF",
+          "age": 26,
+          "valueEUR": 12000000
+        },
+        {
+          "no": 17,
+          "name": "Rob Schoofs",
+          "pos": "MF",
+          "age": 32,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 23,
+          "name": "Besfort Zeneli",
+          "pos": "MF",
+          "age": 24,
+          "valueEUR": 9600000
+        },
+        {
+          "no": 28,
+          "name": "Darius Olaru",
+          "pos": "MF",
+          "age": 28,
+          "valueEUR": 4700000
+        },
+        {
+          "no": 10,
+          "name": "Anouar El Hadj",
+          "pos": "MF",
+          "age": 24,
+          "valueEUR": 5000000
+        },
+        {
+          "no": 14,
+          "name": "Ivan Pavlic",
+          "pos": "MF",
+          "age": 25,
+          "valueEUR": 250000
+        },
+        {
+          "no": 22,
+          "name": "Ousseynou Niang",
+          "pos": "MF",
+          "age": 25,
+          "valueEUR": 3900000
+        },
+        {
+          "no": 32,
+          "name": "Sekou Keita",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 21,
+          "name": "Ilan Hurtevent",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 30,
+          "name": "Raul Florucz",
+          "pos": "FW",
+          "age": 25,
+          "valueEUR": 3800000
+        },
+        {
+          "no": 9,
+          "name": "Mateo Biondic",
+          "pos": "FW",
+          "age": 23,
+          "valueEUR": 6700000
+        },
+        {
+          "no": 13,
+          "name": "Kevin Rodríguez",
+          "pos": "FW",
+          "age": 26,
+          "valueEUR": 6000000
+        },
+        {
+          "no": 11,
+          "name": "Guilherme Smith",
+          "pos": "FW",
+          "age": 23,
+          "valueEUR": 4000000
+        },
+        {
+          "no": 20,
+          "name": "Dylan Aquino",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 38,
+          "name": "Relebohile Mofokeng",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": 5800000
+        },
+        {
+          "no": 7,
+          "name": "Mohammed Fuseini",
+          "pos": "FW",
+          "age": 24,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 25,
+          "name": "Anan Khalaili",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": 24000000
+        },
+        {
+          "no": 12,
+          "name": "Promise David",
+          "pos": "FW",
+          "age": 25,
+          "valueEUR": 21000000
+        },
+        {
+          "no": 20,
+          "name": "Marc Giger",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": 800000
+        }
+      ]
+    },
+    {
+      "name": "Westerlo",
+      "coach": "Issame Charaï",
+      "stadium": "Het Kuipje",
+      "totalValueEUR": 35500000,
+      "players": [
+        {
+          "no": 1,
+          "name": "Bill Lathouwers",
+          "pos": "GK",
+          "age": 27,
+          "valueEUR": 650000
+        },
+        {
+          "no": 21,
+          "name": "Jahnilo Wiegel",
+          "pos": "GK",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 99,
+          "name": "Andreas Jungdal",
+          "pos": "GK",
+          "age": 24,
+          "valueEUR": 2500000
+        },
+        {
+          "no": null,
+          "name": "Michee Okuma",
+          "pos": "DF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 40,
+          "name": "Botond Balogh",
+          "pos": "DF",
+          "age": 24,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 2,
+          "name": "Lasse Flo",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": 700000
+        },
+        {
+          "no": 23,
+          "name": "Lucas Mbamba",
+          "pos": "DF",
+          "age": 20,
+          "valueEUR": null
+        },
+        {
+          "no": 4,
+          "name": "Amando Lapage",
+          "pos": "DF",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 5,
+          "name": "Seiji Kimura",
+          "pos": "DF",
+          "age": 25,
+          "valueEUR": null
+        },
+        {
+          "no": 6,
+          "name": "Reno Münz",
+          "pos": "DF",
+          "age": 21,
+          "valueEUR": 1600000
+        },
+        {
+          "no": 24,
+          "name": "Michée Ndembi",
+          "pos": "DF",
+          "age": null,
+          "valueEUR": null
+        },
+        {
+          "no": 28,
+          "name": "Drahgo Ourega",
+          "pos": "DF",
+          "age": 22,
+          "valueEUR": 950000
+        },
+        {
+          "no": 88,
+          "name": "Fabio Ferraro",
+          "pos": "DF",
+          "age": 24,
+          "valueEUR": 1000000
+        },
+        {
+          "no": null,
+          "name": "David Jochem",
+          "pos": "MF",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 8,
+          "name": "Serhiy Sydorchuk",
+          "pos": "MF",
+          "age": 35,
+          "valueEUR": 300000
+        },
+        {
+          "no": 26,
+          "name": "Pape Diong",
+          "pos": "MF",
+          "age": 20,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 45,
+          "name": "Ibrahim Fofana",
+          "pos": "MF",
+          "age": 24,
+          "valueEUR": 3000000
+        },
+        {
+          "no": 12,
+          "name": "Reda Laalaoui",
+          "pos": "MF",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 39,
+          "name": "Van den Keybus",
+          "pos": "MF",
+          "age": 25,
+          "valueEUR": 750000
+        },
+        {
+          "no": 71,
+          "name": "Philippe Bibout",
+          "pos": "MF",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 13,
+          "name": "Isa Sakamoto",
+          "pos": "MF",
+          "age": 23,
+          "valueEUR": 3500000
+        },
+        {
+          "no": 14,
+          "name": "Cisse Sandra",
+          "pos": "MF",
+          "age": 22,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 34,
+          "name": "Dogucan Haspolat",
+          "pos": "MF",
+          "age": 26,
+          "valueEUR": 5000000
+        },
+        {
+          "no": 18,
+          "name": "Karol Borys",
+          "pos": "MF",
+          "age": 20,
+          "valueEUR": 600000
+        },
+        {
+          "no": 9,
+          "name": "Norman Bassette",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": 1900000
+        },
+        {
+          "no": 10,
+          "name": "Nikola Storm",
+          "pos": "FW",
+          "age": 32,
+          "valueEUR": 1200000
+        },
+        {
+          "no": 11,
+          "name": "Naoufal Bohamdi-Kamoni",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": 150000
+        },
+        {
+          "no": 17,
+          "name": "David Amegnaglo",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 150000
+        },
+        {
+          "no": 20,
+          "name": "Cameron Congreve",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": 450000
+        },
+        {
+          "no": 47,
+          "name": "Yang Min-Hyeok",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": 3000000
+        },
+        {
+          "no": null,
+          "name": "Dino Delic",
+          "pos": "FW",
+          "age": 18,
+          "valueEUR": 250000
+        },
+        {
+          "no": 22,
+          "name": "Emmanuel Tsimba",
+          "pos": "FW",
+          "age": 20,
+          "valueEUR": 500000
+        },
+        {
+          "no": 7,
+          "name": "Shunsuke Saito",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 950000
+        },
+        {
+          "no": 10,
+          "name": "Afonso Patrão",
+          "pos": "FW",
+          "age": 19,
+          "valueEUR": 1800000
+        }
+      ]
+    },
+    {
+      "name": "Zulte Waregem",
+      "coach": "Michael Beale",
+      "stadium": "Elindus Arena",
+      "totalValueEUR": 19380000,
+      "players": [
+        {
+          "no": null,
+          "name": "Florian Bever",
+          "pos": "GK",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 1,
+          "name": "Louis Bostyn",
+          "pos": "GK",
+          "age": 33,
+          "valueEUR": 150000
+        },
+        {
+          "no": 13,
+          "name": "Brent Gabriel",
+          "pos": "GK",
+          "age": 27,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 42,
+          "name": "Arnaud Dobbels",
+          "pos": "GK",
+          "age": 21,
+          "valueEUR": 50000
+        },
+        {
+          "no": 12,
+          "name": "Wilguens Paugain",
+          "pos": "DF",
+          "age": 25,
+          "valueEUR": 600000
+        },
+        {
+          "no": 23,
+          "name": "Salim Diakité",
+          "pos": "DF",
+          "age": 26,
+          "valueEUR": 1400000
+        },
+        {
+          "no": 3,
+          "name": "Anton Tanghe",
+          "pos": "DF",
+          "age": 27,
+          "valueEUR": 800000
+        },
+        {
+          "no": 4,
+          "name": "Laurent Lemoine",
+          "pos": "DF",
+          "age": 28,
+          "valueEUR": 650000
+        },
+        {
+          "no": 5,
+          "name": "Jakob Kiilerich",
+          "pos": "DF",
+          "age": 26,
+          "valueEUR": 700000
+        },
+        {
+          "no": 24,
+          "name": "Mouhamadou Sall",
+          "pos": "DF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 45,
+          "name": "Benoit De Jaegere",
+          "pos": "DF",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 15,
+          "name": "Youssoupha Mbodji",
+          "pos": "DF",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 55,
+          "name": "Yannick Cappelle",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": 650000
+        },
+        {
+          "no": 2,
+          "name": "Kadir Seven",
+          "pos": "DF",
+          "age": 23,
+          "valueEUR": 525000
+        },
+        {
+          "no": 22,
+          "name": "Ousseynou Niang",
+          "pos": "MF",
+          "age": 25,
+          "valueEUR": 3900000
+        },
+        {
+          "no": 25,
+          "name": "Tristan Panduro",
+          "pos": "MF",
+          "age": 18,
+          "valueEUR": 100000
+        },
+        {
+          "no": 6,
+          "name": "Enrique Lofolomo",
+          "pos": "MF",
+          "age": 26,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 52,
+          "name": "Tuur Dierickx",
+          "pos": "MF",
+          "age": 19,
+          "valueEUR": null
+        },
+        {
+          "no": 49,
+          "name": "Franz Tangala",
+          "pos": "MF",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": 36,
+          "name": "Serxho Ujka",
+          "pos": "MF",
+          "age": 28,
+          "valueEUR": 400000
+        },
+        {
+          "no": 40,
+          "name": "Dirk Asare",
+          "pos": "MF",
+          "age": 22,
+          "valueEUR": 1000000
+        },
+        {
+          "no": 8,
+          "name": "Thomas Claes",
+          "pos": "MF",
+          "age": 22,
+          "valueEUR": null
+        },
+        {
+          "no": 19,
+          "name": "Niko Horvat",
+          "pos": "MF",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Musa Malik",
+          "pos": "FW",
+          "age": 18,
+          "valueEUR": null
+        },
+        {
+          "no": 7,
+          "name": "Nikola Mituljikic",
+          "pos": "FW",
+          "age": 23,
+          "valueEUR": 600000
+        },
+        {
+          "no": 10,
+          "name": "Malick Mbaye",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": 400000
+        },
+        {
+          "no": 11,
+          "name": "Marley Aké",
+          "pos": "FW",
+          "age": 25,
+          "valueEUR": 2500000
+        },
+        {
+          "no": 18,
+          "name": "Anosike Ementa",
+          "pos": "FW",
+          "age": 24,
+          "valueEUR": 2000000
+        },
+        {
+          "no": 20,
+          "name": "Tobias Hedl",
+          "pos": "FW",
+          "age": 23,
+          "valueEUR": 400000
+        },
+        {
+          "no": 90,
+          "name": "Hemsley Akpa-Chukwu",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 625000
+        },
+        {
+          "no": 21,
+          "name": "István Zalán",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": 500000
+        },
+        {
+          "no": 53,
+          "name": "Kewan Vemba",
+          "pos": "FW",
+          "age": 21,
+          "valueEUR": null
+        },
+        {
+          "no": null,
+          "name": "Dylan Demuynck",
+          "pos": "FW",
+          "age": 22,
+          "valueEUR": 200000
+        }
+      ]
+    }
+  ]
+}
