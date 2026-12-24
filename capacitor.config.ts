@@ -1,11 +1,11 @@
 const config = {
-  appId: 'com.zephyrmanager27.game',
+  appId: 'com.zephyrstudio.zm27',
   appName: 'Zephyr Manager 27',
   webDir: 'dist',
   bundledWebRuntime: false,
   android: {
     allowMixedContent: false,
-    backgroundColor: '#060a10',
+    backgroundColor: '#081C33',
     captureInput: true,
     webContentsDebuggingEnabled: false,
   },
@@ -15,3 +15,4 @@ const config = {
 };
 
 export default config;
+
