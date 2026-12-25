@@ -1753,7 +1753,8 @@ export function getLeagueMeta(leagueId: LeagueId): LeagueMeta {
   return LEAGUE_CATALOG.find((l) => l.id === leagueId) ?? LEAGUE_CATALOG[0];
 }
 
-export function getLeagueLabel(leagueId: LeagueId): string {
+export function getLeagueLabel(leagueId: LeagueId, tr = false): string {
+  if (tr && leagueId === 'BELGIAN_PRO_LEAGUE') return 'Belçika Pro League';
   return getLeagueMeta(leagueId).name;
 }
 

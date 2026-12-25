@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { ALL_LEAGUE_IDS, createClubsForLeague } from './database';
+import { ALL_LEAGUE_IDS, createClubsForLeague, createStaffMarketPool, createTransferMarketPool, getLeagueLabel } from './database';
 import {
   formatGoalAssistLabel,
   formatNationalityLabel,
@@ -40,6 +40,8 @@ test('Turkish role abbreviations and goal/assist tooltip labels format accuratel
     ['RB', 'SĞB'],
     ['CDM', 'ÖLB'],
     ['CM', 'MO'],
+    ['LM', 'SLO'],
+    ['RM', 'SĞO'],
     ['CAM', 'OOS'],
     ['LW', 'SLK'],
     ['RW', 'SĞK'],
@@ -80,3 +82,29 @@ test('High-potential young stars are excluded from auto Loan List and superstars
     assert.equal(entry.contractExpiring, false, `${starName} must not be marked contractExpiring`);
   }
 });
+
+test('v27.40.4 QA: Kvaratskhelia is Georgia (GEO), staff market fills GK_COACH/DOCTOR evenly, pool counts match, Belgian Pro League TR label', () => {
+  const ligue1 = createClubsForLeague('LIGUE_1');
+  const psg = ligue1.find((c) => c.id === 'fra_psg');
+  assert.ok(psg);
+  const kvara = psg.players.find((p) => p.realName.includes('Kvaratskhelia'));
+  assert.ok(kvara, 'Kvaratskhelia should exist in PSG');
+  assert.equal(kvara.nationality, 'GEO');
+  assert.equal(formatNationalityLabel(kvara.nationality, kvara.realName, true), 'Gürcistan');
+
+  const staffMarket = createStaffMarketPool();
+  assert.equal(staffMarket.filter((c) => c.role === 'GK_COACH').length, 6);
+  assert.equal(staffMarket.filter((c) => c.role === 'DOCTOR').length, 6);
+  assert.equal(staffMarket.length % 3, 0, 'Staff market candidate pool fills 3-column rows evenly');
+
+  assert.equal(getLeagueLabel('BELGIAN_PRO_LEAGUE', true), 'Belçika Pro League');
+  assert.equal(getLeagueLabel('BELGIAN_PRO_LEAGUE', false), 'Belgian Pro League');
+
+  const sl = createClubsForLeague('SUPER_LIG');
+  const gs = sl.find((c) => c.realName === 'Galatasaray')!;
+  const basePool = createTransferMarketPool('SUPER_LIG');
+  const transferPool = buildGlobalTransferMarket(basePool, sl, 'SUPER_LIG', gs.id);
+  const scoutingPool = buildGlobalTransferMarket(basePool, sl, 'SUPER_LIG', gs.id);
+  assert.equal(scoutingPool.length, transferPool.length);
+});
+

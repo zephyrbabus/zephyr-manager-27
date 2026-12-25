@@ -738,8 +738,11 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                     <div className="font-semibold text-white truncate mt-0.5">
                       {getPlayerDisplayName(entry.p, licenseMode)}
                     </div>
-                    <div className="font-mono-num font-bold text-[#b7ff4a] mt-0.5">
-                      {entry.p.goals} {tr ? 'Gol' : 'G'} · {entry.p.assists} A
+                    <div
+                      className="font-mono-num font-bold text-[#b7ff4a] mt-0.5"
+                      title={formatGoalAssistLabel(entry.p.goals, entry.p.assists, tr)}
+                    >
+                      {entry.p.goals} {tr ? 'Gol' : 'G'} · {entry.p.assists} {tr ? 'Asist' : 'A'}
                     </div>
                   </div>
                 ))}
@@ -1223,29 +1226,43 @@ export const StandingsScreen: React.FC<StandingsScreenProps> = ({
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
-          <div
-            ref={leaguesScrollRef}
-            onScroll={updateLeagueScrollState}
-            className="flex-1 min-w-0 flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth"
-          >
-            {visibleLeagues.map((lid) => {
-              const lm = getLeagueMeta(lid);
-              const selected = lid === leagueId;
-              return (
-                <button
-                  key={lid}
-                  type="button"
-                  onClick={() => onSelectInspectedLeague(lid)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
-                    selected
-                      ? 'bg-[#b7ff4a] text-[#080d11] font-bold'
-                      : 'bg-[#111b21] text-slate-300 border border-white/10 hover:text-white'
-                  }`}
-                >
-                  {lm.shortName} ({lm.teams}T)
-                </button>
-              );
-            })}
+          <div className="relative flex-1 min-w-0">
+            {canScrollLeft && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-8 z-10 bg-gradient-to-r from-[#0c1419] via-[#0c1419]/80 to-transparent"
+              />
+            )}
+            <div
+              ref={leaguesScrollRef}
+              onScroll={updateLeagueScrollState}
+              className="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth"
+            >
+              {visibleLeagues.map((lid) => {
+                const lm = getLeagueMeta(lid);
+                const selected = lid === leagueId;
+                return (
+                  <button
+                    key={lid}
+                    type="button"
+                    onClick={() => onSelectInspectedLeague(lid)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                      selected
+                        ? 'bg-[#b7ff4a] text-[#080d11] font-bold'
+                        : 'bg-[#111b21] text-slate-300 border border-white/10 hover:text-white'
+                    }`}
+                  >
+                    {lm.shortName} ({lm.teams}T)
+                  </button>
+                );
+              })}
+            </div>
+            {canScrollRight && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 w-8 z-10 bg-gradient-to-l from-[#0c1419] via-[#0c1419]/80 to-transparent"
+              />
+            )}
           </div>
           <button
             type="button"

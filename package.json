@@ -1,7 +1,7 @@
 {
   "name": "react-example",
   "private": true,
-  "version": "27.35.0",
+  "version": "27.40.4",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts --dev",
@@ -17,6 +17,7 @@
     "@capacitor/android": "^6.2.0",
     "@capacitor/app": "^6.0.0",
     "@capacitor/core": "^6.2.0",
+    "@capacitor/status-bar": "^6.0.0",
     "@fontsource/chakra-petch": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@fontsource/plus-jakarta-sans": "^5.3.0",

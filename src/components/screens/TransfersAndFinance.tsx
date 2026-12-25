@@ -15,7 +15,7 @@ import {
   getPlayerDisplayName,
   TransferFilterCriteria,
 } from '../../engine/hardcoreRules';
-import { getPlayerNegotiationPersonality } from '../../engine/soulAndBalanceEngine';
+import { computeWeeklyClubFinances, getPlayerNegotiationPersonality } from '../../engine/soulAndBalanceEngine';
 import {
   buildGlobalTransferMarket,
   createLoanListing,
@@ -450,7 +450,13 @@ export const TransfersScreen: React.FC<TransfersScreenProps> = ({
                 <th className="py-3 px-3">{tr ? 'Mevki' : 'Pos'}</th>
                 <th className="py-3 px-3">{tr ? 'Tür / Kulüp' : 'Type / Club'}</th>
                 <th className="py-3 px-3 text-right font-mono-num">{tr ? 'Yaş' : 'Age'}</th>
-                <th className="py-3 px-3 text-right font-mono-num">{tr ? 'GÜÇ / POT' : 'OVR / POT'}</th>
+                <th
+                  className="py-3 px-3 text-right font-mono-num"
+                  title={tr ? 'Güncel Güç / Potansiyel (Gelişim Tavanı)' : 'Current Rating / Potential Ceiling'}
+                  aria-label={tr ? 'Güç ve Potansiyel' : 'Rating and Potential'}
+                >
+                  {tr ? 'GÜÇ / POT' : 'OVR / POT'}
+                </th>
                 <th className="py-3 px-3 text-right font-mono-num">{tr ? 'Bedel / Maaş' : 'Fee / Wage'}</th>
                 <th className="py-3 px-4 text-right">{tr ? 'İşlem' : 'Action'}</th>
               </tr>
@@ -1255,6 +1261,7 @@ export const TransfersScreen: React.FC<TransfersScreenProps> = ({
 
 interface FinanceScreenProps {
   club: Club;
+  leagueId?: LeagueId;
   records: FinanceRecord[];
   language: Language;
   onReallocateBudget?: (nextTransferBudget: number) => void;
@@ -1262,6 +1269,7 @@ interface FinanceScreenProps {
 
 export const FinanceScreen: React.FC<FinanceScreenProps> = ({
   club,
+  leagueId = 'SUPER_LIG',
   records,
   language,
   onReallocateBudget,
@@ -1269,6 +1277,31 @@ export const FinanceScreen: React.FC<FinanceScreenProps> = ({
   const tr = language === 'tr';
   const weeklyWages = club.players.reduce((s, p) => s + p.weeklyWage, 0);
   const wagePct = Math.min(100, Math.round((weeklyWages / Math.max(1, club.wageBudgetWeekly)) * 100));
+
+  const annualProjection = useMemo(() => {
+    const estHomeMatches = 18;
+    const avgTicket = leagueId.startsWith('TR_3') ? 10 : leagueId.startsWith('TR_2') ? 15 : leagueId === 'TR_1_LIG' ? 22 : 34;
+    const fillRate = Math.min(0.95, 0.42 + club.reputation * 0.0052);
+    const estGatePerHome = Math.round(club.stadiumCapacity * fillRate * avgTicket);
+    const annualGate = estGatePerHome * estHomeMatches;
+    const annualCommercial = Math.round(
+      Math.max(150_000, club.reputation * club.reputation * (leagueId === 'PREMIER_LEAGUE' ? 6800 : 2800))
+    );
+    const weeklyBreak = computeWeeklyClubFinances(club, Math.round(annualGate / 52), leagueId, 1);
+    const annualWages = weeklyWages * 52;
+    const annualUpkeepAndTax = (weeklyBreak.stadiumUpkeep + weeklyBreak.taxAmount) * 52;
+    const totalIncome = annualGate + annualCommercial;
+    const totalExpense = annualWages + annualUpkeepAndTax;
+    return {
+      annualGate,
+      annualCommercial,
+      totalIncome,
+      annualWages,
+      annualUpkeepAndTax,
+      totalExpense,
+      netBalance: totalIncome - totalExpense,
+    };
+  }, [club, leagueId, weeklyWages]);
 
   const bounds = useMemo(() => getBudgetReallocationBounds(club), [club]);
   const [sliderTransfer, setSliderTransfer] = useState<number>(club.transferBudget);
@@ -1295,7 +1328,12 @@ export const FinanceScreen: React.FC<FinanceScreenProps> = ({
           </div>
         </div>
         <div className="rounded-xl bg-[#111b21] border border-white/10 p-5">
-          <div className="text-xs text-slate-400">{tr ? 'Transfer Bütçesi (Sınırlı)' : 'Transfer Budget'}</div>
+          <div
+            className="text-xs text-slate-400"
+            title={tr ? 'Yönetim kurulunun transfer için onayladığı kalan bütçe sınırı' : 'Remaining transfer budget approved by the board'}
+          >
+            {tr ? 'Kalan Bütçe (Yönetim Sınırı)' : 'Remaining Budget (Board Limit)'}
+          </div>
           <div className="font-mono-num font-bold text-2xl text-[#b7ff4a] mt-1">
             {formatMoney(club.transferBudget)}
           </div>
@@ -1310,6 +1348,62 @@ export const FinanceScreen: React.FC<FinanceScreenProps> = ({
               className={`h-full ${wagePct > 90 ? 'bg-red-500' : 'bg-[#00e5ff]'}`}
               style={{ width: `${wagePct}%` }}
             />
+          </div>
+        </div>
+      </div>
+
+      {/* Yıllık Gelir / Gider Projeksiyon Özeti */}
+      <div className="rounded-xl bg-[#111b21] border border-white/10 p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-display font-bold text-base text-white">
+            {tr ? 'Yıllık Gelir / Gider Projeksiyon Özeti' : 'Annual Income & Expense Projection'}
+          </h3>
+          <span className="text-[11px] text-slate-400">
+            {tr ? '52 haftalık tahmini sezon hesabı' : '52-week estimated season forecast'}
+          </span>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div className="p-3.5 rounded-lg bg-[#080d11] border border-white/5 space-y-1">
+            <div className="text-slate-400">{tr ? 'Tahmini Yıllık Gelir' : 'Est. Annual Income'}</div>
+            <div className="font-mono-num font-bold text-lg text-[#b7ff4a]">
+              +{formatMoney(annualProjection.totalIncome)}
+            </div>
+            <div className="text-[11px] text-slate-400">
+              {tr
+                ? `Gişe ${formatMoney(annualProjection.annualGate)} · Yayın/Sponsor ${formatMoney(annualProjection.annualCommercial)}`
+                : `Gate ${formatMoney(annualProjection.annualGate)} · Commercial ${formatMoney(annualProjection.annualCommercial)}`}
+            </div>
+          </div>
+          <div className="p-3.5 rounded-lg bg-[#080d11] border border-white/5 space-y-1">
+            <div className="text-slate-400">{tr ? 'Tahmini Yıllık Gider' : 'Est. Annual Expense'}</div>
+            <div className="font-mono-num font-bold text-lg text-rose-400">
+              -{formatMoney(annualProjection.totalExpense)}
+            </div>
+            <div className="text-[11px] text-slate-400">
+              {tr
+                ? `Maaş ${formatMoney(annualProjection.annualWages)} · Bakım/Vergi ${formatMoney(annualProjection.annualUpkeepAndTax)}`
+                : `Wages ${formatMoney(annualProjection.annualWages)} · Upkeep/Tax ${formatMoney(annualProjection.annualUpkeepAndTax)}`}
+            </div>
+          </div>
+          <div className="p-3.5 rounded-lg bg-[#080d11] border border-white/5 space-y-1">
+            <div className="text-slate-400">{tr ? 'Tahmini Yıllık Net Fark' : 'Est. Net Balance'}</div>
+            <div
+              className={`font-mono-num font-bold text-lg ${
+                annualProjection.netBalance >= 0 ? 'text-[#00e5ff]' : 'text-amber-300'
+              }`}
+            >
+              {annualProjection.netBalance >= 0 ? '+' : ''}
+              {formatMoney(annualProjection.netBalance)}
+            </div>
+            <div className="text-[11px] text-slate-400">
+              {annualProjection.netBalance >= 0
+                ? tr
+                  ? 'Sürdürülebilir nakit akışı'
+                  : 'Sustainable cash flow'
+                : tr
+                ? 'Maaş/gider dengesine dikkat edilmeli'
+                : 'Watch wage & operating costs'}
+            </div>
           </div>
         </div>
       </div>

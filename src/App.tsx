@@ -240,10 +240,17 @@ function sanitizePlayerRecord(p: Player): Player {
   const fallbackName = `Oyuncu #${p.shirtNumber ?? 1}`;
   const cleanReal = sanitizeNameValue(p.realName, '');
   const cleanFic = sanitizeNameValue(p.fictionalName, '');
+  const resolvedReal = cleanReal || cleanFic || fallbackName;
+  const fixedNationality =
+    (resolvedReal === 'Kvaratskhelia' || resolvedReal === 'Khvicha Kvaratskhelia') &&
+    (!p.nationality || p.nationality.toUpperCase() === 'FRA' || p.nationality === '-')
+      ? 'GEO'
+      : p.nationality;
   return {
     ...p,
-    realName: cleanReal || cleanFic || fallbackName,
+    realName: resolvedReal,
     fictionalName: cleanFic || cleanReal || fallbackName,
+    nationality: fixedNationality,
   };
 }
 
@@ -347,7 +354,19 @@ function normalizeCareer(parsed: Partial<SavedCareer>, autostart: boolean): Save
     news: parsed.news ?? fresh.news,
     inbox: parsed.inbox ?? fresh.inbox,
     staff: parsed.staff && parsed.staff.length > 0 ? parsed.staff : fresh.staff,
-    staffMarket: parsed.staffMarket && parsed.staffMarket.length > 0 ? parsed.staffMarket : fresh.staffMarket,
+    staffMarket: (() => {
+      const existing = parsed.staffMarket && parsed.staffMarket.length > 0 ? parsed.staffMarket : fresh.staffMarket;
+      const hiredIds = new Set((parsed.staff && parsed.staff.length > 0 ? parsed.staff : fresh.staff).map((s) => s.id));
+      const existingIds = new Set(existing.map((s) => s.id));
+      const missingRoles = (['GK_COACH', 'DOCTOR'] as const).filter(
+        (role) => !existing.some((c) => c.role === role)
+      );
+      if (missingRoles.length === 0) return existing;
+      const additions = fresh.staffMarket.filter(
+        (c) => missingRoles.includes(c.role as 'GK_COACH' | 'DOCTOR') && !existingIds.has(c.id) && !hiredIds.has(c.id)
+      );
+      return [...existing, ...additions];
+    })(),
     trainingPlan: parsed.trainingPlan ?? fresh.trainingPlan,
     scoutReports: parsed.scoutReports ?? [],
     shortlistIds: parsed.shortlistIds ?? [],
@@ -3847,6 +3866,7 @@ export default function App() {
               clubs={career.clubs}
               myClubId={career.myClubId}
               activeLeagueId={career.leagueId}
+              marketPool={career.marketPool}
               scoutReports={career.scoutReports}
               shortlistIds={career.shortlistIds}
               chiefScoutRating={chiefScoutRating}
@@ -3898,6 +3918,7 @@ export default function App() {
             <ShortlistScreen
               clubs={career.clubs}
               activeLeagueId={career.leagueId}
+              marketPool={career.marketPool}
               shortlistIds={career.shortlistIds}
               scoutReports={career.scoutReports}
               licenseMode={career.licenseMode}
@@ -4158,6 +4179,7 @@ export default function App() {
           {screen === 'FINANCE' && myClub && (
             <FinanceScreen
               club={myClub}
+              leagueId={career.leagueId}
               records={career.financeRecords}
               language={career.settings.language}
               onReallocateBudget={handleReallocateBudget}

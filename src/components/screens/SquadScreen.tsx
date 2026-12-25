@@ -236,7 +236,13 @@ export const SquadScreen: React.FC<SquadScreenProps> = ({
               <th className="py-3 px-3">{tr ? 'Mevki' : 'Pos'}</th>
               <th className="py-3 px-4">{tr ? 'Oyuncu' : 'Player'}</th>
               <th className="py-3 px-3 text-right font-mono-num">{tr ? 'Yaş' : 'Age'}</th>
-              <th className="py-3 px-3 text-right font-mono-num">{tr ? 'GÜÇ / POT' : 'OVR / POT'}</th>
+              <th
+                className="py-3 px-3 text-right font-mono-num"
+                title={tr ? 'Güncel Güç / Potansiyel (Gelişim Tavanı)' : 'Current Rating / Potential Ceiling'}
+                aria-label={tr ? 'Güç ve Potansiyel' : 'Rating and Potential'}
+              >
+                {tr ? 'GÜÇ / POT' : 'OVR / POT'}
+              </th>
               <th className="py-3 px-4">{tr ? 'Kondisyon / Moral' : 'Cond / Morale'}</th>
               <th className="py-3 px-3 text-right font-mono-num">{tr ? 'Değer' : 'Value'}</th>
               <th className="py-3 px-4 text-right font-mono-num">{tr ? 'Maaş' : 'Wage'}</th>

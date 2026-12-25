@@ -1,11 +1,41 @@
 import type { ChangelogEntry } from '../engine/whatsNew';
 
 /** Yeni sürüm çıkarken: APP_VERSION'ı artır ve yeni sürüm kaydını listenin başına ekle. */
-export const APP_VERSION = '27.40.3';
+export const APP_VERSION = '27.40.4';
 
 const t = (tr: string, en: string) => ({ tr, en });
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '27.40.4',
+    date: '25.12.2026',
+    title: t(
+      'QA Düzeltmeleri, Personel Havuzu, Türkçe Tutarlılık ve Android Tam Ekran',
+      'QA Fixes, Staff Market Pool, Turkish Consistency & Android Immersive Fullscreen',
+    ),
+    items: [
+      t(
+        '[Personel] "Kaleci Antrenörü" (6 aday) ve "Kulüp Doktoru" (6 aday) kategorilerine gerçekçi imza havuzu eklendi; 3 sütunlu çalışan ızgarasındaki boş hücre açık pozisyon kısayol kartıyla dengelendi.',
+        '[Staff] Added realistic hiring pools for Goalkeeper Coach (6) and Club Doctor (6) and balanced the 3-column staff grid with vacant-role shortcut cards.',
+      ),
+      t(
+        '[Veri & Havuz] Kvaratskhelia uyruğu "Gürcistan" (GEO) olarak düzeltildi; Oyuncu Arama ve Transfer ekranları birebir aynı küresel havuza (serbest oyuncular dahil) bağlanarak 16 oyunculuk sayı farkı giderildi.',
+        '[Data & Pool] Fixed Kvaratskhelia nationality to Georgia (GEO) and unified Scouting and Transfers onto the exact same global pool (removing the 16-player count gap).',
+      ),
+      t(
+        '[Arayüz & Filtreler] Oyuncu Arama filtre satırı esnek (`flex-wrap`) düzene alınarak "GÜÇ 72+" / "Yaş: Tümü" kesilmeleri giderildi; Fikstür "Aktif Ligler" ok kenarlarına yumuşak gradient fade eklendi.',
+        '[UI & Filters] Switched Scouting filters to responsive flex-wrap to eliminate label clipping and added soft edge gradient fades beside Fixtures scroll arrows.',
+      ),
+      t(
+        '[Türkçeleştirme & Finans] `RM/LM` (`SĞO/SLO`), `Altyapı Direktörü`, `Zorlu modda`, `GÜÇ`, `Belçika Pro League`, tam ülke adları (`Türkiye`), `0 Gol · 0 Asist`, POT açıklamaları, `Kalan Bütçe (Yönetim Sınırı)` ve yıllık gelir/gider projeksiyon özeti eklendi.',
+        '[Localization & Finance] Standardized RM/LM (SĞO/SLO), Youth Director, Zorlu mode, GÜÇ, Belçika Pro League, full country names, POT tooltips, Remaining Budget label, and an annual income/expense forecast summary.',
+      ),
+      t(
+        '[Android APK Tam Ekran] `viewport-fit=cover`, safe-area/100dvh düzeni, `@capacitor/status-bar` güvenli gizleme ve GitHub Actions `MainActivity`/`styles.xml` Immersive Sticky Fullscreen + çentik (`shortEdges`) desteği eklendi.',
+        '[Android Fullscreen] Added viewport-fit=cover, safe-area/100dvh layout, safe @capacitor/status-bar hiding, and CI-applied Immersive Sticky Fullscreen + display cutout support.',
+      ),
+    ],
+  },
   {
     version: '27.40.3',
     date: '24.12.2026',

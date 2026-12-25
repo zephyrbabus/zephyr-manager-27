@@ -9,14 +9,16 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { soundEngine } from '../../engine/audio';
-import { generateAllLeagueScoutPool, getLeagueLabel, LEAGUE_CATALOG } from '../../engine/database';
+import { getLeagueLabel, LEAGUE_CATALOG } from '../../engine/database';
 import { formatNationalityLabel, formatRoleLabel } from '../../engine/displayFormat';
 import { formatMoney, getClubDisplayName, getPlayerDisplayName } from '../../engine/hardcoreRules';
+import { buildGlobalTransferMarket } from '../../engine/transferMarketSystem';
 import {
   Club,
   Language,
   LeagueId,
   LicenseMode,
+  MarketListing,
   Player,
   PlayerRole,
   ScoutReport,
@@ -29,6 +31,7 @@ interface ScoutingScreenProps {
   clubs: Club[];
   myClubId: string | null;
   activeLeagueId: LeagueId;
+  marketPool?: MarketListing[];
   scoutReports: ScoutReport[];
   shortlistIds: string[];
   chiefScoutRating: number;
@@ -43,6 +46,7 @@ export const ScoutingScreen: React.FC<ScoutingScreenProps> = ({
   clubs,
   myClubId,
   activeLeagueId,
+  marketPool = [],
   scoutReports,
   shortlistIds,
   chiefScoutRating,
@@ -60,30 +64,36 @@ export const ScoutingScreen: React.FC<ScoutingScreenProps> = ({
   const [maxAge, setMaxAge] = useState(35);
   const [query, setQuery] = useState('');
 
+  // Transfer ekranıyla birebir aynı küresel havuzu kullan (sayılar her zaman eşit olur).
   const globalPool = useMemo(() => {
-    const raw = generateAllLeagueScoutPool(clubs, activeLeagueId);
+    const raw = buildGlobalTransferMarket(marketPool, clubs, activeLeagueId, myClubId ?? '');
     const activeClubMap = new Map(clubs.map((c) => [c.id, c]));
     return raw.map((item) => {
-      const localClub = activeClubMap.get(item.clubId);
-      const safeClubName =
-        licenseMode === 'FULL_LICENSE'
-          ? item.clubName
-          : localClub
-          ? getClubDisplayName(localClub, 'NO_DATA')
-          : item.fictionalClubName || `${getLeagueLabel(item.leagueId)} Kulübü`;
+      const localClub = item.clubId ? activeClubMap.get(item.clubId) : undefined;
+      const isFree = item.listingType === 'FREE_AGENT' || !item.clubId;
+      const safeClubName = isFree
+        ? tr
+          ? 'Serbest Oyuncu'
+          : 'Free Agent'
+        : licenseMode === 'FULL_LICENSE'
+        ? localClub?.realName ?? item.clubName ?? `${getLeagueLabel(item.leagueId ?? activeLeagueId, tr)} Kulübü`
+        : localClub
+        ? getClubDisplayName(localClub, 'NO_DATA')
+        : `${getLeagueLabel(item.leagueId ?? activeLeagueId, tr)} Kulübü`;
       return {
         ...item,
+        effectiveLeagueId: item.leagueId,
         displayClubName: safeClubName,
+        isFree,
       };
     });
-  }, [clubs, activeLeagueId, licenseMode]);
+  }, [marketPool, clubs, activeLeagueId, myClubId, licenseMode, tr]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return globalPool
       .filter((item) => {
-        if (item.clubId === myClubId) return false;
-        if (leagueFilter !== 'ALL' && item.leagueId !== leagueFilter) return false;
+        if (leagueFilter !== 'ALL' && item.effectiveLeagueId !== leagueFilter) return false;
         if (roleFilter !== 'ALL' && item.player.naturalRole !== roleFilter) return false;
         if (item.player.ovr < minOvr) return false;
         if (item.player.age > maxAge) return false;
@@ -98,7 +108,7 @@ export const ScoutingScreen: React.FC<ScoutingScreenProps> = ({
       })
       .sort((a, b) => b.player.ovr - a.player.ovr || b.player.potential - a.player.potential)
       .slice(0, 80);
-  }, [globalPool, myClubId, leagueFilter, roleFilter, minOvr, maxAge, query, licenseMode]);
+  }, [globalPool, leagueFilter, roleFilter, minOvr, maxAge, query, licenseMode]);
 
   const scoutedIdSet = useMemo(() => new Set(scoutReports.map((r) => r.playerId)), [scoutReports]);
 
@@ -141,8 +151,8 @@ export const ScoutingScreen: React.FC<ScoutingScreenProps> = ({
 
       {tab === 'SEARCH' ? (
         <>
-          <div className="rounded-xl bg-[#111b21] border border-white/10 p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-            <div className="lg:col-span-2 relative">
+          <div className="rounded-xl bg-[#111b21] border border-white/10 p-4 flex flex-wrap items-center gap-2.5 text-xs">
+            <div className="relative flex-1 min-w-[220px]">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
@@ -157,12 +167,12 @@ export const ScoutingScreen: React.FC<ScoutingScreenProps> = ({
               aria-label="Lig Filtresi"
               value={leagueFilter}
               onChange={(e) => setLeagueFilter(e.target.value as 'ALL' | LeagueId)}
-              className="rounded-lg bg-[#080d11] border border-white/15 px-3 py-2 text-white"
+              className="rounded-lg bg-[#080d11] border border-white/15 px-3 py-2 text-white min-w-[175px] shrink-0"
             >
               <option value="ALL">{tr ? `Tüm Ligler (${LEAGUE_CATALOG.length} Lig)` : `All ${LEAGUE_CATALOG.length} Leagues`}</option>
               {LEAGUE_CATALOG.map((lm) => (
                 <option key={lm.id} value={lm.id}>
-                  {lm.name}
+                  {getLeagueLabel(lm.id, tr)}
                 </option>
               ))}
             </select>
@@ -171,7 +181,7 @@ export const ScoutingScreen: React.FC<ScoutingScreenProps> = ({
               aria-label="Mevki"
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value as 'ALL' | PlayerRole)}
-              className="rounded-lg bg-[#080d11] border border-white/15 px-3 py-2 text-white"
+              className="rounded-lg bg-[#080d11] border border-white/15 px-3 py-2 text-white min-w-[130px] shrink-0"
             >
               {ROLES.map((r) => (
                 <option key={r} value={r}>
@@ -180,30 +190,29 @@ export const ScoutingScreen: React.FC<ScoutingScreenProps> = ({
               ))}
             </select>
 
-            <div className="grid grid-cols-2 gap-2">
-              <select
-                aria-label={tr ? 'Min GÜÇ' : 'Min OVR'}
-                value={minOvr}
-                onChange={(e) => setMinOvr(Number(e.target.value))}
-                className="rounded-lg bg-[#080d11] border border-white/15 px-2.5 py-2 text-white"
-              >
-                <option value={65}>{tr ? 'GÜÇ 65+' : 'OVR 65+'}</option>
-                <option value={72}>{tr ? 'GÜÇ 72+' : 'OVR 72+'}</option>
-                <option value={78}>{tr ? 'GÜÇ 78+' : 'OVR 78+'}</option>
-                <option value={83}>{tr ? 'GÜÇ 83+' : 'OVR 83+'}</option>
-              </select>
-              <select
-                aria-label="Max Yaş"
-                value={maxAge}
-                onChange={(e) => setMaxAge(Number(e.target.value))}
-                className="rounded-lg bg-[#080d11] border border-white/15 px-2.5 py-2 text-white"
-              >
-                <option value={35}>{tr ? 'Yaş: Tümü' : 'Any Age'}</option>
-                <option value={21}>U21</option>
-                <option value={24}>U24</option>
-                <option value={28}>U28</option>
-              </select>
-            </div>
+            <select
+              aria-label={tr ? 'Min GÜÇ' : 'Min OVR'}
+              value={minOvr}
+              onChange={(e) => setMinOvr(Number(e.target.value))}
+              className="rounded-lg bg-[#080d11] border border-white/15 px-3 py-2 text-white min-w-[118px] shrink-0"
+            >
+              <option value={65}>{tr ? 'GÜÇ 65+' : 'OVR 65+'}</option>
+              <option value={72}>{tr ? 'GÜÇ 72+' : 'OVR 72+'}</option>
+              <option value={78}>{tr ? 'GÜÇ 78+' : 'OVR 78+'}</option>
+              <option value={83}>{tr ? 'GÜÇ 83+' : 'OVR 83+'}</option>
+            </select>
+
+            <select
+              aria-label="Max Yaş"
+              value={maxAge}
+              onChange={(e) => setMaxAge(Number(e.target.value))}
+              className="rounded-lg bg-[#080d11] border border-white/15 px-3 py-2 text-white min-w-[122px] shrink-0"
+            >
+              <option value={35}>{tr ? 'Yaş: Tümü' : 'Any Age'}</option>
+              <option value={21}>U21</option>
+              <option value={24}>U24</option>
+              <option value={28}>U28</option>
+            </select>
           </div>
 
           <div className="rounded-xl bg-[#111b21] border border-white/10 overflow-x-auto">
@@ -214,15 +223,22 @@ export const ScoutingScreen: React.FC<ScoutingScreenProps> = ({
                   <th className="py-3 px-3">{tr ? 'Lig / Kulüp' : 'League / Club'}</th>
                   <th className="py-3 px-3">{tr ? 'Mevki' : 'Pos'}</th>
                   <th className="py-3 px-3 text-right font-mono-num">{tr ? 'Yaş' : 'Age'}</th>
-                  <th className="py-3 px-3 text-right font-mono-num">{tr ? 'GÜÇ / POT' : 'OVR / POT'}</th>
+                  <th
+                    className="py-3 px-3 text-right font-mono-num"
+                    title={tr ? 'Güncel Güç / Potansiyel (Gelişim Tavanı)' : 'Current Rating / Potential Ceiling'}
+                    aria-label={tr ? 'Güç ve Potansiyel' : 'Rating and Potential'}
+                  >
+                    {tr ? 'GÜÇ / POT' : 'OVR / POT'}
+                  </th>
                   <th className="py-3 px-3 text-right font-mono-num">{tr ? 'Piyasa Değeri' : 'Value'}</th>
                   <th className="py-3 px-4 text-right">{tr ? 'Aksiyon' : 'Actions'}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
-                {filtered.map(({ player, displayClubName, leagueId }) => {
+                {filtered.map(({ player, displayClubName, effectiveLeagueId, isFree }) => {
                   const isShortlisted = shortlistIds.includes(player.id);
                   const alreadyScouted = scoutedIdSet.has(player.id);
+                  const targetLeagueId = effectiveLeagueId ?? activeLeagueId;
                   return (
                     <tr key={player.id} className="hover:bg-white/[0.03]">
                       <td className="py-3 px-4">
@@ -240,7 +256,9 @@ export const ScoutingScreen: React.FC<ScoutingScreenProps> = ({
                       </td>
                       <td className="py-3 px-3 text-xs">
                         <div className="text-white font-medium">{displayClubName}</div>
-                        <div className="text-[11px] text-[#00e5ff]">{getLeagueLabel(leagueId)}</div>
+                        <div className="text-[11px] text-[#00e5ff]">
+                          {isFree ? (tr ? 'Bonservissiz' : 'Free Agent') : getLeagueLabel(targetLeagueId, tr)}
+                        </div>
                       </td>
                       <td className="py-3 px-3 font-mono-num font-bold text-[#00e5ff]">
                         {formatRoleLabel(player.naturalRole, tr)}
@@ -248,7 +266,13 @@ export const ScoutingScreen: React.FC<ScoutingScreenProps> = ({
                       <td className="py-3 px-3 text-right font-mono-num text-slate-300">{player.age}</td>
                       <td className="py-3 px-3 text-right font-mono-num">
                         <span className="font-bold text-[#b7ff4a]">{player.ovr}</span>
-                        <span className="text-slate-500"> / {alreadyScouted ? player.potential : '??'}</span>
+                        <span
+                          className="text-slate-500"
+                          title={tr ? 'Potansiyel (Gelişim Tavanı)' : 'Potential'}
+                        >
+                          {' '}
+                          / {alreadyScouted ? player.potential : '??'}
+                        </span>
                       </td>
                       <td className="py-3 px-3 text-right font-mono-num text-white">
                         {formatMoney(player.marketValue)}
@@ -274,7 +298,7 @@ export const ScoutingScreen: React.FC<ScoutingScreenProps> = ({
                             type="button"
                             onClick={() => {
                               soundEngine.playSuccess();
-                              onScoutPlayer(player, displayClubName, leagueId);
+                              onScoutPlayer(player, displayClubName, targetLeagueId);
                             }}
                             className={`px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 cursor-pointer ${
                               alreadyScouted
@@ -315,11 +339,13 @@ export const ScoutingScreen: React.FC<ScoutingScreenProps> = ({
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="text-[11px] font-mono-num text-[#00e5ff]">
-                        {getLeagueLabel(rep.leagueId)} · {rep.clubName}
+                        {getLeagueLabel(rep.leagueId, tr)} · {rep.clubName}
                       </div>
                       <h3 className="font-display font-bold text-lg text-white mt-0.5">{rep.playerName}</h3>
                       <div className="text-xs text-slate-400">
-                        {formatRoleLabel(rep.role, tr)} · {rep.age} {tr ? 'Yaş' : 'yrs'} · {tr ? 'GÜÇ' : 'OVR'} <strong className="text-white">{rep.ovr}</strong> · POT{' '}
+                        {formatRoleLabel(rep.role, tr)} · {rep.age} {tr ? 'Yaş' : 'yrs'} · {tr ? 'GÜÇ' : 'OVR'}{' '}
+                        <strong className="text-white">{rep.ovr}</strong> ·{' '}
+                        <span title={tr ? 'Potansiyel (Gelişim Tavanı)' : 'Potential'}>POT</span>{' '}
                         <strong className="text-[#b7ff4a]">{rep.potentialRange}</strong>
                       </div>
                     </div>
@@ -382,6 +408,7 @@ export const ScoutingScreen: React.FC<ScoutingScreenProps> = ({
 interface ShortlistScreenProps {
   clubs: Club[];
   activeLeagueId: LeagueId;
+  marketPool?: MarketListing[];
   shortlistIds: string[];
   scoutReports: ScoutReport[];
   licenseMode: LicenseMode;
@@ -395,6 +422,7 @@ interface ShortlistScreenProps {
 export const ShortlistScreen: React.FC<ShortlistScreenProps> = ({
   clubs,
   activeLeagueId,
+  marketPool = [],
   shortlistIds,
   scoutReports,
   licenseMode,
@@ -407,23 +435,28 @@ export const ShortlistScreen: React.FC<ShortlistScreenProps> = ({
   const tr = language === 'tr';
 
   const entries = useMemo(() => {
-    const pool = generateAllLeagueScoutPool(clubs, activeLeagueId);
+    const pool = buildGlobalTransferMarket(marketPool, clubs, activeLeagueId, '');
     const activeClubMap = new Map(clubs.map((c) => [c.id, c]));
     const set = new Set(shortlistIds);
     return pool
       .filter((item) => set.has(item.player.id))
       .map((item) => {
-        const localClub = activeClubMap.get(item.clubId);
+        const localClub = item.clubId ? activeClubMap.get(item.clubId) : undefined;
+        const leagueId = item.leagueId ?? activeLeagueId;
         const safeClubName =
-          licenseMode === 'FULL_LICENSE'
-            ? item.clubName
+          item.listingType === 'FREE_AGENT' || !item.clubId
+            ? tr
+              ? 'Serbest Oyuncu'
+              : 'Free Agent'
+            : licenseMode === 'FULL_LICENSE'
+            ? localClub?.realName ?? item.clubName ?? `${getLeagueLabel(leagueId, tr)} Kulübü`
             : localClub
             ? getClubDisplayName(localClub, 'NO_DATA')
-            : `${getLeagueLabel(item.leagueId)} Kulübü`;
+            : `${getLeagueLabel(leagueId, tr)} Kulübü`;
         const report = scoutReports.find((r) => r.playerId === item.player.id);
-        return { ...item, displayClubName: safeClubName, report };
+        return { ...item, leagueId, displayClubName: safeClubName, report };
       });
-  }, [clubs, activeLeagueId, shortlistIds, scoutReports, licenseMode]);
+  }, [marketPool, clubs, activeLeagueId, shortlistIds, scoutReports, licenseMode, tr]);
 
   return (
     <div className="space-y-5">
@@ -489,7 +522,7 @@ export const ShortlistScreen: React.FC<ShortlistScreenProps> = ({
                       {getPlayerDisplayName(player, licenseMode)}
                     </div>
                     <div className="text-xs text-slate-400 truncate">
-                      {displayClubName} · {getLeagueLabel(leagueId)}
+                      {displayClubName} · {getLeagueLabel(leagueId, tr)}
                     </div>
                   </div>
                 </div>
@@ -501,7 +534,7 @@ export const ShortlistScreen: React.FC<ShortlistScreenProps> = ({
               <div className="grid grid-cols-3 gap-2 p-3 rounded-lg bg-[#080d11] border border-white/5 text-center text-xs">
                 <div>
                   <div className="text-slate-400">{tr ? 'Mevki' : 'Pos'}</div>
-                  <div className="font-mono-num font-bold text-[#00e5ff]">{player.naturalRole}</div>
+                  <div className="font-mono-num font-bold text-[#00e5ff]">{formatRoleLabel(player.naturalRole, tr)}</div>
                 </div>
                 <div>
                   <div className="text-slate-400">{tr ? 'Yaş' : 'Age'}</div>

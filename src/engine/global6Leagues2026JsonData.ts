@@ -15286,7 +15286,7 @@ export const LIGUE_1_2026_JSON: Record<string, European2026RawClub> = {
         "age": 25,
         "valueEUR": 140000000,
         "fictionalName": "K. Kvaratskheliae",
-        "nationality": "FRA"
+        "nationality": "GEO"
       },
       {
         "no": null,

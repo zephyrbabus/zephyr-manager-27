@@ -15,7 +15,7 @@ import {
   Users,
 } from 'lucide-react';
 import { soundEngine } from '../../engine/audio';
-import { formatRoleLabel } from '../../engine/displayFormat';
+import { formatNationalityLabel, formatRoleLabel } from '../../engine/displayFormat';
 import {
   buildTeamReport,
   formatMoney,
@@ -108,7 +108,7 @@ export const TrainingScreen: React.FC<TrainingScreenProps> = ({
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
             {tr
-              ? `Hafta ${currentWeek} · Baş Antrenör (${assistant?.rating ?? 70}), Kondisyoner (${fitness?.rating ?? 70}) ve Akademi Direktörü (${youthDir?.rating ?? 70}) katkısı aktif.`
+              ? `Hafta ${currentWeek} · Baş Antrenör (${assistant?.rating ?? 70}), Kondisyoner (${fitness?.rating ?? 70}) ve Altyapı Direktörü (${youthDir?.rating ?? 70}) katkısı aktif.`
               : `Week ${currentWeek} · Assisted by Coach (${assistant?.rating ?? 70}) & Fitness (${fitness?.rating ?? 70}).`}
           </p>
         </div>
@@ -334,7 +334,13 @@ export const TrainingScreen: React.FC<TrainingScreenProps> = ({
             <tr className="border-b border-white/10 text-xs text-slate-400">
               <th className="py-3 px-4">{tr ? 'Oyuncu' : 'Player'}</th>
               <th className="py-3 px-3">{tr ? 'Mevki' : 'Pos'}</th>
-              <th className="py-3 px-3 text-right font-mono-num">{tr ? 'GÜÇ / POT' : 'OVR / POT'}</th>
+              <th
+                className="py-3 px-3 text-right font-mono-num"
+                title={tr ? 'Güncel Güç / Potansiyel (Gelişim Tavanı)' : 'Current Rating / Potential Ceiling'}
+                aria-label={tr ? 'Güç ve Potansiyel' : 'Rating and Potential'}
+              >
+                {tr ? 'GÜÇ / POT' : 'OVR / POT'}
+              </th>
               <th className="py-3 px-3 text-center">{tr ? 'Trend (4–12 Hf)' : 'Trend'}</th>
               <th className="py-3 px-3 text-right font-mono-num">{tr ? 'Kondisyon' : 'Cond'}</th>
               <th className="py-3 px-3 text-right font-mono-num">{tr ? 'Keskinlik' : 'Sharp'}</th>
@@ -579,7 +585,7 @@ export const DevelopmentCenterScreen: React.FC<DevelopmentCenterScreenProps> = (
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
             {tr
-              ? `Akademi Direktörü Puanı: ${youthDirectorRating}/100 · Hardcore modda genç oyuncular maç süresi, yoğun idman ve kıdemli mentorlukla gelişir.`
+              ? `Altyapı Direktörü Puanı: ${youthDirectorRating}/100 · Zorlu modda genç oyuncular maç süresi, yoğun idman ve kıdemli mentorlukla gelişir.`
               : `Youth Director: ${youthDirectorRating}/100 · Pair veterans with U23 prospects.`}
           </p>
         </div>
@@ -601,7 +607,7 @@ export const DevelopmentCenterScreen: React.FC<DevelopmentCenterScreenProps> = (
           >
             {veterans.map((v) => (
               <option key={v.id} value={v.id}>
-                Mentor: {getPlayerDisplayName(v, licenseMode)} ({v.age}y · {v.ovr} OVR)
+                Mentor: {getPlayerDisplayName(v, licenseMode)} ({v.age}y · {v.ovr} {tr ? 'GÜÇ' : 'OVR'})
               </option>
             ))}
           </select>
@@ -668,7 +674,13 @@ export const DevelopmentCenterScreen: React.FC<DevelopmentCenterScreenProps> = (
               <th className="py-3 px-4">{tr ? 'Genç Oyuncu (U23)' : 'U23 Prospect'}</th>
               <th className="py-3 px-3">{tr ? 'Mevki' : 'Pos'}</th>
               <th className="py-3 px-3 text-right font-mono-num">{tr ? 'Yaş' : 'Age'}</th>
-              <th className="py-3 px-3 text-right font-mono-num">{tr ? 'GÜÇ / POT' : 'OVR / POT'}</th>
+              <th
+                className="py-3 px-3 text-right font-mono-num"
+                title={tr ? 'Güncel Güç / Potansiyel (Gelişim Tavanı)' : 'Current Rating / Potential Ceiling'}
+                aria-label={tr ? 'Güç ve Potansiyel' : 'Rating and Potential'}
+              >
+                {tr ? 'GÜÇ / POT' : 'OVR / POT'}
+              </th>
               <th className="py-3 px-4">{tr ? '+1 GÜÇ Gelişim Çubuğu' : '+1 OVR Progress'}</th>
             </tr>
           </thead>
@@ -818,7 +830,7 @@ const STAFF_ROLE_LABELS: Record<StaffRole, { tr: string; en: string; effectTr: s
   CHIEF_SCOUT: { tr: 'Baş Gözlemci', en: 'Chief Scout', effectTr: 'Gözlemci raporu isabet oranı' },
   HEAD_PHYSIO: { tr: 'Baş Fizyoterapist', en: 'Head Physio', effectTr: 'Rehabilitasyon hızı & kondisyon koruma' },
   DOCTOR: { tr: 'Kulüp Doktoru', en: 'Club Doctor', effectTr: 'Ağır sakatlık tedavisi & risk analizi' },
-  YOUTH_DIRECTOR: { tr: 'Altyapı Direktörü', en: 'Youth Director', effectTr: 'U23 genç oyuncu OVR gelişim hızı' },
+  YOUTH_DIRECTOR: { tr: 'Altyapı Direktörü', en: 'Youth Director', effectTr: 'U23 genç oyuncu GÜÇ gelişim hızı' },
 };
 
 interface StaffScreenProps {
@@ -902,7 +914,9 @@ export const StaffScreen: React.FC<StaffScreenProps> = ({
                 <div className="font-display font-bold text-lg text-white mt-0.5">
                   {getStaffDisplayName(st, licenseMode)}
                 </div>
-                <div className="text-xs text-slate-400">{st.nationality} · {st.age} {tr ? 'Yaş' : 'yrs'}</div>
+                <div className="text-xs text-slate-400">
+                  {formatNationalityLabel(st.nationality, undefined, tr)} · {st.age} {tr ? 'Yaş' : 'yrs'}
+                </div>
               </div>
               <div className="px-2.5 py-1 rounded-lg bg-[#080d11] border border-[#b7ff4a]/40 font-mono-num font-bold text-base text-[#b7ff4a]">
                 {st.rating}
@@ -915,10 +929,54 @@ export const StaffScreen: React.FC<StaffScreenProps> = ({
             </div>
           </div>
         ))}
+        {(() => {
+          const remainder = staff.length % 3;
+          if (remainder === 0) return null;
+          const fillerCount = 3 - remainder;
+          const vacantRoles = (['GK_COACH', 'DOCTOR'] as StaffRole[]).filter(
+            (r) => !staff.some((s) => s.role === r)
+          );
+          return Array.from({ length: fillerCount }).map((_, idx) => {
+            const targetRole = vacantRoles[idx] ?? 'GK_COACH';
+            const roleMeta = STAFF_ROLE_LABELS[targetRole];
+            const availableCount = roleCounts[targetRole] ?? 0;
+            return (
+              <button
+                key={`vacant_${idx}`}
+                type="button"
+                onClick={() => {
+                  setRoleFilter(targetRole);
+                  document.getElementById('zm-staff-market')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                className="rounded-xl bg-[#111b21]/60 border border-dashed border-[#00e5ff]/40 hover:border-[#b7ff4a] hover:bg-[#17242c]/60 p-5 flex flex-col justify-between text-left space-y-3 cursor-pointer transition-colors"
+              >
+                <div>
+                  <div className="text-[11px] font-bold text-[#00e5ff] uppercase">
+                    {tr ? 'Açık Kadro Pozisyonu' : 'Vacant Role'}
+                  </div>
+                  <div className="font-display font-bold text-lg text-white mt-0.5">
+                    {tr ? roleMeta.tr : roleMeta.en}
+                  </div>
+                  <div className="text-xs text-slate-400 mt-1">
+                    {tr
+                      ? 'Ekibinizi güçlendirmek için aday havuzundan uzman imzalayabilirsiniz.'
+                      : 'Sign a specialist from the staff market to strengthen your team.'}
+                  </div>
+                </div>
+                <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[11px]">
+                  <span className="text-slate-400">{roleMeta.effectTr}</span>
+                  <span className="font-bold text-[#b7ff4a] shrink-0">
+                    {tr ? `${availableCount} Aday →` : `${availableCount} Available →`}
+                  </span>
+                </div>
+              </button>
+            );
+          });
+        })()}
       </div>
 
       {/* Staff Search & Hiring Pool */}
-      <div className="rounded-xl bg-[#111b21] border border-white/10 p-5 space-y-4">
+      <div id="zm-staff-market" className="rounded-xl bg-[#111b21] border border-white/10 p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 font-display font-bold text-lg text-white">
             <Briefcase className="w-5 h-5 text-[#b7ff4a]" />
@@ -999,7 +1057,9 @@ export const StaffScreen: React.FC<StaffScreenProps> = ({
                       <div className="font-display font-bold text-base text-white">
                         {getStaffDisplayName(cand, licenseMode)}
                       </div>
-                      <div className="text-[11px] text-slate-400">{cand.nationality} · {cand.age} {tr ? 'Yaş' : 'yrs'}</div>
+                      <div className="text-[11px] text-slate-400">
+                        {formatNationalityLabel(cand.nationality, undefined, tr)} · {cand.age} {tr ? 'Yaş' : 'yrs'}
+                      </div>
                     </div>
                     <span className="font-mono-num font-bold text-sm px-2 py-0.5 rounded bg-[#111b21] text-[#b7ff4a]">
                       {cand.rating}

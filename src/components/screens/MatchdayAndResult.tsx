@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { soundEngine } from '../../engine/audio';
 import { realignSlotsToFormation } from '../../engine/bestTacticsOptimizer';
+import { formatRoleLabel } from '../../engine/displayFormat';
 import {
   evaluateTeamTalk,
   formatMoney,
@@ -1536,8 +1537,11 @@ export const MatchdayScreen: React.FC<MatchdayScreenProps> = ({
                                   </span>
                                 )}
                               </div>
-                              <div className="text-[11px] text-slate-400">
-                                {p.naturalRole} · OVR {p.ovr} / POT {p.potential}
+                              <div
+                                className="text-[11px] text-slate-400"
+                                title={tr ? 'Güncel Güç / Potansiyel (Gelişim Tavanı)' : 'Rating / Potential'}
+                              >
+                                {formatRoleLabel(p.naturalRole, tr)} · {tr ? 'GÜÇ' : 'OVR'} {p.ovr} / POT {p.potential}
                               </div>
                             </div>
                           </div>

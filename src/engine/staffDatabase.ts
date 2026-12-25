@@ -784,6 +784,22 @@ export function createExpandedStaffMarketPool(): StaffMember[] {
     ['Norbert Elgert', 'Niklas Elgert', 'YOUTH_DIRECTOR', 'GER', 69, 92, 'Alman Akademi Yıldız Fabrikası'],
     ['Hannes Wolf', 'Henrik Wolf', 'YOUTH_DIRECTOR', 'GER', 45, 85, 'U19 Teknik & Bireysel Gelişim'],
     ['Neil Bath', 'Nick Bath', 'YOUTH_DIRECTOR', 'ENG', 59, 88, 'Cobham / Championship Akademi İhracatı'],
+
+    // GOALKEEPER COACHES (6)
+    ['Cláudio Taffarel', 'Carlos Tavares', 'GK_COACH', 'BRA', 60, 91, 'Refleks, Çizgi Kurtarışı & Penaltı Analizi'],
+    ['Fadıl Koşutan', 'Ferit Koşutan', 'GK_COACH', 'TUR', 54, 83, 'Süper Lig Elit Kaleci Gelişimi'],
+    ['Toni Tapalović', 'Tomas Tapalović', 'GK_COACH', 'CRO', 46, 89, 'Ayakla Oyun Kurma & Modern Sweeper Kaleci'],
+    ['John Achterberg', 'Jan Achterberg', 'GK_COACH', 'NED', 55, 86, 'Premier Lig Refleks & Yan Top Hakimiyeti'],
+    ['Volkan Babacan', 'Vedat Babacan', 'GK_COACH', 'TUR', 38, 76, 'Anadolu Kulüpleri & Genç Kaleci Yetiştirme'],
+    ['Marco Savorani', 'Matteo Savorani', 'GK_COACH', 'ITA', 61, 88, 'İtalyan Pozisyon Alma & Kurtarış Disiplini'],
+
+    // CLUB DOCTORS (6)
+    ['Dr. Yener İnce', 'Dr. Yalçın İnce', 'DOCTOR', 'TUR', 51, 88, 'Ortopedik Cerrahi & Ön Çapraz Bağ Uzmanı'],
+    ['Dr. Ertuğrul Karanlık', 'Dr. Emre Karanlık', 'DOCTOR', 'TUR', 47, 84, 'Spor Hekimliği & Maç Yükü Risk Analizi'],
+    ['Dr. Ricard Pruna', 'Dr. Rafael Pruna', 'DOCTOR', 'ESP', 62, 93, 'Elit Kas Yaralanmaları & Rejeneratif Takip'],
+    ['Dr. Peter Ueblacker', 'Dr. Paul Ueblacker', 'DOCTOR', 'GER', 50, 90, 'Biyomekanik Yük & Tekrarlayan Sakatlık Önleme'],
+    ['Dr. Piero Volpi', 'Dr. Paolo Volpi', 'DOCTOR', 'ITA', 71, 87, 'Kardiyo Kontrol & Ağır Sakatlık Rehabilitasyonu'],
+    ['Dr. Kerem Şahin', 'Dr. Koray Şahin', 'DOCTOR', 'TUR', 42, 77, '1. Lig & 2. Lig Spor Hekimliği & Acil Müdahale'],
   ];
 
   return candidates.map(([name, fictionalName, role, nationality, age, rating, specialty], idx) => ({

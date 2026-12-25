@@ -2056,7 +2056,7 @@ export function generateInitialInbox(
     LIGUE_1: 'Ligue 1',
     EREDIVISIE: 'Eredivisie',
     LIGA_PORTUGAL: 'Liga Portugal',
-    BELGIAN_PRO_LEAGUE: 'Belgian Pro League',
+    BELGIAN_PRO_LEAGUE: 'Belçika Pro League',
     EFL_CHAMPIONSHIP: 'EFL Championship',
     MLS: 'Major League Soccer (MLS)',
     SAUDI_PRO_LEAGUE: 'Roshn Saudi Pro League',
