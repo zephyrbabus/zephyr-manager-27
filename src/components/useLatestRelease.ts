@@ -11,8 +11,19 @@ export type ReleaseState =
 
 let cache: Promise<ReleaseState> | null = null;
 
-/** Son sürümü GitHub'dan okur (oturum başına bir kez; hata olursa tekrar denenebilir). */
-export function fetchLatestRelease(): Promise<ReleaseState> {
+export interface FetchReleaseOptions {
+  /** True olduğunda oturum önbelleğini atlayıp yeniden sorgular. */
+  force?: boolean;
+}
+
+/** Son sürümü GitHub'dan okur (çevrimdışı/hata durumunda sessizce error döner). */
+export function fetchLatestRelease(options: FetchReleaseOptions = {}): Promise<ReleaseState> {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return Promise.resolve({ status: 'error' });
+  }
+  if (options.force) {
+    cache = null;
+  }
   if (!cache) {
     cache = (async (): Promise<ReleaseState> => {
       const ctrl = new AbortController();
@@ -32,7 +43,7 @@ export function fetchLatestRelease(): Promise<ReleaseState> {
         clearTimeout(timer);
       }
     })().then((s) => {
-      if (s.status === 'error') cache = null; // sonraki açılışta yeniden dene
+      if (s.status === 'error') cache = null; // sonraki denemede yeniden sorgula
       return s;
     });
   }

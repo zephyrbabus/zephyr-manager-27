@@ -4,7 +4,7 @@
  */
 export const DOWNLOAD_CONFIG = {
   /** GitHub deposu: sahip/depo */
-  githubRepo: 'ramazancetik58-design/zm27baba',
+  githubRepo: 'zephyrbabus/zephyr-manager-27',
   /** Release içindeki APK dosya adı (CI bu adla yükler). */
   apkName: 'zm27.apk',
   /** Sitenin adresi (paylaşım metni için). */

@@ -46,6 +46,7 @@ jobs:
           npx cap sync android
           sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/" android/app/build.gradle
           sed -i "s/versionName \".*\"/versionName \"27.${{ github.run_number }}\"/" android/app/build.gradle
+          grep -nE "versionCode|versionName" android/app/build.gradle
           echo "org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8" >> android/gradle.properties
 
       - name: Android Immersive Sticky Tam Ekran ve Çentik Desteği
@@ -293,26 +294,72 @@ jobs:
           pip install --quiet pillow
           python3 scripts/make-android-icons.py android/app/src/main/res
 
-      - name: APK derle
-        working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
-
-      - name: Sabit anahtarla imzala (secrets varsa)
+      - name: APK derle ve imzala (Release secret varsa imzalı, yoksa debug)
         env:
-          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
-          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          APK=android/app/build/outputs/apk/debug/app-debug.apk
-          if [ -n "$KEYSTORE_B64" ]; then
-            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/zm27.keystore"
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
+            KEYSTORE_FILE="$RUNNER_TEMP/zm27-release.jks"
+            trap 'rm -f "$KEYSTORE_FILE" android/app/zm27-release.jks' EXIT
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > "$KEYSTORE_FILE"
+            cp "$KEYSTORE_FILE" android/app/zm27-release.jks
+
+            python3 - <<'PY'
+          import re
+          path = 'android/app/build.gradle'
+          with open(path, 'r', encoding='utf-8') as f:
+              src = f.read()
+
+          if 'signingConfig signingConfigs.release' not in src:
+              release_cfg = """            if (System.getenv("ANDROID_KEYSTORE_PATH")) {
+                          signingConfig signingConfigs.release
+                      }
+          """
+              src, count = re.subn(r'(buildTypes\s*\{[\s\S]*?\brelease\s*\{\s*\n)', r'\1' + release_cfg, src, count=1)
+              if count != 1:
+                  raise SystemExit('HATA: buildTypes.release blogu build.gradle icinde bulunamadi!')
+
+          if not re.search(r'\bsigningConfigs\s*\{', src):
+              signing_block = """    signingConfigs {
+                  release {
+                      if (System.getenv("ANDROID_KEYSTORE_PATH")) {
+                          storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
+                          storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                          keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                          keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                      }
+                  }
+              }
+          """
+              src, count = re.subn(r'(^android\s*\{\s*\n)', r'\1' + signing_block, src, count=1, flags=re.M)
+              if count != 1:
+                  raise SystemExit('HATA: android { blogu build.gradle icinde bulunamadi!')
+
+          with open(path, 'w', encoding='utf-8') as f:
+              f.write(src)
+          print('Gradle release signingConfig eklendi.')
+          PY
+
+            export ANDROID_KEYSTORE_PATH="$PWD/android/app/zm27-release.jks"
+            (cd android && ./gradlew assembleRelease --no-daemon)
+            REL_APK=android/app/build/outputs/apk/release/app-release.apk
+            if [ ! -f "$REL_APK" ]; then
+              echo "::error::İmzalı release APK üretilemedi: $REL_APK"
+              exit 1
+            fi
+            cp "$REL_APK" zm27.apk
             BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
-            "$BT/apksigner" sign --ks "$RUNNER_TEMP/zm27.keystore" --ks-pass env:KEYSTORE_PASS --ks-key-alias "$KEY_ALIAS" "$APK"
-            echo "APK sabit anahtarla imzalandı."
+            "$BT/apksigner" verify --print-certs zm27.apk | head -n 5 || true
+            echo "İmzalı Release APK hazır: zm27.apk"
           else
-            echo "::warning::Sabit anahtar yok; APK her derlemede farklı debug anahtarıyla imzalı."
+            echo "::warning::Android imza secret'ları eksik; debug imzalı APK üretiliyor."
+            (cd android && ./gradlew assembleDebug --no-daemon)
+            cp android/app/build/outputs/apk/debug/app-debug.apk zm27.apk
+            echo "Debug APK hazır: zm27.apk"
           fi
-          cp "$APK" zm27.apk
 
       - uses: actions/upload-artifact@v4
         with:
@@ -320,7 +367,6 @@ jobs:
           path: zm27.apk
 
       - name: GitHub Release olarak yayınla
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v27.${{ github.run_number }}

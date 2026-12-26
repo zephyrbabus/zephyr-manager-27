@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Mail, MessageSquareWarning, RotateCcw, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { Capacitor } from '@capacitor/core';
+import { CheckCircle2, Mail, MessageSquareWarning, RefreshCw, RotateCcw, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { APP_VERSION } from '../../config/changelog';
 import { soundEngine } from '../../engine/audio';
 import { DEFAULT_APP_SETTINGS } from '../../engine/careerReset';
 import { getLeagueLabel } from '../../engine/database';
 import { validateLicenseCode } from '../../engine/hardcoreRules';
+import { isNewer } from '../../engine/releaseInfo';
 import { buildFeedbackMailtoHref, SUPPORT_EMAIL } from '../../engine/soulAndBalanceEngine';
 import {
   getConsentStatusLabel,
@@ -11,8 +14,11 @@ import {
   type LegalDocTab,
 } from '../../engine/legalConsent';
 import { AppSettings, CameraAngle, Club, GraphicsQuality, Language, LicenseMode } from '../../engine/types';
+import { getInstalledVersion } from '../../native/androidLifecycle';
 import { ClubCrest, ClubKitSvg } from '../BrandArt';
 import { SaveBackupPanel } from '../SaveBackupPanel';
+import { resolveSafeApkDownloadUrl, UpdateModal, type AvailableUpdate } from '../UpdateBanner';
+import { fetchLatestRelease } from '../useLatestRelease';
 
 interface LicenseScreenProps {
   sampleClubs: Club[];
@@ -207,6 +213,54 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   const tr = settings.language === 'tr';
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetNotice, setResetNotice] = useState<string | null>(null);
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [updateStatusMsg, setUpdateStatusMsg] = useState<string | null>(null);
+  const [availableUpdate, setAvailableUpdate] = useState<AvailableUpdate | null>(null);
+
+  const handleCheckUpdates = async () => {
+    if (checkingUpdate) return;
+    setCheckingUpdate(true);
+    setUpdateStatusMsg(null);
+    try {
+      if (!Capacitor.isNativePlatform()) {
+        setUpdateStatusMsg(
+          tr
+            ? 'Web sürümü her zaman en güncel sürümü çalıştırır.'
+            : 'The web version always runs the latest release.',
+        );
+        return;
+      }
+      const [installed, rel] = await Promise.all([
+        getInstalledVersion(),
+        fetchLatestRelease({ force: true }),
+      ]);
+      if (rel.status === 'ok' && isNewer(rel.info.version, installed)) {
+        setAvailableUpdate({
+          version: rel.info.version,
+          installedVersion: installed,
+          notes: rel.info.notes,
+          url: resolveSafeApkDownloadUrl(rel.info.apk?.url),
+        });
+        setUpdateStatusMsg(
+          tr ? `Yeni sürüm mevcut: v${rel.info.version}` : `New version available: v${rel.info.version}`,
+        );
+      } else if (rel.status === 'ok' || rel.status === 'none') {
+        setUpdateStatusMsg(tr ? 'Uygulamanız güncel.' : 'Your app is up to date.');
+      } else {
+        setUpdateStatusMsg(
+          tr
+            ? 'Güncelleme sunucusuna ulaşılamadı (çevrimdışı olabilirsiniz).'
+            : 'Could not reach update server (you may be offline).',
+        );
+      }
+    } catch {
+      setUpdateStatusMsg(
+        tr ? 'Güncelleme kontrolü yapılamadı.' : 'Could not check for updates.',
+      );
+    } finally {
+      setCheckingUpdate(false);
+    }
+  };
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
@@ -674,6 +728,48 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           </div>
         </div>
       )}
+
+      <div className="rounded-xl bg-[#111b21] border border-white/10 p-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <RefreshCw className={`w-5 h-5 text-[#b7ff4a] shrink-0 ${checkingUpdate ? 'animate-spin' : ''}`} />
+          <div className="min-w-0">
+            <h3 className="font-display font-bold text-base text-white">
+              {tr ? 'Uygulama Güncellemeleri' : 'App Updates'}
+            </h3>
+            <p className="text-xs text-slate-400">
+              {tr ? 'Mevcut Sürüm:' : 'Current Version:'}{' '}
+              <span className="font-mono-num text-[#b7ff4a] font-semibold">v{APP_VERSION}</span>
+            </p>
+            {updateStatusMsg && (
+              <p className="text-xs text-[#00e5ff] mt-1">{updateStatusMsg}</p>
+            )}
+          </div>
+        </div>
+        <button
+          type="button"
+          data-testid="settings-check-update-btn"
+          disabled={checkingUpdate}
+          onClick={() => void handleCheckUpdates()}
+          className="min-h-[44px] px-4 py-2.5 rounded-lg bg-[#080d11] border border-[#b7ff4a]/45 hover:border-[#b7ff4a] text-[#b7ff4a] font-display font-bold text-xs inline-flex items-center gap-2 cursor-pointer whitespace-nowrap disabled:opacity-60 transition-colors"
+        >
+          <RefreshCw className={`w-3.5 h-3.5 shrink-0 ${checkingUpdate ? 'animate-spin' : ''}`} />
+          <span>
+            {checkingUpdate
+              ? tr
+                ? 'Kontrol ediliyor...'
+                : 'Checking...'
+              : tr
+              ? 'Güncellemeleri Kontrol Et'
+              : 'Check for Updates'}
+          </span>
+        </button>
+      </div>
+
+      <UpdateModal
+        update={availableUpdate}
+        language={settings.language}
+        onLater={() => setAvailableUpdate(null)}
+      />
     </div>
   );
 };
