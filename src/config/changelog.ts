@@ -1,11 +1,33 @@
 import type { ChangelogEntry } from '../engine/whatsNew';
 
 /** Yeni sürüm çıkarken: APP_VERSION'ı artır ve yeni sürüm kaydını listenin başına ekle. */
-export const APP_VERSION = '27.40.4';
+export const APP_VERSION = '27.40.5';
 
 const t = (tr: string, en: string) => ({ tr, en });
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '27.40.5',
+    date: '26.12.2026',
+    title: t(
+      'QA Cila Düzeltmeleri: Türkçe Tutarlılık, Personel Filtreleri ve Bütçe Etiketleri',
+      'QA Polish: Turkish Consistency, Staff Filter Alignment & Budget Labels',
+    ),
+    items: [
+      t(
+        '[Türkçeleştirme] Genel Bakış ("Takımın Yıldızları"), Avrupa kupası ve Kadro antrenman odağı ekranlarında kalan "Hardcore" ifadeleri "Zorlu" olarak eşitlendi.',
+        '[Localization] Unified remaining user-facing Turkish "Hardcore" labels to "Zorlu" across Dashboard, European Cup, and Squad Training screens.',
+      ),
+      t(
+        '[Personel Filtreleri] Kulüp Çalışanları kategori filtre satırının iç boşluk ve aralıkları dengelenerek masaüstünde "Altyapı Direktörü (8)" dahil tüm butonların tek satıra sığması, mobilde ise düzenli sarılması sağlandı.',
+        '[Staff Filters] Tightened staff category filter padding and gaps so all buttons fit cleanly on a single desktop row while wrapping neatly on mobile.',
+      ),
+      t(
+        '[Bütçe Etiketi] Kulüp Çalışanları ve Transfer ekranlarındaki bütçe etiketi Finans ekranıyla uyumlu olacak şekilde "Kalan Bütçe (Yönetim Sınırı)" (dar ekranda kompakt "Kalan Bütçe" + tooltip) olarak güncellendi.',
+        '[Budget Label] Aligned Staff and Transfers budget labels with Finance ("Kalan Bütçe (Yönetim Sınırı)" with compact mobile label and tooltip).',
+      ),
+    ],
+  },
   {
     version: '27.40.4',
     date: '25.12.2026',

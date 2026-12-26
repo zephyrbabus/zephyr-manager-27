@@ -896,8 +896,19 @@ export const StaffScreen: React.FC<StaffScreenProps> = ({
               : 'Upgrade coaching, medical, fitness, scouting, and youth staff.'}
           </p>
         </div>
-        <div className="text-xs font-mono-num">
-          <span className="text-slate-400">{tr ? 'Transfer Bütçesi: ' : 'Budget: '}</span>
+        <div
+          className="text-xs font-mono-num shrink-0"
+          title={tr ? 'Kalan Bütçe (Yönetim Sınırı)' : 'Remaining Budget (Board Limit)'}
+        >
+          <span className="text-slate-400">
+            {tr ? (
+              <>
+                Kalan Bütçe<span className="hidden sm:inline"> (Yönetim Sınırı)</span>:{' '}
+              </>
+            ) : (
+              'Remaining Budget: '
+            )}
+          </span>
           <span className="text-[#b7ff4a] font-bold">{formatMoney(club.transferBudget)}</span>
         </div>
       </div>
@@ -1014,11 +1025,11 @@ export const StaffScreen: React.FC<StaffScreenProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 text-[11px]">
+        <div className="flex flex-wrap gap-1.5 lg:gap-1 2xl:gap-1.5 text-[11px] lg:text-[10px] 2xl:text-[11px]">
           <button
             type="button"
             onClick={() => setRoleFilter('ALL')}
-            className={`px-3 py-1.5 rounded-lg border cursor-pointer transition-colors ${
+            className={`px-2.5 py-1.5 lg:px-1.5 xl:px-2 2xl:px-2.5 rounded-lg border cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
               roleFilter === 'ALL'
                 ? 'bg-[#b7ff4a] text-[#080d11] border-[#b7ff4a] font-bold'
                 : 'bg-[#080d11] border-white/10 text-slate-300 hover:border-white/25'
@@ -1031,7 +1042,7 @@ export const StaffScreen: React.FC<StaffScreenProps> = ({
               key={r}
               type="button"
               onClick={() => setRoleFilter(r)}
-              className={`px-3 py-1.5 rounded-lg border cursor-pointer transition-colors ${
+              className={`px-2.5 py-1.5 lg:px-1.5 xl:px-2 2xl:px-2.5 rounded-lg border cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                 roleFilter === r
                   ? 'bg-[#00e5ff] text-[#080d11] border-[#00e5ff] font-bold'
                   : 'bg-[#080d11] border-white/10 text-slate-300 hover:border-white/25'

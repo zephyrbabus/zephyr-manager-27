@@ -319,7 +319,7 @@ export const EuropeCupsScreen: React.FC<EuropeCupsScreenProps> = ({
               </div>
               <div className="text-[11px] text-amber-300 mt-0.5">
                 {tr
-                  ? 'Hardcore Mod: Hafta içi Avrupa maçı ekstra seyahat kondisyon düşüşü uygular!'
+                  ? 'Zorlu Mod: Hafta içi Avrupa maçı ekstra seyahat kondisyon düşüşü uygular!'
                   : 'Hardcore Mode: Midweek European fixture drains extra travel stamina!'}
               </div>
             </div>

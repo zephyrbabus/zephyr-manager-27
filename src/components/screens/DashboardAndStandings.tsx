@@ -1044,7 +1044,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             </div>
           </div>
           <div className="mt-4 text-xs text-slate-400">
-            {tr ? 'Hardcore: Genç gelişimi yavaştır.' : 'Hardcore: Slow youth growth.'}
+            {tr ? 'Zorlu: Genç gelişimi yavaştır.' : 'Hardcore: Slow youth growth.'}
           </div>
         </div>
 

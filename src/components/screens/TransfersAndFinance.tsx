@@ -289,8 +289,16 @@ export const TransfersScreen: React.FC<TransfersScreenProps> = ({
               {formatMoney(Math.max(0, myClub.wageBudgetWeekly - currentWeeklyWages))}/hf
             </div>
           </div>
-          <div>
-            <div className="text-slate-400">{tr ? 'Transfer Bütçesi' : 'Transfer Budget'}</div>
+          <div title={tr ? 'Kalan Bütçe (Yönetim Sınırı)' : 'Remaining Budget (Board Limit)'}>
+            <div className="text-slate-400">
+              {tr ? (
+                <>
+                  Kalan Bütçe<span className="hidden sm:inline"> (Yönetim Sınırı)</span>
+                </>
+              ) : (
+                'Remaining Budget'
+              )}
+            </div>
             <div className="font-mono-num font-bold text-lg text-[#b7ff4a]">
               {formatMoney(myClub.transferBudget)}
             </div>

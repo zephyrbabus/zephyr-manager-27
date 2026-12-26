@@ -489,7 +489,7 @@ export const SquadScreen: React.FC<SquadScreenProps> = ({
                 <div className="pt-3.5 border-t border-white/10 space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="text-xs font-semibold text-slate-200">
-                      {tr ? 'Antrenman Odağı (Hardcore Yavaş Gelişim)' : 'Training Focus (Hardcore Slow Growth)'}
+                      {tr ? 'Antrenman Odağı (Zorlu Yavaş Gelişim)' : 'Training Focus (Hardcore Slow Growth)'}
                     </div>
                     {selectedPlayer.positionGroup === 'GK' && (
                       <span className="text-[11px] font-mono-num text-[#00e5ff]">
