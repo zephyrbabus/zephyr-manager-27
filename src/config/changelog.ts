@@ -1,11 +1,37 @@
 import type { ChangelogEntry } from '../engine/whatsNew';
 
 /** Yeni sürüm çıkarken: APP_VERSION'ı artır ve yeni sürüm kaydını listenin başına ekle. */
-export const APP_VERSION = '27.40.5';
+export const APP_VERSION = '27.40.6';
 
 const t = (tr: string, en: string) => ({ tr, en });
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '27.40.6',
+    date: '27.12.2026',
+    title: t(
+      'CC0 3D Animasyon Kütüphanesi (26 Klip), Gerçek Stadyum Sesleri ve PBR Çim Detayı',
+      'CC0 3D Animation Library (26 Clips), Real Stadium Audio & PBR Turf Detail',
+    ),
+    items: [
+      t(
+        '[3D Animasyon] Quaternius UAL (21 klip) ve Mesh2Motion (5 ek klip: zafer yumruğu, iki kol sevinç, alkış, sakat yürüyüş ve yorgun duruş) CC0 1.0 hareket kütüphaneleri eklendi ve player_rig / goalkeeper_rig iskeletine retarget edildi.',
+        '[3D Animation] Added Quaternius UAL (21 clips) and Mesh2Motion (5 extra clips: victory fist pump, two-arm cheer, clapping, injured walk, tired hunched) CC0 1.0 motion libraries, retargeted to player_rig / goalkeeper_rig.',
+      ),
+      t(
+        '[Gerçek Maç Sesleri] Freesound CC0 lisanslı 10 gerçek stadyum ve maç ses kaydı (tribün atmosferi, gol uğultusu, tezahürat, hayıflanma, direk/kaçan fırsat tepkisi, alkış, uzun/kısa düdük ve 2 şut/pas sesi) çevrimdışı Web Audio yedeğiyle entegre edildi.',
+        '[Real Match Audio] Integrated 10 Freesound CC0 stadium & match recordings (crowd ambience, goal roar, cheer, groan, ooh, applause, long/short whistle, and dual kick samples) with automatic Web Audio synth fallback.',
+      ),
+      t(
+        '[Görsel & Çim] ambientCG Grass005 CC0 PBR normal ve pürüzlülük (roughness) dokuları 3D maç sahasına mikro çim detayı olarak eklendi; stadyum yüklenişi engellenmeden paralel olarak uygulanıyor.',
+        '[Visuals & Turf] Layered ambientCG Grass005 CC0 PBR normal and roughness maps onto the 3D match pitch for blade-level micro-detail without blocking stadium mounting.',
+      ),
+      t(
+        '[Kararlılık & RNG] SplashAndMenu parçacık animasyonundaki 7 rastgele sayı çağrısı deterministik createRng() ile değiştirildi; tüm test paketi %100 yeşile döndü.',
+        '[Stability & RNG] Replaced all 7 unseeded random calls in SplashAndMenu particles with deterministic createRng(), bringing the full test suite to 100% passing.',
+      ),
+    ],
+  },
   {
     version: '27.40.5',
     date: '26.12.2026',

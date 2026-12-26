@@ -8,6 +8,10 @@ export type Slot =
 const ONE_SHOT = new Set([
   "pass", "shoot", "tackle", "header",
   "gk_dive_left", "gk_dive_right", "gk_catch_high", "gk_parry_low", "gk_throw", "gk_punt",
+  "cc0_slide_start", "cc0_slide_exit", "cc0_jump_start", "cc0_jump_land",
+  "cc0_throw", "cc0_hit_chest", "cc0_hit_knockback", "cc0_roll", "cc0_lay_to_idle",
+  "cc0_celebrate_yes", "cc0_fall",
+  "cc0_victory_fist_pump", "cc0_cheer_two_arms", "cc0_clapping",
 ]);
 
 export function createRig(gltf: GLTF) {

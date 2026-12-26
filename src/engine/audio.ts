@@ -20,6 +20,13 @@ class SoundEngine {
   private crowdSource: AudioBufferSourceNode | null = null;
   private crowdLfo: OscillatorNode | null = null;
 
+  // Real CC0 Freesound match recordings (loaded lazily, synth fallback on any error)
+  private cc0Buffers = new Map<string, AudioBuffer>();
+  private cc0LoadingStarted = false;
+  private cc0AmbienceBuffer: AudioBuffer | null = null;
+  private cc0AmbienceActive = false;
+  private kickToggle = 0;
+
   private ensureCtx(): AudioContext | null {
     if (this.muted || typeof window === 'undefined') return null;
     try {
@@ -32,9 +39,69 @@ class SoundEngine {
       if (this.ctx && this.ctx.state === 'suspended') {
         this.ctx.resume().catch(() => {});
       }
+      if (this.ctx && !this.cc0LoadingStarted) {
+        this.preloadCc0Audio(this.ctx);
+      }
       return this.ctx;
     } catch {
       return null;
+    }
+  }
+
+  private preloadCc0Audio(ctx: AudioContext) {
+    if (this.cc0LoadingStarted || typeof fetch !== 'function') return;
+    this.cc0LoadingStarted = true;
+    const files: Record<string, string> = {
+      ambience: '/assets/cc0/audio/ambience.mp3',
+      goal: '/assets/cc0/audio/goal.mp3',
+      cheer: '/assets/cc0/audio/cheer.mp3',
+      groan: '/assets/cc0/audio/groan.mp3',
+      ooh: '/assets/cc0/audio/ooh.mp3',
+      applause: '/assets/cc0/audio/applause.mp3',
+      whistleLong: '/assets/cc0/audio/whistle_long.mp3',
+      whistleShort: '/assets/cc0/audio/whistle_short.mp3',
+      kick1: '/assets/cc0/audio/kick1.mp3',
+      kick2: '/assets/cc0/audio/kick2.mp3',
+    };
+    Object.entries(files).forEach(([key, url]) => {
+      fetch(url)
+        .then((res) => (res.ok ? res.arrayBuffer() : null))
+        .then((buf) => (buf ? ctx.decodeAudioData(buf) : null))
+        .then((decoded) => {
+          if (!decoded) return;
+          this.cc0Buffers.set(key, decoded);
+          if (key === 'ambience') {
+            this.cc0AmbienceBuffer = decoded;
+            // Upgrade live synth crowd bed seamlessly to real stadium recording
+            if (this.crowdSource && !this.cc0AmbienceActive && !this.muted) {
+              this.stopCrowdAmbience();
+              this.startCrowdAmbience();
+            }
+          }
+        })
+        .catch(() => {
+          // Offline / decode fallback: keep procedural Web Audio synthesizer active
+        });
+    });
+  }
+
+  private playSample(key: string, gainScale: number, playbackRate = 1): boolean {
+    if (this.muted || this.sfxVolume <= 0.01) return false;
+    const buffer = this.cc0Buffers.get(key);
+    const ctx = this.ctx;
+    if (!buffer || !ctx || ctx.state !== 'running') return false;
+    try {
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.playbackRate.setValueAtTime(playbackRate, ctx.currentTime);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(Math.max(0.001, gainScale * this.sfxVolume), ctx.currentTime);
+      src.connect(gain);
+      gain.connect(ctx.destination);
+      src.start();
+      return true;
+    } catch {
+      return false;
     }
   }
 
@@ -54,7 +121,8 @@ class SoundEngine {
     this.musicVolume = Math.max(0, Math.min(1, musicVolume));
     this.sfxVolume = Math.max(0, Math.min(1, sfxVolume));
     if (this.crowdGain && this.ctx) {
-      this.crowdGain.gain.setTargetAtTime(0.055 * this.sfxVolume, this.ctx.currentTime, 0.1);
+      const base = this.cc0AmbienceActive ? 0.22 : 0.055;
+      this.crowdGain.gain.setTargetAtTime(base * this.sfxVolume, this.ctx.currentTime, 0.1);
     }
   }
 
@@ -157,6 +225,33 @@ class SoundEngine {
     const ctx = this.ensureCtx();
     if (!ctx) return;
 
+    if (this.cc0AmbienceBuffer) {
+      const src = ctx.createBufferSource();
+      src.buffer = this.cc0AmbienceBuffer;
+      src.loop = true;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 1800;
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.22 * this.sfxVolume, ctx.currentTime + 0.7);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start();
+
+      this.crowdSource = src;
+      this.crowdFilter = filter;
+      this.crowdGain = gain;
+      this.crowdLfo = null;
+      this.cc0AmbienceActive = true;
+      return;
+    }
+
+    this.cc0AmbienceActive = false;
     const len = ctx.sampleRate * 2;
     const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
     const data = buffer.getChannelData(0);
@@ -208,19 +303,25 @@ class SoundEngine {
     if (!ctx || !this.crowdGain || !this.crowdFilter || this.muted) return;
     const now = ctx.currentTime;
     const sv = this.sfxVolume;
-    const peakGain = (intensity === 'GOAL' ? 0.16 : 0.1) * sv;
-    const peakFreq = intensity === 'GOAL' ? 880 : 650;
+    const peakGain = (this.cc0AmbienceActive
+      ? (intensity === 'GOAL' ? 0.38 : 0.29)
+      : (intensity === 'GOAL' ? 0.16 : 0.1)) * sv;
+    const peakFreq = this.cc0AmbienceActive
+      ? (intensity === 'GOAL' ? 4200 : 2800)
+      : (intensity === 'GOAL' ? 880 : 650);
+    const baseGain = (this.cc0AmbienceActive ? 0.22 : 0.055) * sv;
+    const baseFreq = this.cc0AmbienceActive ? 1800 : 460;
     const hold = intensity === 'GOAL' ? 1.4 : 0.55;
 
     this.crowdGain.gain.cancelScheduledValues(now);
     this.crowdGain.gain.setValueAtTime(this.crowdGain.gain.value, now);
     this.crowdGain.gain.linearRampToValueAtTime(Math.max(0.001, peakGain), now + 0.12);
-    this.crowdGain.gain.exponentialRampToValueAtTime(Math.max(0.001, 0.055 * sv), now + hold);
+    this.crowdGain.gain.exponentialRampToValueAtTime(Math.max(0.001, baseGain), now + hold);
 
     this.crowdFilter.frequency.cancelScheduledValues(now);
     this.crowdFilter.frequency.setValueAtTime(this.crowdFilter.frequency.value, now);
     this.crowdFilter.frequency.linearRampToValueAtTime(peakFreq, now + 0.15);
-    this.crowdFilter.frequency.linearRampToValueAtTime(460, now + hold);
+    this.crowdFilter.frequency.linearRampToValueAtTime(baseFreq, now + hold);
   }
 
   public stopCrowdAmbience() {
@@ -238,6 +339,7 @@ class SoundEngine {
     this.crowdFilter = null;
     this.crowdGain = null;
     this.crowdLfo = null;
+    this.cc0AmbienceActive = false;
   }
 
   public playClick() {
@@ -265,6 +367,9 @@ class SoundEngine {
     if (this.sfxVolume <= 0.01) return;
     const ctx = this.ensureCtx();
     if (!ctx) return;
+    const key = this.kickToggle++ % 2 === 0 ? 'kick1' : 'kick2';
+    const rate = 0.92 + audioRand() * 0.16;
+    if (this.playSample(key, Math.min(0.65, 0.34 * power), rate)) return;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'sine';
@@ -333,6 +438,9 @@ class SoundEngine {
     if (this.sfxVolume <= 0.01) return;
     const ctx = this.ensureCtx();
     if (!ctx) return;
+    if (this.playSample(long ? 'whistleLong' : 'whistleShort', long ? 0.34 : 0.28, 0.98 + audioRand() * 0.04)) {
+      return;
+    }
     const dur = long ? 0.45 : 0.18;
     const osc = ctx.createOscillator();
     const lfo = ctx.createOscillator();
@@ -381,6 +489,7 @@ class SoundEngine {
     if (this.sfxVolume <= 0.01) return;
     this.playNetRip();
     this.boostCrowdAmbience('GOAL');
+    if (this.playSample('goal', 0.45, 0.98 + audioRand() * 0.05)) return;
     const ctx = this.ensureCtx();
     if (!ctx) return;
     const dur = 0.95;
@@ -429,6 +538,30 @@ class SoundEngine {
     } catch {
       // Ignore blocked AudioContext
     }
+  }
+
+  public playCheer() {
+    if (this.sfxVolume <= 0.01) return;
+    this.ensureCtx();
+    this.playSample('cheer', 0.32, 0.97 + audioRand() * 0.06);
+  }
+
+  public playOoh() {
+    if (this.sfxVolume <= 0.01) return;
+    this.ensureCtx();
+    this.playSample('ooh', 0.34, 0.97 + audioRand() * 0.06);
+  }
+
+  public playGroan() {
+    if (this.sfxVolume <= 0.01) return;
+    this.ensureCtx();
+    this.playSample('groan', 0.32, 0.97 + audioRand() * 0.05);
+  }
+
+  public playApplause() {
+    if (this.sfxVolume <= 0.01) return;
+    this.ensureCtx();
+    this.playSample('applause', 0.3, 0.98 + audioRand() * 0.04);
   }
 
   public playSuccess() {

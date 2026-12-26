@@ -6,7 +6,7 @@ okur (sürüm no, boyut, notlar, SHA-256) ve **APK'yı İndir** düğmesini gös
 Paylaşılacak doğrudan bağlantı: **https://zephyrmanager27.ai.studio/#indir** (pencere kendiliğinden açılır).
 
 ## Telefondan elle yayınlama (en kolay)
-1. GitHub'da `ramazancetik58-design/zm27baba` → **Releases** → **Draft a new release**.
+1. GitHub'da `zephyrbabus/zephyr-manager-27` → **Releases** → **Draft a new release**.
 2. **Choose a tag** kutusuna `v27.1` yaz → **Create new tag**.
 3. Başlık: `Zephyr Manager 27 — v27.1`. Açıklamaya 2-3 satır yenilik yaz (sitede gösterilir).
 4. Dosya ekle: APK'yı **`zm27.apk`** adıyla yükle.

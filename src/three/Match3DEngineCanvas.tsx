@@ -79,6 +79,13 @@ import {
   type RigInstance,
 } from './glbMatchAssets';
 import {
+  loadAndRetargetCc0Animations,
+  loadCc0TurfTextures,
+  mergeUniqueAnimationClips,
+  pickPreferredClip,
+  type Cc0TurfTextures,
+} from './cc0AnimAssets';
+import {
   afterDraw,
   applyStudioEnvironment,
   createFootballTextures,
@@ -979,14 +986,38 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
     } = { x: -12.5, z: -3.8, stride: 0, animT: 0, groundY: 0, pose: clonePose(REST), parts: refParts };
 
     // 7. Load 5 Modular GLB Assets (player_rig, goalkeeper_rig, stadium_modular, goal_net, pitch_props)
-    //    via GLTFLoader + SkeletonUtils (src/rig.ts), keeping procedural fallback on any missing asset.
+    //    plus CC0 Quaternius animation library (21 clips) & ambientCG Grass005 PBR turf maps.
     let disposed = false;
     let glbStadium: BuiltGlbStadium | null = null;
     let glbGoals: BuiltGlbGoals | null = null;
     let glbProps: BuiltGlbProps | null = null;
+    let cc0Turf: Cc0TurfTextures | null = null;
     let managerRig: RigInstance | null = null;
     let managerRigClips: Set<string> | null = null;
     const subRigs: Array<{ rig: RigInstance; clips: Set<string> }> = [];
+
+    // 7.0 Upgrade pitch PBR micro-detail with CC0 ambientCG Grass005 normal & roughness maps
+    if (renderer && !isSoftwareGl) {
+      loadCc0TurfTextures(maxAniso)
+        .then((turf) => {
+          if (disposed) {
+            turf.dispose();
+            return;
+          }
+          cc0Turf = turf;
+          if (turf.normalMap) {
+            pitchMat.normalMap = turf.normalMap;
+            pitchMat.normalScale.set(0.32, 0.32);
+          }
+          if (turf.roughnessMap) {
+            pitchMat.roughnessMap = turf.roughnessMap;
+          }
+          pitchMat.needsUpdate = true;
+        })
+        .catch(() => {
+          // Keep procedural turf textures on load failure
+        });
+    }
     const compAccentHex =
       competitionId === 'UCL'
         ? '#60a5fa'
@@ -1055,7 +1086,7 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
       applyCustomPlayerGlb(gltfModelUrl);
     }
 
-    loadMatchGlbBundle().then((bundle) => {
+    loadMatchGlbBundle().then(async (bundle) => {
       if (disposed) return;
 
       // 7a. Modular Night Stadium (stadium_modular.glb)
@@ -1088,6 +1119,22 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
       }
 
       if (gltfModelUrl) return;
+
+      // 7c.5 Retarget 21 Quaternius CC0 motion clips onto player_rig / goalkeeper_rig (safe fallback if offline)
+      if (bundle.player) {
+        try {
+          const cc0Res = await loadAndRetargetCc0Animations(bundle.player);
+          if (!disposed && cc0Res.clips.length > 0) {
+            bundle.player.animations = mergeUniqueAnimationClips(bundle.player.animations, cc0Res.clips);
+            if (bundle.goalkeeper) {
+              bundle.goalkeeper.animations = mergeUniqueAnimationClips(bundle.goalkeeper.animations, cc0Res.clips);
+            }
+          }
+        } catch {
+          // Keep native player_rig.glb / goalkeeper_rig.glb animations if CC0 pack unavailable
+        }
+      }
+      if (disposed) return;
 
       // 7d. Rigged Players & Goalkeepers (player_rig.glb + goalkeeper_rig.glb via src/rig.ts)
       const playerClips = bundle.player ? getGltfClipSet(bundle.player) : null;
@@ -1125,7 +1172,12 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
         rig.root.scale.set(buildScaleX, 1.0, buildScaleX);
         enableRigShadows(rig.root);
 
-        safePlayRigAction(rig, clips, isGK ? 'gk_ready' : 'idle', 0);
+        safePlayRigAction(
+          rig,
+          clips,
+          isGK ? 'gk_ready' : pickPreferredClip(clips, 'cc0_idle', 'idle'),
+          0,
+        );
         rig.update(0);
 
         act.bodyGroup.visible = false;
@@ -1146,7 +1198,7 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
           boots: '#090d14',
         });
         enableRigShadows(refRig.root);
-        safePlayRigAction(refRig, playerClips, 'idle', 0);
+        safePlayRigAction(refRig, playerClips, pickPreferredClip(playerClips, 'cc0_idle', 'idle'), 0);
         refRig.update(0);
         refState.parts.bodyGroup.visible = false;
         refGroup.add(refRig.root);
@@ -1164,7 +1216,7 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
           boots: '#111827',
         });
         enableRigShadows(managerRig.root);
-        safePlayRigAction(managerRig, playerClips, 'idle', 0);
+        safePlayRigAction(managerRig, playerClips, pickPreferredClip(playerClips, 'cc0_fold_arms', 'idle'), 0);
         managerRig.update(0);
         managerHuman.bodyGroup.visible = false;
         managerGroup.add(managerRig.root);
@@ -1180,7 +1232,7 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
             boots: '#00e5ff',
           });
           enableRigShadows(sRig.root);
-          safePlayRigAction(sRig, playerClips, 'jog', 0);
+          safePlayRigAction(sRig, playerClips, pickPreferredClip(playerClips, 'cc0_jog', 'jog'), 0);
           sRig.update(0);
           ws.parts.bodyGroup.visible = false;
           ws.group.add(sRig.root);
@@ -2180,6 +2232,7 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
               resetCarrierLock();
             } else if (shot.outcome === 'WOODWORK') {
               soundEngine.playPostHit();
+              soundEngine.playOoh();
               bannerText = `DİREKTEN DÖNDÜ! (${shot.scorerName})`;
               bannerTimer = 1.7;
               trauma = 0.24;
@@ -2203,6 +2256,7 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
               resetCarrierLock();
             } else {
               soundEngine.playKick(1.0);
+              if (!shot.isLongRange) soundEngine.playApplause();
               bannerText = shot.isLongRange
                 ? `KALECİ RAHAT KONTROL ETTİ! (${actors[shot.gkIdx]?.name ?? 'Kaleci'})`
                 : `HARİKA KURTARIŞ! (${actors[shot.gkIdx]?.name ?? 'Kaleci'})`;
@@ -2639,7 +2693,11 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
             refState.groundY += (groundOffset(refState.pose, rTarget.ground) - refState.groundY) * (1 - Math.exp(-25 * dt));
             applyPoseToRig(refState.parts, refState.pose, refState.groundY);
             if (refState.rig && refState.rigClips) {
-              const rClip = moving ? (rSpeed > 3.6 ? 'jog' : 'walk') : 'idle';
+              const rClip = moving
+                ? (rSpeed > 3.6
+                    ? pickPreferredClip(refState.rigClips, 'cc0_jog', 'jog')
+                    : pickPreferredClip(refState.rigClips, 'cc0_walk', 'walk'))
+                : pickPreferredClip(refState.rigClips, 'cc0_idle', 'idle');
               safePlayRigAction(refState.rig, refState.rigClips, rClip, 0.18);
               refState.rig.update(Math.min(0.05, dt));
             }
@@ -2880,23 +2938,36 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
                   safePlayRigAction(a.rig, a.rigClips, 'gk_ready', 0.2);
                 }
               } else if (a.celebrateTimer > 0) {
-                safePlayRigAction(a.rig, a.rigClips, 'celebrate', 0.15);
+                const celebPool = [
+                  'cc0_victory_fist_pump',
+                  'cc0_cheer_two_arms',
+                  'cc0_celebrate_dance',
+                  'cc0_clapping',
+                ];
+                const celebClip = a.celebrateStyle === 'KNEE_SLIDE'
+                  ? pickPreferredClip(a.rigClips, 'cc0_slide', 'celebrate')
+                  : pickPreferredClip(a.rigClips, celebPool[a.slotIndex % celebPool.length], 'celebrate');
+                safePlayRigAction(a.rig, a.rigClips, celebClip, 0.15);
               } else if (a.tackleTimer > 0) {
-                safePlayRigAction(a.rig, a.rigClips, 'tackle', 0.1);
+                safePlayRigAction(a.rig, a.rigClips, pickPreferredClip(a.rigClips, 'cc0_slide', 'tackle'), 0.1);
               } else if (a.headerTimer > 0) {
                 safePlayRigAction(a.rig, a.rigClips, 'header', 0.1);
               } else if (a.kickTimer > 0) {
                 safePlayRigAction(a.rig, a.rigClips, a.lastKickKind === 'PASS' ? 'pass' : 'shoot', 0.1);
               } else if (isActivelyDribbling && actorSpeed > 1.0) {
                 safePlayRigAction(a.rig, a.rigClips, 'dribble', 0.15);
+              } else if (a.injured && actorSpeed > 0.3) {
+                safePlayRigAction(a.rig, a.rigClips, pickPreferredClip(a.rigClips, 'cc0_walk_injured', 'walk'), 0.2);
               } else if (actorSpeed > 6.2) {
-                safePlayRigAction(a.rig, a.rigClips, 'sprint', 0.18);
+                safePlayRigAction(a.rig, a.rigClips, pickPreferredClip(a.rigClips, 'cc0_sprint', 'sprint'), 0.18);
               } else if (actorSpeed > 2.4) {
-                safePlayRigAction(a.rig, a.rigClips, 'jog', 0.18);
+                safePlayRigAction(a.rig, a.rigClips, pickPreferredClip(a.rigClips, 'cc0_jog', 'jog'), 0.18);
               } else if (actorSpeed > 0.45) {
-                safePlayRigAction(a.rig, a.rigClips, 'walk', 0.18);
+                safePlayRigAction(a.rig, a.rigClips, pickPreferredClip(a.rigClips, 'cc0_walk', 'walk'), 0.18);
+              } else if (a.condition < 42) {
+                safePlayRigAction(a.rig, a.rigClips, pickPreferredClip(a.rigClips, 'cc0_tired_hunched', 'idle'), 0.25);
               } else {
-                safePlayRigAction(a.rig, a.rigClips, 'idle', 0.2);
+                safePlayRigAction(a.rig, a.rigClips, pickPreferredClip(a.rigClips, 'cc0_idle', 'idle'), 0.2);
               }
               a.rig.update(Math.min(0.05, dt));
             }
@@ -2933,6 +3004,7 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
           finished = true;
           bannerText = 'MAÇ SONA ERDİ';
           soundEngine.playWhistle(true);
+          soundEngine.playCheer();
           emitSnapshot('FULL_TIME');
         }
       }
@@ -2984,7 +3056,7 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
       managerGroup.position.z = -9.5 + Math.sin(tAnim * 0.9) * 1.6;
       managerHuman.armRPivot.rotation.x = -0.45 - Math.abs(Math.sin(tAnim * 2.4)) * 0.7;
       if (managerRig && managerRigClips) {
-        safePlayRigAction(managerRig, managerRigClips, 'walk', 0.25);
+        safePlayRigAction(managerRig, managerRigClips, pickPreferredClip(managerRigClips, 'cc0_walk', 'walk'), 0.25);
         managerRig.update(Math.min(0.05, dt));
       }
 
@@ -3119,6 +3191,7 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
       glbStadium?.dispose();
       glbGoals?.dispose();
       glbProps?.dispose();
+      cc0Turf?.dispose();
       actors.forEach((a) => a.rig?.dispose());
       refState.rig?.dispose();
       managerRig?.dispose();

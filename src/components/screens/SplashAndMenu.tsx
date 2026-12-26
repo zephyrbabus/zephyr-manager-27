@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { APP_VERSION } from '../../config/changelog';
 import { soundEngine } from '../../engine/audio';
+import { createRng } from '../../engine/rng';
 import type { LegalDocTab } from '../../engine/legalConsent';
 import { Language, LicenseMode, ManagerProfile } from '../../engine/types';
 import { FootballHeroCanvas } from '../../three/FootballHeroCanvas';
@@ -31,55 +32,87 @@ import { Stadium2DBackdrop } from '../Stadium2DBackdrop';
 import { ThreeErrorBoundary } from '../ThreeErrorBoundary';
 import { UpdateBanner } from '../UpdateBanner';
 import { WhatsNewModal } from '../WhatsNewModal';
-import { frameAt, introSteps, type IntroFrame } from '../introTimeline';
+
+export const INTRO_SESSION_KEY = 'zm27_intro_seen';
+
+const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+const easeInCubic = (t: number) => t * t * t;
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+
+interface IntroParticle {
+  x: number;
+  y: number;
+  r: number;
+  vy: number;
+  vx: number;
+  alpha: number;
+  hue: string;
+}
 
 /**
- * Açılış: Zephyr Studio logosu → Zephyr Manager logosu, yumuşak belirip kaybolur.
- * Dokunma / tıklama veya klavyeden herhangi bir tuşla beklemeden anında geçilir.
+ * Sinematik açılış (intro / splash) ekranı (~3,2 sn, 60 fps).
+ * - Projede gerçek video olarak `/intro.mp4` varsa tam ekran (muted/autoPlay/playsInline) oynatır.
+ * - Yoksa veya yüklenemezse koyu lacivert gece stadyumu + ışık huzmesi + parçacıklar +
+ *   "ZEPHYR STUDIO" (turkuaz ışık süpürmesi) → "ZEPHYR MANAGER 27" + sürüm/yükleme çizgisi sekansını oynatır.
+ * - Oturumda yalnızca ilk açılışta (sessionStorage) oynar; "Atla", dokunma/tıklama veya Enter/Space ile geçilir.
  */
 export const SplashScreen: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   const reduced = useMemo(
     () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
     []
   );
-  const steps = useMemo(() => introSteps(reduced), [reduced]);
-  const [frame, setFrame] = useState<IntroFrame>(() => frameAt(0, steps, reduced));
-  const [showHint, setShowHint] = useState(true);
+  const [videoReady, setVideoReady] = useState<'checking' | 'video' | 'fallback'>('checking');
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const studioRef = useRef<HTMLDivElement | null>(null);
+  const gameRef = useRef<HTMLDivElement | null>(null);
+  const barFillRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const doneRef = useRef(false);
+
   const finish = useCallback(() => {
     if (doneRef.current) return;
     doneRef.current = true;
+    try {
+      sessionStorage.setItem(INTRO_SESSION_KEY, '1');
+    } catch {
+      /* sessionStorage kapalıysa sessiz geç */
+    }
     onDone();
   }, [onDone]);
 
+  // İsteğe bağlı public/intro.mp4 kontrolü (SPA HTML fallback'ını elemek için MIME kontrolü)
   useEffect(() => {
-    let raf = 0;
-    let cancelled = false;
-    let start = 0;
-    // Görselleri önceden yükle (en fazla 1,5 sn bekle)
-    const loads = steps.map(
-      (st) =>
-        new Promise<void>((res) => {
-          const img = new Image();
-          img.onload = img.onerror = () => res();
-          img.src = st.src;
-        })
-    );
-    const timeout = new Promise<void>((res) => window.setTimeout(res, 1500));
-    void Promise.race([Promise.all(loads).then(() => undefined), timeout]).then(() => {
-      if (cancelled || doneRef.current) return;
-      start = performance.now();
-      const tick = () => {
-        if (cancelled || doneRef.current) return;
-        const now = performance.now();
-        const latest = frameAt(now - start, steps, reduced);
-        setFrame(latest);
-        if (latest.done) return finish();
-        raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-    });
-    const hint = window.setTimeout(() => setShowHint(true), 200);
+    let active = true;
+    const ctrl = new AbortController();
+    const timer = window.setTimeout(() => ctrl.abort(), 450);
+
+    fetch('/intro.mp4', { method: 'HEAD', signal: ctrl.signal })
+      .then((res) => {
+        if (!active) return;
+        const ct = (res.headers.get('content-type') ?? '').toLowerCase();
+        if (res.ok && ct.includes('video/')) {
+          setVideoReady('video');
+        } else {
+          setVideoReady('fallback');
+        }
+      })
+      .catch(() => {
+        if (active) setVideoReady('fallback');
+      })
+      .finally(() => {
+        clearTimeout(timer);
+      });
+
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      ctrl.abort();
+    };
+  }, []);
+
+  // Klavye kısayolları (Enter / Space / Escape / tuş basımı ile anında geç)
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === 'Shift' || e.key === 'Control' || e.key === 'Alt' || e.key === 'Meta') return;
@@ -87,62 +120,395 @@ export const SplashScreen: React.FC<{ onDone: () => void }> = ({ onDone }) => {
       finish();
     };
     window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [finish]);
+
+  // Video modu: sessiz başlatma koruması + en fazla 12 sn emniyet zaman aşımı
+  useEffect(() => {
+    if (videoReady !== 'video') return;
+    const vid = videoRef.current;
+    if (vid) {
+      vid.muted = true;
+      void vid.play().catch(() => {
+        if (!doneRef.current) setVideoReady('fallback');
+      });
+    }
+    const safety = window.setTimeout(finish, 12000);
+    return () => clearTimeout(safety);
+  }, [videoReady, finish]);
+
+  // HTML/CSS/Canvas animasyonlu logo açılışı (0.0–1.3s Studio, 1.3–2.8s Manager 27, 2.8–3.2s fade-out)
+  useEffect(() => {
+    if (videoReady === 'video') return;
+
+    let raf = 0;
+    let particleRaf = 0;
+    let cancelled = false;
+    const totalMs = reduced ? 950 : 3200;
+
+    // Hafif canvas parçacıkları (reduced-motion kapalıyken)
+    const canvas = canvasRef.current;
+    const ctx = !reduced && canvas ? canvas.getContext('2d') : null;
+    let particles: IntroParticle[] = [];
+    const resizeCanvas = () => {
+      if (!canvas || !ctx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      canvas.width = Math.max(1, Math.floor(w * dpr));
+      canvas.height = Math.max(1, Math.floor(h * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    if (canvas && ctx) {
+      resizeCanvas();
+      const rng = createRng('zm27-intro-particles');
+      const palette = ['0, 229, 255', '183, 255, 74', '245, 184, 46', '226, 232, 240'];
+      const count = window.innerWidth < 640 ? 28 : 44;
+      particles = Array.from({ length: count }, (_, i) => ({
+        x: rng() * window.innerWidth,
+        y: rng() * window.innerHeight,
+        r: 0.9 + rng() * 1.9,
+        vy: -(0.18 + rng() * 0.42),
+        vx: (rng() - 0.5) * 0.22,
+        alpha: 0.16 + rng() * 0.45,
+        hue: palette[i % palette.length],
+      }));
+      window.addEventListener('resize', resizeCanvas);
+    }
+
+    // Görselleri önceden yükle (en fazla 350ms bekle ki ilk kare boş kalmasın)
+    const preload = (src: string) =>
+      new Promise<void>((resolve) => {
+        const img = new Image();
+        img.onload = img.onerror = () => resolve();
+        img.src = src;
+      });
+    const gate = Promise.race([
+      Promise.all([preload('/brand/zephyr-studio.jpg'), preload('/brand/zephyr-manager.jpg')]).then(() => undefined),
+      new Promise<void>((resolve) => window.setTimeout(resolve, 350)),
+    ]);
+
+    void gate.then(() => {
+      if (cancelled || doneRef.current) return;
+      const start = performance.now();
+      const respawnRng = createRng('zm27-intro-respawn');
+
+      const drawParticles = () => {
+        if (cancelled || doneRef.current || !ctx || !canvas) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -8) {
+            p.y = h + 8;
+            p.x = respawnRng() * w;
+          }
+          if (p.x < -8) p.x = w + 8;
+          else if (p.x > w + 8) p.x = -8;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.hue}, ${p.alpha})`;
+          ctx.fill();
+        }
+        particleRaf = requestAnimationFrame(drawParticles);
+      };
+
+      const tick = (now: number) => {
+        if (cancelled || doneRef.current) return;
+        const t = now - start;
+
+        if (rootRef.current && studioRef.current && gameRef.current && barFillRef.current) {
+          if (reduced) {
+            // Sade ve kısa fade sekansı
+            const p = clamp01(t / totalMs);
+            const sOp = t < 380 ? (t < 120 ? easeOutCubic(t / 120) : 1 - easeInCubic((t - 120) / 260)) : 0;
+            const gOp = t >= 340 && t < 780 ? (t < 500 ? easeOutCubic((t - 340) / 160) : 1) : t >= 780 ? 1 - easeInCubic((t - 780) / 170) : 0;
+            studioRef.current.style.opacity = String(clamp01(sOp));
+            studioRef.current.style.transform = 'scale(1)';
+            gameRef.current.style.opacity = String(clamp01(gOp));
+            gameRef.current.style.transform = 'scale(1)';
+            rootRef.current.style.opacity = String(t >= 780 ? 1 - easeInCubic((t - 780) / 170) : 1);
+            barFillRef.current.style.transform = `scaleX(${p})`;
+          } else {
+            // 0.0–1.3s: ZEPHYR STUDIO (scale-in + shine sweep + yumuşak çıkış)
+            let sOp = 0;
+            let sScale = 0.9;
+            if (t < 1300) {
+              if (t < 380) {
+                const k = easeOutCubic(t / 380);
+                sOp = k;
+                sScale = 0.88 + 0.12 * k;
+              } else if (t < 980) {
+                sOp = 1;
+                sScale = 1 + 0.03 * ((t - 380) / 600);
+              } else {
+                const k = easeInCubic((t - 980) / 320);
+                sOp = 1 - k;
+                sScale = 1.03 + 0.03 * k;
+              }
+            }
+            studioRef.current.style.opacity = String(clamp01(sOp));
+            studioRef.current.style.transform = `scale(${sScale.toFixed(4)})`;
+
+            // 1.3–2.8s: ZEPHYR MANAGER 27 (net vurgu + yükleme çubuğu)
+            let gOp = 0;
+            let gScale = 0.92;
+            if (t >= 1220) {
+              const local = t - 1220;
+              if (local < 360) {
+                const k = easeOutCubic(local / 360);
+                gOp = k;
+                gScale = 0.9 + 0.1 * k;
+              } else if (local < 1580) {
+                gOp = 1;
+                gScale = 1 + 0.025 * ((local - 360) / 1220);
+              } else {
+                gOp = 1;
+                gScale = 1.025;
+              }
+            }
+            gameRef.current.style.opacity = String(clamp01(gOp));
+            gameRef.current.style.transform = `scale(${gScale.toFixed(4)})`;
+
+            // Yükleme çizgisi (1.3s -> 2.8s dolum)
+            const barProgress = t < 1260 ? (t / 1260) * 0.22 : 0.22 + clamp01((t - 1260) / 1540) * 0.78;
+            barFillRef.current.style.transform = `scaleX(${clamp01(barProgress).toFixed(4)})`;
+
+            // 2.8–3.2s: Yumuşak fade-out ile ana menüye geçiş
+            const rootOp = t >= 2800 ? 1 - easeInCubic(clamp01((t - 2800) / 400)) : 1;
+            rootRef.current.style.opacity = String(clamp01(rootOp));
+          }
+        }
+
+        if (t >= totalMs) {
+          finish();
+          return;
+        }
+        raf = requestAnimationFrame(tick);
+      };
+
+      if (ctx) particleRaf = requestAnimationFrame(drawParticles);
+      raf = requestAnimationFrame(tick);
+    });
+
     return () => {
       cancelled = true;
       cancelAnimationFrame(raf);
-      clearTimeout(hint);
-      window.removeEventListener('keydown', onKey);
+      cancelAnimationFrame(particleRaf);
+      window.removeEventListener('resize', resizeCanvas);
     };
-  }, [steps, reduced, finish]);
+  }, [videoReady, reduced, finish]);
 
-  const step = steps[frame.index];
+  const handleSkipClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    finish();
+  };
+
   return (
     <div
+      ref={rootRef}
       data-testid="splash-screen"
       onPointerDown={finish}
       onClick={finish}
       role="button"
       tabIndex={0}
-      aria-label={`${step.alt} — geçmek için dokun`}
-      className="fixed inset-0 z-50 flex cursor-pointer select-none items-center justify-center overflow-hidden"
-      style={{ background: frame.bg }}
+      aria-label="Zephyr Manager 27 açılış — geçmek için dokun"
+      className="fixed inset-0 z-50 h-[100dvh] w-[100vw] cursor-pointer select-none overflow-hidden"
+      style={{
+        background:
+          'radial-gradient(ellipse 85% 65% at 50% 42%, #0d2440 0%, #071426 52%, #030812 100%)',
+      }}
     >
-      <img
-        key={step.id}
-        src={step.src}
-        alt={step.alt}
-        draggable={false}
-        style={{
-          width: 'min(82vmin, 680px)',
-          height: 'min(82vmin, 680px)',
-          objectFit: 'contain',
-          opacity: frame.opacity,
-          transform: `scale(${frame.scale})`,
-          willChange: 'opacity, transform',
-          // Görselin vinyet kenarları zeminle kaynaşsın
-          WebkitMaskImage: 'radial-gradient(closest-side, #000 80%, transparent 100%)',
-          maskImage: 'radial-gradient(closest-side, #000 80%, transparent 100%)',
+      {videoReady === 'video' ? (
+        <video
+          ref={videoRef}
+          src="/intro.mp4"
+          autoPlay
+          playsInline
+          muted
+          onEnded={finish}
+          onError={() => setVideoReady('fallback')}
+          className="h-full w-full object-cover"
+        />
+      ) : (
+        <>
+          {/* Gece stadyumu tribün & ışık huzmesi (spotlight) katmanları */}
+          <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+            <div
+              className="zm-spotlight-l absolute -top-[20%] left-[8%] h-[130%] w-[36%]"
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(0,229,255,0.22) 0%, rgba(0,229,255,0.06) 45%, transparent 82%)',
+                filter: 'blur(26px)',
+                transformOrigin: 'top center',
+              }}
+            />
+            <div
+              className="zm-spotlight-r absolute -top-[20%] right-[8%] h-[130%] w-[34%]"
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(183,255,74,0.16) 0%, rgba(0,229,255,0.05) 45%, transparent 82%)',
+                filter: 'blur(28px)',
+                transformOrigin: 'top center',
+              }}
+            />
+            {/* Alt stadyum çim ufuk çizgisi parıltısı */}
+            <div
+              className="absolute inset-x-0 bottom-0 h-[34%]"
+              style={{
+                background:
+                  'radial-gradient(ellipse 75% 100% at 50% 100%, rgba(16,64,62,0.34) 0%, rgba(6,16,32,0.08) 65%, transparent 100%)',
+              }}
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                boxShadow: 'inset 0 0 120px rgba(2,6,14,0.85)',
+              }}
+            />
+          </div>
+
+          {/* İnce parçacık canvas katmanı */}
+          <canvas
+            ref={canvasRef}
+            aria-hidden
+            className="pointer-events-none absolute inset-0 h-full w-full"
+          />
+
+          {/* Merkez logo sahnesi */}
+          <div className="absolute inset-0 flex items-center justify-center p-6">
+            {/* Aşama 1: 0.0–1.3s ZEPHYR STUDIO + turkuaz shine sweep */}
+            <div
+              ref={studioRef}
+              className="pointer-events-none absolute flex flex-col items-center justify-center"
+              style={{ opacity: 0, willChange: 'transform, opacity' }}
+            >
+              <div
+                className="relative overflow-hidden"
+                style={{
+                  WebkitMaskImage: 'radial-gradient(closest-side, #000 70%, transparent 100%)',
+                  maskImage: 'radial-gradient(closest-side, #000 70%, transparent 100%)',
+                }}
+              >
+                <img
+                  src="/brand/zephyr-studio.jpg"
+                  alt="Zephyr Studio"
+                  draggable={false}
+                  style={{
+                    width: 'min(74vw, 56vh, 430px)',
+                    height: 'min(74vw, 56vh, 430px)',
+                    objectFit: 'contain',
+                    mixBlendMode: 'lighten',
+                  }}
+                />
+                {!reduced && (
+                  <div
+                    aria-hidden
+                    className="zm-shine-sweep pointer-events-none absolute inset-y-0 left-0 w-[42%]"
+                    style={{
+                      background:
+                        'linear-gradient(90deg, transparent 0%, rgba(0,229,255,0.48) 50%, transparent 100%)',
+                    }}
+                  />
+                )}
+              </div>
+              <span className="mt-1 font-display text-[11px] sm:text-xs uppercase tracking-[0.42em] text-[#00e5ff]/80">
+                Presents
+              </span>
+            </div>
+
+            {/* Aşama 2: 1.3–2.8s ZEPHYR MANAGER 27 ana logosu */}
+            <div
+              ref={gameRef}
+              className="pointer-events-none absolute flex flex-col items-center justify-center"
+              style={{ opacity: 0, willChange: 'transform, opacity' }}
+            >
+              <div className="relative flex items-center justify-center">
+                <div
+                  aria-hidden
+                  className="absolute inset-0 rounded-full"
+                  style={{
+                    background:
+                      'radial-gradient(circle, rgba(0,229,255,0.22) 0%, rgba(183,255,74,0.08) 42%, transparent 70%)',
+                    filter: 'blur(22px)',
+                    transform: 'scale(1.12)',
+                  }}
+                />
+                <img
+                  src="/brand/zephyr-manager.jpg"
+                  alt="Zephyr Manager 27"
+                  draggable={false}
+                  className="relative"
+                  style={{
+                    width: 'min(76vw, 56vh, 450px)',
+                    height: 'min(76vw, 56vh, 450px)',
+                    objectFit: 'contain',
+                    mixBlendMode: 'lighten',
+                    WebkitMaskImage: 'radial-gradient(closest-side, #000 72%, transparent 100%)',
+                    maskImage: 'radial-gradient(closest-side, #000 72%, transparent 100%)',
+                  }}
+                />
+              </div>
+
+              <div className="-mt-6 sm:-mt-10 flex flex-col items-center gap-2">
+                <div className="flex items-center gap-2.5">
+                  <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#00e5ff]/70" />
+                  <span className="font-display text-lg sm:text-xl font-bold tracking-[0.26em] text-[#b7ff4a]">
+                    27
+                  </span>
+                  <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#00e5ff]/70" />
+                </div>
+                <span className="font-mono-num text-[11px] sm:text-xs tracking-[0.28em] text-slate-300/85">
+                  v{APP_VERSION}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Alt ince yükleme çizgisi */}
+          <div
+            aria-hidden
+            className="pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-[max(76px,calc(env(safe-area-inset-bottom,0px)+66px))] sm:bottom-[max(30px,calc(env(safe-area-inset-bottom,0px)+18px))]"
+            style={{
+              width: 'min(62vw, 320px)',
+            }}
+          >
+            <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/10">
+              <div
+                ref={barFillRef}
+                className="h-full w-full origin-left rounded-full"
+                style={{
+                  transform: 'scaleX(0)',
+                  background: 'linear-gradient(90deg, #00e5ff 0%, #b7ff4a 100%)',
+                  boxShadow: '0 0 10px rgba(0,229,255,0.55)',
+                  willChange: 'transform',
+                }}
+              />
+            </div>
+          </div>
+        </>
+      )}
+
+      {/* Sağ altta sade Atla butonu */}
+      <button
+        type="button"
+        data-testid="splash-skip-button"
+        onClick={handleSkipClick}
+        onPointerDown={(e) => {
+          e.stopPropagation();
+          finish();
         }}
-      />
-      <div
-        aria-hidden
+        className="fixed z-10 min-h-[44px] min-w-[76px] px-4 py-2 rounded-xl border border-white/15 bg-[#081322]/75 backdrop-blur-md text-xs font-display font-semibold tracking-wider text-slate-200 hover:border-[#00e5ff]/60 hover:text-white active:scale-95 transition-all cursor-pointer"
         style={{
-          position: 'absolute', left: '18%', right: '18%', bottom: 'max(28px, env(safe-area-inset-bottom))',
-          height: 2, borderRadius: 2, background: 'rgba(255,255,255,0.10)', overflow: 'hidden',
+          bottom: 'max(18px, calc(env(safe-area-inset-bottom, 0px) + 12px))',
+          right: 'max(18px, calc(env(safe-area-inset-right, 0px) + 12px))',
         }}
       >
-        <div style={{ width: `${frame.progress * 100}%`, height: '100%', background: 'rgba(0,229,255,0.65)' }} />
-      </div>
-      <p
-        aria-hidden
-        style={{
-          position: 'absolute', bottom: 'max(44px, calc(env(safe-area-inset-bottom) + 16px))', fontSize: 11,
-          letterSpacing: '0.22em', color: 'rgba(226,232,240,0.72)', opacity: showHint ? 1 : 0,
-          transition: 'opacity 250ms',
-        }}
-      >
-        GEÇMEK İÇİN DOKUN
-      </p>
+        Atla
+      </button>
     </div>
   );
 };
