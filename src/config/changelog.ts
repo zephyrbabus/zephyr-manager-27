@@ -1,11 +1,37 @@
 import type { ChangelogEntry } from '../engine/whatsNew';
 
 /** Yeni sürüm çıkarken: APP_VERSION'ı artır ve yeni sürüm kaydını listenin başına ekle. */
-export const APP_VERSION = '27.40.8';
+export const APP_VERSION = '27.40.9';
 
 const t = (tr: string, en: string) => ({ tr, en });
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '27.40.9',
+    date: '31.12.2026',
+    title: t(
+      '3D Maç Motoru Yenilemesi: Akıcı İskelet Animasyonları ve Yayın Kalitesinde Efektler',
+      '3D Match Engine Overhaul: Fluid Skeletal Animations & Broadcast VFX',
+    ),
+    items: [
+      t(
+        '[Animasyon Düzeltmesi] player_rig / goalkeeper_rig üzerindeki bozulma, kol ters dönmesi, zemine batma ve tek seferlik kliplerde kare-0 donma sorunu kökten giderildi; anatomisi doğrulanmış yerel futbol klipleri (idle, walk, jog, sprint, dribble, pass, shoot, tackle, header, celebrate, gk_*) ana akışa alındı.',
+        '[Animation Fix] Eliminated twisted arms, ground sinking, and frame-0 restart freezes on player_rig / goalkeeper_rig; promoted anatomically verified native football clips (idle, walk, jog, sprint, dribble, pass, shoot, tackle, header, celebrate, gk_*) to the primary loop.',
+      ),
+      t(
+        '[Akıcılık & Senkronizasyon] src/rig.ts baştan güçlendirildi: ağırlık toplamı her geçişte 1.0 olarak korunur, adım hızı oyuncu yer hızı ve maç hızıyla (1x/2x/4x) senkronize edilir, 22 oyuncunun fazları ayrıştırılır ve dönüşlerde doğal vücut yatışı (banking) uygulanır.',
+        '[Fluidity & Speed Sync] Hardened src/rig.ts with strictly normalized blend weights, velocity- and match-speed-synced timeScale (1x/2x/4x), per-player stride phase offsets, and natural turn banking.',
+      ),
+      t(
+        '[Kenar Bölgesi] Isınan yedek futbolcuların geri geri kayma sorunu düzeltildi; koşu yönüne dönerek senkronize jog animasyonu oynatıyorlar.',
+        '[Touchline Fix] Fixed warming-up substitutes sliding backward; they now turn smoothly into their running direction with synced jog cycles.',
+      ),
+      t(
+        '[Yeni Yayın Efektleri] Zero-GC matchFx.ts katmanı eklendi: gece stadyumu gökyüzü gradyanı, köşe projektör ışık huzmeleri (MEDIUM/HIGH), hıza duyarlı top izi (mavi pas / altın şut), kayarak müdahale çim tozları, takım renkli gol kıvılcım ve şok dalgası efekti, pas hedef halkası, dinamik top gölgesi ve hafif FOV vuruşu.',
+        '[New Broadcast VFX] Added zero-GC matchFx.ts layer: night sky gradient dome, corner floodlight cones (MEDIUM/HIGH), speed-reactive ball trail (cyan pass / gold shot), tackle turf puffs, team-colored goal sparks & shockwave ring, pass-target ring, height-scaled ball shadow, and subtle shot FOV punch.',
+      ),
+    ],
+  },
   {
     version: '27.40.8',
     date: '30.12.2026',

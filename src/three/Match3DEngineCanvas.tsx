@@ -86,6 +86,7 @@ import {
   pickPreferredClip,
   type Cc0TurfTextures,
 } from './cc0AnimAssets';
+import { createMatchFx, type MatchFxBundle } from './matchFx';
 import {
   createManagerRig,
   generateDeterministicManagerLook,
@@ -263,6 +264,15 @@ interface SimActor {
   gltfRig?: HumanoidGltfRigHandle;
   rig?: RigInstance;
   rigClips?: Set<string>;
+  lastYaw?: number;
+  rigBank?: number;
+  wasKickActive?: boolean;
+  wasTackleActive?: boolean;
+  wasHeaderActive?: boolean;
+  wasDiveActive?: boolean;
+  wasCelebrateActive?: boolean;
+  wasGkActionActive?: boolean;
+  turfCooldown?: number;
   lastKickKind?: 'PASS' | 'SHOOT';
   gkActionTimer?: number;
   gkActionName?: string;
@@ -614,6 +624,15 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
           crowdDensity,
           maxAnisotropy: maxAniso,
           competitionId,
+        })
+      : null;
+
+    // 2.1 Next-level zero-GC broadcast VFX (sky dome, floodlight cones, ball trail, turf/goal particles, target ring)
+    const fx: MatchFxBundle | null = renderer
+      ? createMatchFx(scene, {
+          highQuality: graphicsQuality === 'HIGH' && !isSoftwareGl,
+          lowQuality: graphicsQuality === 'LOW' || isSoftwareGl,
+          rand: vfx,
         })
       : null;
 
@@ -1252,15 +1271,20 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
         safePlayRigAction(
           rig,
           clips,
-          isGK ? 'gk_ready' : pickPreferredClip(clips, 'cc0_idle', 'idle'),
+          isGK ? 'gk_ready' : 'idle',
           0,
+          { timeScale: 0.92 + (act.slotIndex % 5) * 0.04 },
         );
+        // Stagger starting phase so players never move in robotic unison
+        rig.setPhaseOffset(((act.slotIndex * 0.37) % 1));
         rig.update(0);
 
         act.bodyGroup.visible = false;
         act.group.add(rig.root);
         act.rig = rig;
         act.rigClips = clips;
+        act.lastYaw = act.group.rotation.y;
+        act.rigBank = 0;
       });
 
       // Upgrade Referee, Manager & Warming-Up Substitutes with player_rig.glb
@@ -1275,7 +1299,7 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
           boots: '#090d14',
         });
         enableRigShadows(refRig.root);
-        safePlayRigAction(refRig, playerClips, pickPreferredClip(playerClips, 'cc0_idle', 'idle'), 0);
+        safePlayRigAction(refRig, playerClips, 'idle', 0);
         refRig.update(0);
         refState.parts.bodyGroup.visible = false;
         refGroup.add(refRig.root);
@@ -1310,7 +1334,8 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
             boots: '#00e5ff',
           });
           enableRigShadows(sRig.root);
-          safePlayRigAction(sRig, playerClips, pickPreferredClip(playerClips, 'cc0_jog', 'jog'), 0);
+          safePlayRigAction(sRig, playerClips, 'jog', 0, { timeScale: 0.85 + sIdx * 0.08 });
+          sRig.setPhaseOffset(sIdx * 0.33);
           sRig.update(0);
           ws.parts.bodyGroup.visible = false;
           ws.group.add(sRig.root);
@@ -2115,6 +2140,7 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
           ballInFlightTimer = 0;
           resetCarrierLock();
           snapAllActorsToKickoff('AWAY', carrierIdx);
+          fx?.resetBallTrail();
           emitSnapshot('HALF_TIME');
           sync2DTelemetry();
           propsRef.current.onHalfTimeReached();
@@ -2213,6 +2239,7 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
           kickoffResetTimer -= simDt;
           if (kickoffResetTimer <= 0) {
             snapAllActorsToKickoff(possessionTeam, carrierIdx);
+            fx?.resetBallTrail();
             passCooldown = 0.7;
           }
         } else if (pendingShot && pendingShot.active) {
@@ -2284,6 +2311,11 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
               trauma = 0.46;
               hitstopTimer = 0.06;
               soundEngine.playGoalRoar();
+              fx?.spawnGoalCelebration(
+                shot.goalZ,
+                shot.team === 'HOME' ? homeClub.primaryColor : resolvedAwayKitHex,
+                shot.team === 'HOME' ? homeClub.secondaryColor : resolvedAwaySecHex,
+              );
 
               for (let ai = 0; ai < actors.length; ai++) {
                 const act = actors[ai];
@@ -2460,8 +2492,11 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
 
         ballMesh.position.set(ball.x, ball.y, ball.z);
         ballShadow.position.set(ball.x, 0.025, ball.z);
-        const shadowScale = Math.max(0.42, 1 - (ball.y - BALL_RADIUS) * 0.11);
+        const heightDelta = Math.max(0, ball.y - BALL_RADIUS);
+        const shadowScale = Math.max(0.38, 1 - heightDelta * 0.1);
         ballShadow.scale.setScalar(shadowScale);
+        ballShadowMat.opacity = Math.max(0.16, 0.56 - heightDelta * 0.075);
+        fx?.updateBallTrail(ball.x, ball.y, ball.z, Math.hypot(ball.vx, ball.vy, ball.vz), simDt);
 
         if (possessionTeam === 'HOME') homePossTicks++;
         else awayPossTicks++;
@@ -2577,6 +2612,8 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
             soundEngine.playKick(distMod.isLongRange ? 1.15 : 1.3);
             soundEngine.boostCrowdAmbience('SHOT');
             crowdExcitement = distMod.isLongRange ? 0.35 : 0.78;
+            fx?.spawnShotRing(ball.x, ball.z, carrier.team === 'HOME' ? '#b7ff4a' : '#fbbf24');
+            fx?.spawnTurfBurst(ball.x, ball.z, 6, '#4d7c0f');
 
             const longRangeBlockedByGk = distMod.isLongRange && rand() < distMod.gkCatchSaveBonus;
             const isGoal = !longRangeBlockedByGk && rand() < shotXg * 0.88 * mods.convMul * distMod.convMul;
@@ -2734,6 +2771,7 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
               if (interceptor.team === 'HOME') homeDefActs++;
               else awayDefActs++;
               interceptor.tackleTimer = 0.48;
+              fx?.spawnTurfBurst(interceptor.x, interceptor.z, 10, '#4d7c0f');
               ball.vx = (interceptor.x - ball.x) * 1.25;
               ball.vz = (interceptor.z - ball.z) * 1.25;
               ball.vy = 1.2;
@@ -2771,12 +2809,12 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
             refState.groundY += (groundOffset(refState.pose, rTarget.ground) - refState.groundY) * (1 - Math.exp(-25 * dt));
             applyPoseToRig(refState.parts, refState.pose, refState.groundY);
             if (refState.rig && refState.rigClips) {
-              const rClip = moving
-                ? (rSpeed > 3.6
-                    ? pickPreferredClip(refState.rigClips, 'cc0_jog', 'jog')
-                    : pickPreferredClip(refState.rigClips, 'cc0_walk', 'walk'))
-                : pickPreferredClip(refState.rigClips, 'cc0_idle', 'idle');
-              safePlayRigAction(refState.rig, refState.rigClips, rClip, 0.18);
+              const rClip = moving ? (rSpeed > 3.6 ? 'jog' : 'walk') : 'idle';
+              const rScale = moving
+                ? Math.max(0.6, Math.min(1.5, rSpeed / (rClip === 'jog' ? 4.2 : 2.1)))
+                : 1.0;
+              safePlayRigAction(refState.rig, refState.rigClips, rClip, 0.16, { timeScale: rScale });
+              refState.rig.setTimeScale(rScale);
               refState.rig.update(Math.min(0.05, dt));
             }
           }
@@ -2815,6 +2853,10 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
             }
             const isCarrier = !pendingShot && kickoffResetTimer <= 0 && i === carrierIdx;
             a.carrierRing.visible = isCarrier;
+            if (isCarrier) {
+              const pulse = 1.0 + Math.sin(elapsedTimeSec * 8.5) * 0.1;
+              a.carrierRing.scale.setScalar(pulse);
+            }
             a.nameSprite.visible = showNames && (isCarrier || a.celebrateTimer > 0);
 
             if (!a.injured && kickoffResetTimer <= 0) {
@@ -3005,48 +3047,112 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
             }
             if (a.rig && a.rigClips) {
               const actorSpeed = Math.hypot(a.vx, a.vz);
-              if (a.role === 'GK') {
-                if (a.diveTimer > 0) {
-                  safePlayRigAction(a.rig, a.rigClips, a.diveDir < 0 ? 'gk_dive_left' : 'gk_dive_right', 0.08);
-                } else if (a.gkActionTimer && a.gkActionTimer > 0 && a.gkActionName) {
-                  safePlayRigAction(a.rig, a.rigClips, a.gkActionName, 0.1);
-                } else if (actorSpeed > 0.55) {
-                  safePlayRigAction(a.rig, a.rigClips, 'gk_sidestep', 0.15);
-                } else {
-                  safePlayRigAction(a.rig, a.rigClips, 'gk_ready', 0.2);
-                }
-              } else if (a.celebrateTimer > 0) {
-                const celebPool = [
-                  'cc0_victory_fist_pump',
-                  'cc0_cheer_two_arms',
-                  'cc0_celebrate_dance',
-                  'cc0_clapping',
-                ];
-                const celebClip = a.celebrateStyle === 'KNEE_SLIDE'
-                  ? pickPreferredClip(a.rigClips, 'cc0_slide', 'celebrate')
-                  : pickPreferredClip(a.rigClips, celebPool[a.slotIndex % celebPool.length], 'celebrate');
-                safePlayRigAction(a.rig, a.rigClips, celebClip, 0.15);
-              } else if (a.tackleTimer > 0) {
-                safePlayRigAction(a.rig, a.rigClips, pickPreferredClip(a.rigClips, 'cc0_slide', 'tackle'), 0.1);
-              } else if (a.headerTimer > 0) {
-                safePlayRigAction(a.rig, a.rigClips, 'header', 0.1);
-              } else if (a.kickTimer > 0) {
-                safePlayRigAction(a.rig, a.rigClips, a.lastKickKind === 'PASS' ? 'pass' : 'shoot', 0.1);
-              } else if (isActivelyDribbling && actorSpeed > 1.0) {
-                safePlayRigAction(a.rig, a.rigClips, 'dribble', 0.15);
-              } else if (a.injured && actorSpeed > 0.3) {
-                safePlayRigAction(a.rig, a.rigClips, pickPreferredClip(a.rigClips, 'cc0_walk_injured', 'walk'), 0.2);
-              } else if (actorSpeed > 6.2) {
-                safePlayRigAction(a.rig, a.rigClips, pickPreferredClip(a.rigClips, 'cc0_sprint', 'sprint'), 0.18);
-              } else if (actorSpeed > 2.4) {
-                safePlayRigAction(a.rig, a.rigClips, pickPreferredClip(a.rigClips, 'cc0_jog', 'jog'), 0.18);
-              } else if (actorSpeed > 0.45) {
-                safePlayRigAction(a.rig, a.rigClips, pickPreferredClip(a.rigClips, 'cc0_walk', 'walk'), 0.18);
-              } else if (a.condition < 42) {
-                safePlayRigAction(a.rig, a.rigClips, pickPreferredClip(a.rigClips, 'cc0_tired_hunched', 'idle'), 0.25);
-              } else {
-                safePlayRigAction(a.rig, a.rigClips, pickPreferredClip(a.rigClips, 'cc0_idle', 'idle'), 0.2);
+              const spdMul = spd === 4 ? 1.55 : spd === 2 ? 1.28 : 1.0;
+              const isKickNow = a.kickTimer > 0;
+              const isTackleNow = a.tackleTimer > 0;
+              const isHeaderNow = a.headerTimer > 0;
+              const isDiveNow = a.diveTimer > 0;
+              const isCelebrateNow = a.celebrateTimer > 0;
+              const isGkActionNow = Boolean(a.gkActionTimer && a.gkActionTimer > 0 && a.gkActionName);
+
+              // Subtle athletic banking on turns + lean on sprint/injury/fatigue (zero twisted limbs!)
+              const curYaw = a.group.rotation.y;
+              const yawRate = dt > 0.001 ? angleDiff(curYaw, a.lastYaw ?? curYaw) / dt : 0;
+              a.lastYaw = curYaw;
+              const targetBank = isDiveNow || isTackleNow ? 0 : THREE.MathUtils.clamp(-yawRate * 0.025, -0.11, 0.11);
+              a.rigBank = THREE.MathUtils.lerp(a.rigBank ?? 0, targetBank, Math.min(1, dt * 8));
+              a.rig.root.rotation.z = a.rigBank;
+              const targetPitch = isCelebrateNow && a.celebrateStyle === 'KNEE_SLIDE'
+                ? -0.26
+                : a.injured
+                  ? 0.09
+                  : a.condition < 42 && actorSpeed < 0.8
+                    ? 0.08
+                    : 0;
+              a.rig.root.rotation.x = THREE.MathUtils.lerp(a.rig.root.rotation.x, targetPitch, Math.min(1, dt * 7));
+
+              // Kick up subtle turf dust on slide tackles and sharp sprint cuts
+              a.turfCooldown = Math.max(0, (a.turfCooldown ?? 0) - dt);
+              if ((isTackleNow && !a.wasTackleActive) || (actorSpeed > 6.5 && Math.abs(yawRate) > 3.2 && a.turfCooldown <= 0)) {
+                fx?.spawnTurfBurst(a.x, a.z, isTackleNow ? 9 : 4, '#4d7c0f');
+                a.turfCooldown = 0.32;
               }
+
+              // Always prefer anatomically validated native football clips (0.09m ground contact, zero twist)
+              if (a.role === 'GK') {
+                if (isDiveNow) {
+                  safePlayRigAction(
+                    a.rig,
+                    a.rigClips,
+                    a.diveDir < 0 ? 'gk_dive_left' : 'gk_dive_right',
+                    0.06,
+                    { restart: !a.wasDiveActive, timeScale: 1.15 },
+                  );
+                } else if (isGkActionNow && a.gkActionName) {
+                  safePlayRigAction(
+                    a.rig,
+                    a.rigClips,
+                    a.gkActionName,
+                    0.08,
+                    { restart: !a.wasGkActionActive, timeScale: 1.1 },
+                  );
+                } else if (actorSpeed > 0.55) {
+                  const s = THREE.MathUtils.clamp((actorSpeed / 2.6) * spdMul, 0.65, 1.85);
+                  safePlayRigAction(a.rig, a.rigClips, 'gk_sidestep', 0.14, { timeScale: s });
+                  a.rig.setTimeScale(s);
+                } else {
+                  safePlayRigAction(a.rig, a.rigClips, 'gk_ready', 0.18, { timeScale: 1.0 });
+                  a.rig.setTimeScale(1.0);
+                }
+              } else if (isCelebrateNow) {
+                const celebClip = a.celebrateStyle === 'KNEE_SLIDE' ? 'tackle' : 'celebrate';
+                safePlayRigAction(
+                  a.rig,
+                  a.rigClips,
+                  celebClip,
+                  0.14,
+                  { restart: !a.wasCelebrateActive, timeScale: a.celebrateStyle === 'KNEE_SLIDE' ? 0.9 : 1.08 },
+                );
+              } else if (isTackleNow) {
+                safePlayRigAction(a.rig, a.rigClips, 'tackle', 0.08, { restart: !a.wasTackleActive, timeScale: 1.18 });
+              } else if (isHeaderNow) {
+                safePlayRigAction(a.rig, a.rigClips, 'header', 0.08, { restart: !a.wasHeaderActive, timeScale: 1.12 });
+              } else if (isKickNow) {
+                safePlayRigAction(
+                  a.rig,
+                  a.rigClips,
+                  a.lastKickKind === 'PASS' ? 'pass' : 'shoot',
+                  0.07,
+                  { restart: !a.wasKickActive, timeScale: a.lastKickKind === 'PASS' ? 1.25 : 1.18 },
+                );
+              } else if (isActivelyDribbling && actorSpeed > 0.9) {
+                const s = THREE.MathUtils.clamp((actorSpeed / 4.6) * spdMul, 0.72, 1.85);
+                safePlayRigAction(a.rig, a.rigClips, 'dribble', 0.12, { timeScale: s });
+                a.rig.setTimeScale(s);
+              } else if (actorSpeed > 6.0) {
+                const s = THREE.MathUtils.clamp((actorSpeed / 7.8) * spdMul, 0.8, 1.95);
+                safePlayRigAction(a.rig, a.rigClips, 'sprint', 0.15, { timeScale: s });
+                a.rig.setTimeScale(s);
+              } else if (actorSpeed > 2.3) {
+                const s = THREE.MathUtils.clamp((actorSpeed / 4.6) * spdMul, 0.68, 1.75);
+                safePlayRigAction(a.rig, a.rigClips, 'jog', 0.15, { timeScale: s });
+                a.rig.setTimeScale(s);
+              } else if (actorSpeed > 0.42) {
+                const s = THREE.MathUtils.clamp((actorSpeed / 2.2) * spdMul, 0.6, 1.6);
+                safePlayRigAction(a.rig, a.rigClips, 'walk', 0.16, { timeScale: s });
+                a.rig.setTimeScale(s);
+              } else {
+                safePlayRigAction(a.rig, a.rigClips, 'idle', 0.2, { timeScale: a.condition < 42 ? 1.35 : 1.0 });
+                a.rig.setTimeScale(a.condition < 42 ? 1.35 : 1.0);
+              }
+
+              a.wasKickActive = isKickNow;
+              a.wasTackleActive = isTackleNow;
+              a.wasHeaderActive = isHeaderNow;
+              a.wasDiveActive = isDiveNow;
+              a.wasCelebrateActive = isCelebrateNow;
+              a.wasGkActionActive = isGkActionNow;
+
               a.rig.update(Math.min(0.05, dt));
             }
 
@@ -3139,20 +3245,44 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
         homeGlbManager?.update(clampedDt);
         awayGlbManager?.update(clampedDt);
       } else if (managerRig && managerRigClips) {
-        safePlayRigAction(managerRig, managerRigClips, pickPreferredClip(managerRigClips, 'cc0_walk', 'walk'), 0.25);
+        safePlayRigAction(managerRig, managerRigClips, 'walk', 0.25, { timeScale: 0.78 });
         managerRig.update(Math.min(0.05, dt));
       }
 
       for (let wIdx = 0; wIdx < warmupSubs.length; wIdx++) {
         const ws = warmupSubs[wIdx];
-        ws.group.position.z = ws.baseZ + Math.sin(tAnim * 1.8 + ws.phase) * 2.1;
-        ws.group.position.y = Math.abs(Math.sin(tAnim * 6.5 + ws.phase)) * 0.09;
-        const wSwing = Math.sin(tAnim * 7.2 + ws.phase);
-        ws.parts.thighLPivot.rotation.x = wSwing * 0.55;
-        ws.parts.thighRPivot.rotation.x = -wSwing * 0.55;
-        if (subRigs[wIdx]) {
-          subRigs[wIdx].rig.update(Math.min(0.05, dt));
+        const prevZ = ws.group.position.z;
+        const nextZ = ws.baseZ + Math.sin(tAnim * 1.45 + ws.phase) * 2.4;
+        const velZ = nextZ - prevZ;
+        ws.group.position.z = nextZ;
+        if (Math.abs(velZ) > 0.002) {
+          const targetSubYaw = velZ >= 0 ? 0 : Math.PI;
+          ws.group.rotation.y = dampAngle(ws.group.rotation.y, targetSubYaw, 8, Math.min(0.05, dt));
         }
+        if (subRigs[wIdx]) {
+          // Rigged subs already have authentic hip bounce in native 'jog' clip
+          ws.group.position.y = 0;
+          subRigs[wIdx].rig.setTimeScale(0.85 + wIdx * 0.06);
+          subRigs[wIdx].rig.update(Math.min(0.05, dt));
+        } else {
+          ws.group.position.y = Math.abs(Math.sin(tAnim * 6.5 + ws.phase)) * 0.09;
+          const wSwing = Math.sin(tAnim * 7.2 + ws.phase);
+          ws.parts.thighLPivot.rotation.x = wSwing * 0.55;
+          ws.parts.thighRPivot.rotation.x = -wSwing * 0.55;
+        }
+      }
+
+      // Advance zero-GC broadcast VFX particles, shockwave ring & pass-target indicator
+      if (fx) {
+        fx.updateParticles(dt);
+        const recv = ballInFlightTimer > 0 && carrierIdx >= 0 ? actors[carrierIdx] : null;
+        fx.updatePassTargetRing(
+          Boolean(recv && !pendingShot && !replay),
+          recv?.x ?? 0,
+          recv?.z ?? 0,
+          recv?.team === 'HOME' ? '#b7ff4a' : '#38bdf8',
+          tAnim,
+        );
       }
 
       // InstancedMesh 3D Seated Spectator Crowd Wave Animation (bolted seats stay still, fans jump on excitement!)
@@ -3212,8 +3342,9 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
       }
       camera.position.lerp(_camTargetPos, 1 - Math.exp(-posRate(cs.smoothing) * dt));
       _camLookSmooth.lerp(_camLookTarget, 1 - Math.exp(-lookRate(cs.smoothing) * dt));
-      if (Math.abs(camera.fov - cs.fov) > 0.05) {
-        camera.fov += (cs.fov - camera.fov) * (1 - Math.exp(-8 * dt));
+      const desiredFov = cs.fov + (pendingShot ? 2.2 : Math.hypot(ball.vx, ball.vz) > 21 ? 1.4 : 0);
+      if (Math.abs(camera.fov - desiredFov) > 0.05) {
+        camera.fov += (desiredFov - camera.fov) * (1 - Math.exp(-5.5 * dt));
         camera.updateProjectionMatrix();
       }
       _v1.copy(_camLookSmooth);
@@ -3271,6 +3402,7 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
       pitchGeo.dispose();
       pitchMat.dispose();
       stadium?.dispose();
+      fx?.dispose();
       glbStadium?.dispose();
       glbGoals?.dispose();
       glbProps?.dispose();

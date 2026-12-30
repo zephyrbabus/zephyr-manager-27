@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import type { createRig } from '../rig';
+import type { PlayOptions, createRig } from '../rig';
 import { HALF_PITCH_L, HALF_PITCH_W } from './pitchConstants';
 
 export interface MatchGlbBundle {
@@ -62,11 +62,12 @@ export function safePlayRigAction(
   rig: RigInstance,
   clips: Set<string>,
   name: string,
-  fade = 0.15,
+  fade = 0.14,
+  options?: PlayOptions,
 ): void {
   if (!clips.has(name)) return;
   try {
-    rig.play(name, fade);
+    rig.play(name, fade, options);
   } catch {
     // Missing clip guard: keep current animation active without crashing match loop
   }
