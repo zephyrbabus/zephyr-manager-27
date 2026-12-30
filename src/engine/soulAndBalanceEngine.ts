@@ -100,6 +100,7 @@ export function buildFeedbackMailtoHref(input: {
   message?: string;
   contact?: string;
   language?: string;
+  appVersion?: string;
 }): FeedbackMailtoPayload {
   const tr = (input.language ?? 'tr') === 'tr';
   const rawCat = String(input.category || '').toUpperCase();
@@ -113,12 +114,17 @@ export function buildFeedbackMailtoHref(input: {
   const catLabel = FEEDBACK_CATEGORY_LABELS[tr ? 'tr' : 'en'][category];
   const cleanMessage = sanitizePlainText(input.message ?? '', 600);
   const cleanContact = sanitizePlainText(input.contact ?? '', 80);
+  const cleanVersion = input.appVersion ? sanitizePlainText(input.appVersion, 24) : '';
 
   // Strip CR/LF strictly from subject to prevent mailto header injection
-  const subject = sanitizePlainText(`[Zephyr Manager 27] ${catLabel}`, 120).replace(/[\r\n]+/g, ' ');
+  const subjectBase = cleanVersion
+    ? `[Zephyr Manager 27 v${cleanVersion}] ${catLabel}`
+    : `[Zephyr Manager 27] ${catLabel}`;
+  const subject = sanitizePlainText(subjectBase, 120).replace(/[\r\n]+/g, ' ');
 
   const lines = tr
     ? [
+        ...(cleanVersion ? [`Sürüm: v${cleanVersion}`] : []),
         `Kategori: ${catLabel}`,
         `İletişim: ${cleanContact || 'Belirtilmedi'}`,
         '',
@@ -126,6 +132,7 @@ export function buildFeedbackMailtoHref(input: {
         cleanMessage || '(Buraya hata detayını veya önerinizi yazabilirsiniz)',
       ]
     : [
+        ...(cleanVersion ? [`Version: v${cleanVersion}`] : []),
         `Category: ${catLabel}`,
         `Contact: ${cleanContact || 'Not provided'}`,
         '',

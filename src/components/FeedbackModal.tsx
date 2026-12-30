@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Check, Copy, Mail, MessageSquareWarning, Send, X } from 'lucide-react';
+import { APP_VERSION } from '../config/changelog';
 import { appStorage } from '../engine/appStorage';
 import {
   buildFeedbackMailtoHref,
@@ -16,6 +17,33 @@ interface FeedbackModalProps {
 
 const LOCAL_FEEDBACK_KEY = 'zm27_feedback_queue_v1';
 
+async function copyTextSafe(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    /* fall back to execCommand below for sandboxed iframes / WebView */
+  }
+  if (typeof document !== 'undefined') {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.className = 'fixed -left-[9999px] opacity-0 pointer-events-none';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+  return false;
+}
+
 export const FeedbackModal: React.FC<FeedbackModalProps> = ({
   open,
   language,
@@ -30,6 +58,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedReport, setCopiedReport] = useState(false);
   const [copiedMailtoInfo, setCopiedMailtoInfo] = useState(false);
 
   const mailtoPayload = useMemo(
@@ -39,45 +68,53 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
         message,
         contact,
         language,
+        appVersion: APP_VERSION,
       }),
     [category, message, contact, language]
   );
 
+  // Keyboard Escape handling (App.tsx defers ESC while this modal is open)
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
+  // Clear transient banners whenever modal is reopened
+  useEffect(() => {
+    if (open) {
+      setErrorMsg(null);
+      setSuccessMsg(null);
+      setCopiedMailtoInfo(false);
+    }
+  }, [open]);
+
   if (!open) return null;
 
   const handleCopyEmail = async () => {
-    let copied = false;
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(SUPPORT_EMAIL);
-        copied = true;
-      }
-    } catch {
-      /* fall back to execCommand below for sandboxed iframes */
-    }
-    if (!copied && typeof document !== 'undefined') {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = SUPPORT_EMAIL;
-        ta.setAttribute('readonly', '');
-        ta.className = 'fixed -left-[9999px] opacity-0 pointer-events-none';
-        document.body.appendChild(ta);
-        ta.select();
-        copied = document.execCommand('copy');
-        document.body.removeChild(ta);
-      } catch {
-        /* ignore copy failure */
-      }
-    }
-    if (copied) {
+    if (await copyTextSafe(SUPPORT_EMAIL)) {
       setCopiedEmail(true);
       window.setTimeout(() => setCopiedEmail(false), 2000);
     }
   };
 
+  const handleCopyReport = async () => {
+    const fullText = `${mailtoPayload.subject}\nAlıcı: ${SUPPORT_EMAIL}\n\n${mailtoPayload.body}`;
+    if (await copyTextSafe(fullText)) {
+      setCopiedReport(true);
+      window.setTimeout(() => setCopiedReport(false), 2200);
+    }
+  };
+
   const handleMailtoTrigger = () => {
     setCopiedMailtoInfo(true);
-    window.setTimeout(() => setCopiedMailtoInfo(false), 3500);
+    window.setTimeout(() => setCopiedMailtoInfo(false), 4000);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -100,16 +137,23 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
           category: sanitized.category,
           message: sanitized.message,
           contact: sanitized.contact,
+          appVersion: APP_VERSION,
         }),
       });
-      if (!res.ok) {
+      const ct = (res.headers.get('content-type') ?? '').toLowerCase();
+      // Reject static/SPA HTML 200 responses that pretend the API succeeded
+      if (!res.ok || !ct.includes('application/json')) {
         throw new Error(`HTTP ${res.status}`);
+      }
+      const data = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+      if (!data || data.ok !== true) {
+        throw new Error('INVALID_RESPONSE');
       }
       setMessage('');
       setContact('');
       const okText = tr
-        ? 'Geri bildiriminiz alındı! İsterseniz e-posta uygulamanızla da doğrudan gönderebilirsiniz.'
-        : 'Feedback submitted! You can also send directly via your email app.';
+        ? 'Geri bildiriminiz sunucuya iletildi! Teşekkürler.'
+        : 'Feedback submitted to server! Thank you.';
       setSuccessMsg(okText);
       onSubmitted?.(okText);
     } catch {
@@ -121,6 +165,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
           category: sanitized.category,
           message: sanitized.message,
           contact: sanitized.contact,
+          appVersion: APP_VERSION,
           createdAt: new Date().toISOString(),
         };
         appStorage.setItem(
@@ -130,13 +175,12 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
       } catch {
         /* ignore local fallback failure */
       }
-      setMessage('');
-      setContact('');
+      // Keep message & contact intact so "E-posta ile Gönder" / "Raporu Kopyala" carry the full text!
       const fallbackText = tr
-        ? 'Geri bildiriminiz yerel olarak kaydedildi. Dilerseniz e-posta uygulamanızla doğrudan gönderebilirsiniz.'
-        : 'Feedback saved locally. You can also send via email.';
+        ? 'Sunucuya ulaşılamadı (çevrimdışı / APK). Rapor cihazınıza kaydedildi ve mesajınız korundu — aşağıdan "E-posta ile Gönder" veya "Raporu Kopyala" ile doğrudan iletebilirsiniz.'
+        : 'Server unavailable (offline / APK). Saved locally and your message is kept — use "Send via Email" or "Copy Report" below to send directly.';
       setSuccessMsg(fallbackText);
-      onSubmitted?.(fallbackText);
+      onSubmitted?.(tr ? 'Rapor yerel kaydedildi; e-posta veya kopyalama ile iletebilirsiniz.' : 'Saved locally; send via email or copy.');
     } finally {
       setSubmitting(false);
     }
@@ -147,6 +191,9 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={tr ? 'Hata Bildir / Öneri Yaz' : 'Report Bug / Send Feedback'}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
       className="fixed inset-0 z-[70] bg-black/80 backdrop-blur-xs flex items-center justify-center pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] sm:p-4"
     >
       <div className="w-full max-w-lg max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain rounded-2xl bg-[#0b1521] border border-[#00e5ff]/35 p-4 sm:p-6 space-y-4 shadow-[0_0_40px_rgba(0,229,255,0.14)]">
@@ -159,8 +206,8 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
               </h3>
               <p className="text-xs text-slate-400">
                 {tr
-                  ? 'Karşılaştığınız hataları veya oyun önerilerinizi doğrudan iletin.'
-                  : 'Send bug reports or gameplay ideas directly.'}
+                  ? `Karşılaştığınız hataları veya oyun önerilerinizi doğrudan iletin (v${APP_VERSION}).`
+                  : `Send bug reports or gameplay ideas directly (v${APP_VERSION}).`}
               </p>
             </div>
           </div>
@@ -243,7 +290,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
               onChange={(e) => setMessage(e.target.value)}
               placeholder={
                 tr
-                  ? 'Örnek: 3. sezonda transfer pazarlığında veya mobil tabloda şu iyileştirmeyi öneriyorum...'
+                  ? 'Örnek: 3. sezonda transfer pazarlığında veya maç motorunda karşılaştığım hata...'
                   : 'Describe the issue or suggestion...'
               }
               className="w-full rounded-xl bg-[#080d11] border border-white/15 px-3 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#b7ff4a]"
@@ -266,12 +313,12 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
           </div>
 
           {errorMsg && <div className="text-xs text-red-400 font-medium">{errorMsg}</div>}
-          {successMsg && <div className="text-xs text-[#b7ff4a] font-medium">{successMsg}</div>}
+          {successMsg && <div className="text-xs text-[#b7ff4a] font-medium leading-relaxed">{successMsg}</div>}
           {copiedMailtoInfo && (
             <div role="status" className="text-[11px] text-[#00e5ff]">
               {tr
-                ? `Varsayılan e-posta uygulamanız açılmadıysa ${SUPPORT_EMAIL} adresini yukarıdan kopyalayabilirsiniz.`
-                : `If your mail app did not open, copy ${SUPPORT_EMAIL} above.`}
+                ? `Varsayılan e-posta uygulamanız açılmadıysa "Raporu Kopyala" ile metni alıp ${SUPPORT_EMAIL} adresine yapıştırabilirsiniz.`
+                : `If your mail app did not open, click "Copy Report" and send it to ${SUPPORT_EMAIL}.`}
             </div>
           )}
 
@@ -282,6 +329,19 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
               className="min-h-[42px] px-4 py-2 rounded-xl bg-[#080d11] border border-white/15 text-xs text-slate-300 hover:text-white cursor-pointer"
             >
               {tr ? 'Kapat' : 'Close'}
+            </button>
+            <button
+              type="button"
+              data-testid="feedback-copy-report-btn"
+              onClick={() => void handleCopyReport()}
+              className="min-h-[42px] px-3.5 py-2 rounded-xl bg-[#0b1b2c] border border-white/20 hover:border-[#00e5ff]/60 text-slate-200 font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              {copiedReport ? (
+                <Check className="w-3.5 h-3.5 text-[#b7ff4a] shrink-0" />
+              ) : (
+                <Copy className="w-3.5 h-3.5 text-[#00e5ff] shrink-0" />
+              )}
+              <span>{copiedReport ? (tr ? 'Rapor Kopyalandı' : 'Report Copied') : tr ? 'Raporu Kopyala' : 'Copy Report'}</span>
             </button>
             <a
               href={mailtoPayload.href}
