@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
+import { formatRoleLabel } from '../../engine/displayFormat';
 import { getPlayerDisplayName } from '../../engine/hardcoreRules';
-import { Club, LicenseMode, PlayerRole, TacticalSlot } from '../../engine/types';
+import { Club, Language, LicenseMode, PlayerRole, TacticalSlot } from '../../engine/types';
 
 interface Tactics2DPitchCanvasProps {
   club: Club;
@@ -8,6 +9,7 @@ interface Tactics2DPitchCanvasProps {
   selectedSlotIndex: number | null;
   defensiveLine: number;
   licenseMode: LicenseMode;
+  language?: Language;
   onSelectSlot: (slotIndex: number) => void;
   onMoveSlot: (slotIndex: number, x: number, z: number, inferredRole: PlayerRole) => void;
 }
@@ -46,9 +48,11 @@ export const Tactics2DPitchCanvas: React.FC<Tactics2DPitchCanvasProps> = ({
   selectedSlotIndex,
   defensiveLine,
   licenseMode,
+  language = 'tr',
   onSelectSlot,
   onMoveSlot,
 }) => {
+  const tr = language === 'tr';
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const draggingRef = useRef<number | null>(null);
   const propsRef = useRef({ club, slots, selectedSlotIndex, defensiveLine, licenseMode, onSelectSlot, onMoveSlot });
@@ -186,8 +190,9 @@ export const Tactics2DPitchCanvas: React.FC<Tactics2DPitchCanvasProps> = ({
       const displayName = rawName.length <= 14 ? rawName : parts[parts.length - 1];
       ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
       const nameW = ctx.measureText(displayName).width;
+      const roleText = formatRoleLabel(slot.role, tr);
       ctx.font = '800 9px "JetBrains Mono", monospace';
-      const roleW = ctx.measureText(slot.role).width + 8;
+      const roleW = ctx.measureText(roleText).width + 8;
       const totalW = nameW + roleW + 16;
       ctx.fillStyle = isSelected ? '#b7ff4a' : 'rgba(8, 13, 17, 0.92)';
       ctx.beginPath();
@@ -211,9 +216,9 @@ export const Tactics2DPitchCanvas: React.FC<Tactics2DPitchCanvasProps> = ({
       ctx.textAlign = 'center';
       ctx.fillStyle = isSelected ? '#080d11' : '#00e5ff';
       ctx.font = '800 9px "JetBrains Mono", monospace';
-      ctx.fillText(slot.role, rx + roleW / 2, py + 31);
+      ctx.fillText(roleText, rx + roleW / 2, py + 31);
     }
-  }, [club, slots, selectedSlotIndex, defensiveLine, licenseMode]);
+  }, [club, slots, selectedSlotIndex, defensiveLine, licenseMode, tr]);
 
   const getPitchCoords = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current!;

@@ -235,11 +235,11 @@ export const GUIDE_SECTIONS: readonly GuideSectionData[] = [
     badgeEn: 'LICENSE',
     watermark: 'FULL_SEAL',
     bulletsTr: [
-      'Lisans Yönetimi ekranına ZEPHYR-FULL kodu girildiğinde 18 ligdeki 350 kulüp, stadyum, teknik ekip ve 6.000+ oyuncu gerçek isimleriyle oynanır.',
+      'Lisans Yönetimi ekranına ZEPHYR-FULL kodu girildiğinde 18 ligdeki 350 kulüp, stadyum, teknik ekip ve {PLAYER_COUNT} oyuncu gerçek isimleriyle oynanır.',
       'No Data modunda kurgusal isimler ve özel çizilmiş vektör armalar kullanılır.',
     ],
     bulletsEn: [
-      'Entering ZEPHYR-FULL in License Management unlocks real names across 18 leagues, 350 clubs, stadiums, staff, and 6,000+ players.',
+      'Entering ZEPHYR-FULL in License Management unlocks real names across 18 leagues, 350 clubs, stadiums, staff, and {PLAYER_COUNT} players.',
       'No Data mode uses fictionalized names paired with bespoke vector crests.',
     ],
     detailSummaryTr:
@@ -256,6 +256,19 @@ export const GUIDE_SECTIONS: readonly GuideSectionData[] = [
     ],
   },
 ];
+
+export function formatGuideBullet(
+  text: string,
+  playerCount: number | undefined,
+  language: 'tr' | 'en' | string = 'tr'
+): string {
+  if (!text.includes('{PLAYER_COUNT}')) return text;
+  const locale = language === 'tr' ? 'tr-TR' : 'en-US';
+  if (typeof playerCount === 'number' && Number.isFinite(playerCount) && playerCount > 0) {
+    return text.replace(/\{PLAYER_COUNT\}/g, playerCount.toLocaleString(locale));
+  }
+  return text.replace(/\{PLAYER_COUNT\}\s*/g, '');
+}
 
 export function filterGuideSections(
   sections: readonly GuideSectionData[],

@@ -1,11 +1,91 @@
 import type { ChangelogEntry } from '../engine/whatsNew';
 
 /** Yeni sürüm çıkarken: APP_VERSION'ı artır ve yeni sürüm kaydını listenin başına ekle. */
-export const APP_VERSION = '27.40.6';
+export const APP_VERSION = '27.40.8';
 
 const t = (tr: string, en: string) => ({ tr, en });
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '27.40.8',
+    date: '30.12.2026',
+    title: t(
+      'Günlük QA Düzeltmeleri: Form Kartları, Sayaç Formatı, Dil Birliği ve Arayüz Simetrisi',
+      'Daily QA Fixes: Form Cards, Counter Formatting, Language Consistency & Layout Symmetry',
+    ),
+    items: [
+      t(
+        'Takım Raporu\'ndaki "En Formda 3 Oyuncu" ve "Formsuz 3 Oyuncu" kartlarının veri alanları ve etiketleri eşitlendi; henüz maç oynanmadığında veya tüm formlar eşitken bilgilendirici boş durum eklendi.',
+        'Aligned data fields and labels on both Team Report form cards and added a clean empty state when no matches have been played or all forms are equal.',
+      ),
+      t(
+        'Kılavuz ve Transfer ekranlarındaki toplam oyuncu sayısı tek kaynaktan beslenecek şekilde eşitlendi; oyuncu ve sözleşme sayaçlarına Türkçe binlik ayraç (9.494, 2.167) eklendi.',
+        'Unified the Guide and Transfer total player pool count from a single source and formatted player and contract counters with locale thousands separators.',
+      ),
+      t(
+        'Gelen Kutusu\'ndaki "Baş Gözlemci" unvanındaki İngilizce parantez kaldırıldı; Genel Bakış ve Fikstür maç kartlarındaki "V / VS" farkı "VS" olarak standartlaştırıldı.',
+        'Removed the English parenthetical from the Inbox Chief Scout sender title and standardized match card separators to "VS".',
+      ),
+      t(
+        'Aktif Ligler çubuğunda hem sol hem sağ kaydırma okunun kenar geçişi yumuşatıldı.',
+        'Smoothed both left and right edge scroll fades on the Active Leagues bar.',
+      ),
+      t(
+        'Kılavuz ekranındaki 2 sütunlu kart düzeni simetrik hale getirildi.',
+        'Balanced the 2-column card layout on the Guide screen by spanning the trailing odd card across both columns.',
+      ),
+    ],
+  },
+  {
+    version: '27.40.7',
+    date: '27.12.2026',
+    title: t(
+      'Günlük QA Düzeltmeleri: Türkçe Tutarlılık, Takım Raporu Hesabı, Taktik ve Arayüz Cilası',
+      'Daily QA Fixes: Turkish Consistency, Team Report Math, Tactics & UI Polish',
+    ),
+    items: [
+      t(
+        '[Hata Düzeltmesi] Takım Raporu "Kadro Ort. GÜÇ" değeri mevki grubu kartlarıyla (kaleci/savunma/orta saha/hücum) eşitlenerek 82.4 olarak düzeltildi; tüm kadro ortalaması (78.8) parantez içinde ayrıca gösteriliyor.',
+        '[Bug Fix] Aligned Team Report average rating (82.4) with the four line cards, keeping the full-squad average (78.8) shown in parentheses.',
+      ),
+      t(
+        '[Hata Düzeltmesi] Ekran ve sekme geçişlerinde (ör. Taktik → Kılavuz / Ayarlar / Takım Raporu) hem içerik alanının hem pencerenin kaydırma konumu otomatik olarak en başa (0) sıfırlanıyor.',
+        '[Bug Fix] Navigation and tab switches now automatically reset both the main workspace scroll container and window scroll to top (0).',
+      ),
+      t(
+        '[Hata Düzeltmesi] Gelen Kutusu açıldığında sağ panelde gösterilen ilk mesaj ve başka mesaja geçildiğinde önceki mesaj otomatik olarak okundu işaretleniyor.',
+        '[Bug Fix] Inbox now automatically marks the initially displayed message as read on open and marks the previously active message as read when switching.',
+      ),
+      t(
+        '[Hata Düzeltmesi] Kılavuz "07 – FULL LİSANS" bölümündeki oyuncu havuzu sayısı canlı Transfer havuzuyla eşitlenerek "9.493 oyuncu" olarak güncellendi.',
+        '[Bug Fix] Updated the Guide "07 – FULL LİSANS" player pool count to match the live Transfer market (9,493 players).',
+      ),
+      t(
+        '[Türkçeleştirme] Albüm & Başarımlar kategori etiketleri Türkçeleştirildi (Maç, Transfer, Yönetim, Zorlu), "Akademi Meyvesi" kartında "OVR" → "GÜÇ" yapıldı, 3D/2D Taktik sahası mevki rozetlerinde "CDM" → "MDO" dahil Türkçe kısaltmalar uygulandı ve Takım Raporu’nda "vs" → "—" olarak değiştirildi.',
+        '[Localization] Localized achievement category badges (Maç, Transfer, Yönetim, Zorlu), changed "OVR" to "GÜÇ" on the Academy card, applied Turkish pitch abbreviations (including CDM → MDO) on 2D/3D Tactics pitches, and replaced "vs" with "—" in Team Report.',
+      ),
+      t(
+        '[Arayüz İyileştirmesi] 2D modunda veya WebGL kullanılamadığında başlık "2D Taktik Sahası" olarak güncellendi; "SAHA İÇİ İLK 11" kartlarında GÜÇ/Uyum/Kondisyon satırındaki kırpılma giderildi; oyuncu seçim kutularına sağ boşluk eklendi.',
+        '[UI Polish] Tactics heading now reads "2D Taktik Sahası" in 2D/no-WebGL mode, fixed clipped meta rows on First XI cards, and added right padding to player select dropdowns.',
+      ),
+      t(
+        '[Arayüz İyileştirmesi] Transfer filtre satırındaki 6 sekmenin masaüstünde (1280×800) tek satıra sığması sağlandı; Genel Bakış bütçe kartı "Kalan Bütçe (Yönetim Sınırı)" yapıldı; Puan Durumu renk açıklaması yalnızca Puan Tablosu sekmesinde gösteriliyor; Takım Raporu "Hücum & Kanatlar" kırpılması yıldızları alt satıra alarak giderildi.',
+        '[UI Polish] Fitted all 6 Transfer filter tabs on a single desktop row, renamed Dashboard budget card to "Kalan Bütçe (Yönetim Sınırı)", restricted standings zone legend to the Table tab, and stacked stars below "Hücum & Kanatlar" to prevent truncation.',
+      ),
+      t(
+        '[Arayüz & Simetri] Hazır Taktik Sistemi, Diziliş ("Özel (Serbest Diziliş)") ve Albüm & Başarımlar (15. "İstikrar Abidesi" başarımıyla 3×5) ızgaraları simetrik hale getirildi; Ayarlar’da ses kaydırıcı renkleri (#b7ff4a) eşitlendi ve 3D Grafik Kalitesi yanındaki boş sütun "3D Sahada Oyuncu İsimleri" ile dolduruldu.',
+        '[UI & Symmetry] Balanced Tactical Presets, Formations ("Özel (Serbest Diziliş)"), and Achievements (15th "İstikrar Abidesi" achievement for a 3×5 grid); unified Settings slider accents (#b7ff4a) and filled the empty column beside 3D Graphics Quality.',
+      ),
+      t(
+        '[Yeni Özellik] Gol Krallığı sekmesine Gol / Asist / G+A / GÜÇ sıralama butonları, G+A sütunu ve Türkçe mevki kısaltmaları eklendi.',
+        '[New Feature] Added Goals / Assists / G+A / GÜÇ sorting buttons, a G+A column, and Turkish role codes to the Top Scorers tab.',
+      ),
+      t(
+        '[Yeni Özellik] Takım Raporu ekranına "En Formda 3 Oyuncu" ve "Formsuz 3 Oyuncu" özet kartları eklendi; Gelen Kutusu "Tümünü Okundu İşaretle" butonu doğrulandı.',
+        '[New Feature] Added "Top 3 In-Form" and "Out-of-Form 3" player cards to Team Report and verified Inbox "Mark All Read".',
+      ),
+    ],
+  },
   {
     version: '27.40.6',
     date: '27.12.2026',

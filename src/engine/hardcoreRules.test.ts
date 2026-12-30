@@ -538,6 +538,37 @@ test('team training, scout reports, medical intervention, press questions, team 
   assert.equal(tReport.lines.length, 4);
   assert.ok(tReport.avgOvr > 78);
 
+  const preSeasonReport = buildTeamReport(barca, llClubs, { matchesPlayed: 0 });
+  assert.equal(preSeasonReport.hasFormData, false);
+  assert.equal(preSeasonReport.topInForm.length, 0);
+  assert.equal(preSeasonReport.outOfForm.length, 0);
+
+  const equalFormClub = {
+    ...barca,
+    players: barca.players.map((p) => ({
+      ...p,
+      condition: 100,
+      morale: 75,
+      sharpness: 75,
+      injuredWeeks: 0,
+    })),
+  };
+  const equalFormReport = buildTeamReport(equalFormClub, llClubs, { matchesPlayed: 5 });
+  assert.equal(equalFormReport.hasFormData, false);
+  assert.equal(equalFormReport.topInForm.length, 0);
+  assert.equal(equalFormReport.outOfForm.length, 0);
+
+  const variedFormClub = {
+    ...equalFormClub,
+    players: equalFormClub.players.map((p, idx) =>
+      idx === 0 ? { ...p, condition: 100, morale: 95, sharpness: 95 } : idx === 1 ? { ...p, condition: 70, morale: 50, sharpness: 50 } : p
+    ),
+  };
+  const variedFormReport = buildTeamReport(variedFormClub, llClubs, { matchesPlayed: 5 });
+  assert.equal(variedFormReport.hasFormData, true);
+  assert.equal(variedFormReport.topInForm.length, 3);
+  assert.equal(variedFormReport.outOfForm.length, 3);
+
   const achs = createAchievementsCatalog();
   const evalAch = evaluateAchievements(achs, {
     wins: 1,

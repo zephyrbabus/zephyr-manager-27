@@ -38,7 +38,7 @@ test('Turkish role abbreviations and goal/assist tooltip labels format accuratel
     ['CB', 'STP'],
     ['LB', 'SLB'],
     ['RB', 'SĞB'],
-    ['CDM', 'ÖLB'],
+    ['CDM', 'MDO'],
     ['CM', 'MO'],
     ['LM', 'SLO'],
     ['RM', 'SĞO'],

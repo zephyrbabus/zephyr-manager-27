@@ -2311,8 +2311,22 @@ export function generateScoutReport(
 
 // Sağlık Merkezi müdahale hesabı ./injuryEngine modülünden re-export edilir.
 
+export interface TeamReportFormEntry {
+  playerId: string;
+  name: string;
+  fictionalName: string;
+  role: PlayerRole;
+  ovr: number;
+  condition: number;
+  morale: number;
+  sharpness: number;
+  formScore: number;
+  injuredWeeks: number;
+}
+
 export interface TeamReportSummary {
   avgOvr: number;
+  fullSquadAvgOvr: number;
   avgAge: number;
   totalWeeklyWage: number;
   wageUsagePct: number;
@@ -2326,9 +2340,22 @@ export interface TeamReportSummary {
   }>;
   strengths: string[];
   weaknesses: string[];
+  topInForm: TeamReportFormEntry[];
+  outOfForm: TeamReportFormEntry[];
+  hasFormData: boolean;
 }
 
-export function buildTeamReport(club: Club, leagueClubs: Club[]): TeamReportSummary {
+export function computePlayerFormScore(p: Player): number {
+  const base = p.condition * 0.35 + p.morale * 0.35 + p.sharpness * 0.3;
+  const penalty = p.injuredWeeks > 0 ? Math.min(25, p.injuredWeeks * 6) : 0;
+  return Math.max(0, Math.min(100, Math.round(base - penalty)));
+}
+
+export function buildTeamReport(
+  club: Club,
+  leagueClubs: Club[],
+  options?: { matchesPlayed?: number }
+): TeamReportSummary {
   const groups: Array<{ group: 'GK' | 'DEF' | 'MID' | 'FWD'; label: string }> = [
     { group: 'GK', label: 'Kaleciler' },
     { group: 'DEF', label: 'Savunma Hattı' },
@@ -2363,9 +2390,9 @@ export function buildTeamReport(club: Club, leagueClubs: Club[]): TeamReportSumm
   const weaknesses: string[] = [];
   for (const l of lines) {
     if (l.avgOvr >= l.leagueAvg + 2.5) {
-      strengths.push(`${l.label} lig ortalamasının üzerinde (${l.avgOvr} vs ${l.leagueAvg})`);
+      strengths.push(`${l.label} lig ortalamasının üzerinde (${l.avgOvr} — Lig ${l.leagueAvg})`);
     } else if (l.avgOvr < l.leagueAvg - 1.5) {
-      weaknesses.push(`${l.label} lig ortalamasının gerisinde (${l.avgOvr} vs ${l.leagueAvg})`);
+      weaknesses.push(`${l.label} lig ortalamasının gerisinde (${l.avgOvr} — Lig ${l.leagueAvg})`);
     }
     if ((l.group === 'GK' && l.count < 2) || (l.group !== 'GK' && l.count < 5)) {
       weaknesses.push(`${l.label} derinliği kritik düzeyde az (${l.count} oyuncu)`);
@@ -2380,14 +2407,49 @@ export function buildTeamReport(club: Club, leagueClubs: Club[]): TeamReportSumm
   if (strengths.length === 0) strengths.push('Kadro dengesi istikrarlı ve uyumlu.');
   if (weaknesses.length === 0) weaknesses.push('Belirgin yapısal zafiyet görülmüyor; kondisyona odaklanın.');
 
+  const formEntries: TeamReportFormEntry[] = club.players.map((p) => ({
+    playerId: p.id,
+    name: p.realName,
+    fictionalName: p.fictionalName,
+    role: p.naturalRole,
+    ovr: p.ovr,
+    condition: p.condition,
+    morale: p.morale,
+    sharpness: p.sharpness,
+    formScore: computePlayerFormScore(p),
+    injuredWeeks: p.injuredWeeks,
+  }));
+  const uniqueFormScores = new Set(formEntries.map((e) => e.formScore));
+  const matchesPlayedOk =
+    typeof options?.matchesPlayed === 'number' ? options.matchesPlayed > 0 : true;
+  const hasFormData = formEntries.length >= 2 && matchesPlayedOk && uniqueFormScores.size > 1;
+  const byBestForm = hasFormData
+    ? [...formEntries].sort(
+        (a, b) => b.formScore - a.formScore || b.ovr - a.ovr || a.name.localeCompare(b.name, 'tr')
+      )
+    : [];
+  const topInForm = hasFormData ? byBestForm.slice(0, 3) : [];
+  const topIds = new Set(topInForm.map((e) => e.playerId));
+  const outOfForm = hasFormData
+    ? [...formEntries]
+        .filter((e) => !topIds.has(e.playerId))
+        .sort((a, b) => a.formScore - b.formScore || a.condition - b.condition || a.ovr - b.ovr)
+        .slice(0, 3)
+    : [];
+
+  const activeLineAvgs = lines.filter((l) => l.count > 0).map((l) => l.avgOvr);
   return {
-    avgOvr: avg(club.players.map((p) => p.ovr)),
+    avgOvr: avg(activeLineAvgs),
+    fullSquadAvgOvr: avg(club.players.map((p) => p.ovr)),
     avgAge: avg(club.players.map((p) => p.age)),
     totalWeeklyWage,
     wageUsagePct,
     lines,
     strengths,
     weaknesses,
+    topInForm,
+    outOfForm,
+    hasFormData,
   };
 }
 
@@ -2426,6 +2488,7 @@ export function evaluateAchievements(
     wonderkid_rise: stats.youthOvrGains,
     board_darling: stats.boardConfidence,
     full_license: stats.licenseFull ? 1 : 0,
+    steady_winner: stats.wins,
   };
 
   const newlyUnlocked: AchievementDef[] = [];

@@ -830,6 +830,7 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
                 <div className="flex items-center gap-2.5 min-w-0">
                   <ManagerPortraitSvg
                     appearance={manager.appearance}
+                    age={manager.age}
                     photoUrl={manager.customPhotoDataUrl}
                     size={32}
                   />

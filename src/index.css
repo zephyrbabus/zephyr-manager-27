@@ -175,4 +175,70 @@ body[data-perf="low"] *::after {
   animation: zmMenuEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Sinematik açılış (intro) hafif GPU animasyonları */
+@keyframes zmSpotlightLeft {
+  0% {
+    transform: translate(-10%, -6%) rotate(-18deg) scale(0.95);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate(6%, 2%) rotate(-10deg) scale(1.06);
+    opacity: 0.52;
+  }
+  100% {
+    transform: translate(12%, 4%) rotate(-6deg) scale(1.0);
+    opacity: 0.22;
+  }
+}
 
+@keyframes zmSpotlightRight {
+  0% {
+    transform: translate(10%, -4%) rotate(18deg) scale(0.95);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate(-6%, 2%) rotate(10deg) scale(1.06);
+    opacity: 0.46;
+  }
+  100% {
+    transform: translate(-12%, 4%) rotate(6deg) scale(1.0);
+    opacity: 0.20;
+  }
+}
+
+@keyframes zmShineSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.zm-spotlight-l {
+  animation: zmSpotlightLeft 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.zm-spotlight-r {
+  animation: zmSpotlightRight 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.zm-shine-sweep {
+  animation: zmShineSweep 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zm-spotlight-l,
+  .zm-spotlight-r,
+  .zm-shine-sweep {
+    animation: none !important;
+  }
+}

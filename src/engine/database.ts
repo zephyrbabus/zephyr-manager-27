@@ -2409,9 +2409,10 @@ export function createAchievementsCatalog(): AchievementDef[] {
     { id: 'training_master', title: 'İdman Sahası Mimarı', description: 'Haftalık özel takım antrenmanı programı uygula.', category: 'MANAGEMENT', unlocked: false, progress: 0, target: 1 },
     { id: 'press_ace', title: 'Medya Ustası', description: 'Basın toplantısında gazetecilerin sorularını başarıyla yanıtla.', category: 'MANAGEMENT', unlocked: false, progress: 0, target: 1 },
     { id: 'staff_upgrade', title: 'Elit Teknik Ekip', description: 'Kulüp kadrosuna yeni bir teknik ekip uzmanı kazandır.', category: 'MANAGEMENT', unlocked: false, progress: 0, target: 1 },
-    { id: 'wonderkid_rise', title: 'Akademi Meyvesi', description: '21 yaş altı bir genç oyuncunun OVR değerini +1 yükselt.', category: 'HARDCORE', unlocked: false, progress: 0, target: 1 },
+    { id: 'wonderkid_rise', title: 'Akademi Meyvesi', description: '21 yaş altı bir genç oyuncunun GÜÇ değerini +1 yükselt.', category: 'HARDCORE', unlocked: false, progress: 0, target: 1 },
     { id: 'board_darling', title: 'Yönetimin Gözdesi', description: 'Yönetim kurulu güvenini %85 üzerine çıkar.', category: 'HARDCORE', unlocked: false, progress: 0, target: 85 },
     { id: 'full_license', title: 'Tam Lisanslı Efsane', description: 'ZEPHYR-FULL lisans kodunu aktif et.', category: 'HARDCORE', unlocked: false, progress: 0, target: 1 },
+    { id: 'steady_winner', title: 'İstikrar Abidesi', description: 'Kariyerinde toplam 20 resmi lig galibiyetine ulaş.', category: 'HARDCORE', unlocked: false, progress: 0, target: 20 },
   ];
 }
 

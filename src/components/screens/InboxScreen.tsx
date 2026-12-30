@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   CheckCheck,
@@ -59,6 +59,11 @@ function getCategoryIcon(cat: InboxCategory) {
   }
 }
 
+function normalizeInboxSender(sender: string, tr: boolean): string {
+  if (!tr) return sender;
+  return sender.replace(/\s*\(Chief Scout\)\s*/gi, ' ').trim();
+}
+
 export const InboxScreen: React.FC<InboxScreenProps> = ({
   messages,
   language,
@@ -100,8 +105,17 @@ export const InboxScreen: React.FC<InboxScreenProps> = ({
     );
   }, [filtered, messages, selectedId]);
 
+  useEffect(() => {
+    if (activeMessage && !activeMessage.read) {
+      onMarkRead(activeMessage.id);
+    }
+  }, [activeMessage, onMarkRead]);
+
   const handleSelectMessage = (msg: InboxMessage) => {
     soundEngine.playClick();
+    if (activeMessage && !activeMessage.read) {
+      onMarkRead(activeMessage.id);
+    }
     setSelectedId(msg.id);
     if (!msg.read) {
       onMarkRead(msg.id);
@@ -243,7 +257,7 @@ export const InboxScreen: React.FC<InboxScreenProps> = ({
                     </div>
 
                     <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-slate-400">
-                      <span className="truncate">{msg.sender}</span>
+                      <span className="truncate">{normalizeInboxSender(msg.sender, tr)}</span>
                       <span className="truncate text-slate-500">{msg.senderRole}</span>
                     </div>
                   </button>
@@ -264,7 +278,7 @@ export const InboxScreen: React.FC<InboxScreenProps> = ({
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">
-                      <strong className="text-white">{activeMessage.sender}</strong> · {activeMessage.senderRole}
+                      <strong className="text-white">{normalizeInboxSender(activeMessage.sender, tr)}</strong> · {activeMessage.senderRole}
                     </div>
                     <h3 className="font-display font-bold text-xl text-white mt-1">
                       {activeMessage.subject}

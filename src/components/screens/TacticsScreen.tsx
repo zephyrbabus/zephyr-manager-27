@@ -151,10 +151,20 @@ export const TacticsScreen: React.FC<TacticsScreenProps> = ({
           <div className="px-5 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="font-display font-bold text-lg text-white">
-                {tr ? '3D Sürükle-Bırak Taktik Sahası' : '3D Drag-and-Drop Tactics Pitch'}
+                {viewMode === '2D' || webglUnsupported
+                  ? tr
+                    ? '2D Taktik Sahası'
+                    : '2D Tactics Pitch'
+                  : tr
+                  ? '3D Sürükle-Bırak Taktik Sahası'
+                  : '3D Drag-and-Drop Tactics Pitch'}
               </h2>
               <p className="text-xs text-slate-400">
-                {tr
+                {viewMode === '2D' || webglUnsupported
+                  ? tr
+                    ? '2D sahadaki oyuncuları tutup sürükleyerek mevkilerini değiştirin; alttan İlk 11, Yedek Kulübesi (9) ve Kadro Dışı planlayın.'
+                    : 'Drag players on the 2D pitch and manage Starters, 9-man Bench, and Reserves below.'
+                  : tr
                   ? '3D sahadaki oyuncuları tutup sürükleyerek mevkilerini değiştirin; alttan İlk 11, Yedek Kulübesi (9) ve Kadro Dışı planlayın.'
                   : 'Drag players on the 3D pitch and manage Starters, 9-man Bench, and Reserves below.'}
               </p>
@@ -231,6 +241,7 @@ export const TacticsScreen: React.FC<TacticsScreenProps> = ({
                       selectedSlotIndex={selectedSlot}
                       defensiveLine={tactics.defensiveLine}
                       licenseMode={licenseMode}
+                      language={language}
                       onSelectSlot={setSelectedSlot}
                       onMoveSlot={handleMoveSlot}
                     />
@@ -243,6 +254,7 @@ export const TacticsScreen: React.FC<TacticsScreenProps> = ({
                   selectedSlotIndex={selectedSlot}
                   defensiveLine={tactics.defensiveLine}
                   licenseMode={licenseMode}
+                  language={language}
                   topDownView={topDownView}
                   onSelectSlot={setSelectedSlot}
                   onMoveSlot={handleMoveSlot}
@@ -257,6 +269,7 @@ export const TacticsScreen: React.FC<TacticsScreenProps> = ({
                 selectedSlotIndex={selectedSlot}
                 defensiveLine={tactics.defensiveLine}
                 licenseMode={licenseMode}
+                language={language}
                 onSelectSlot={setSelectedSlot}
                 onMoveSlot={handleMoveSlot}
               />
@@ -292,15 +305,19 @@ export const TacticsScreen: React.FC<TacticsScreenProps> = ({
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-1.5">
-                {TACTICAL_STYLE_PRESETS.map((preset) => {
+                {TACTICAL_STYLE_PRESETS.map((preset, idx) => {
                   const active = (tactics.tacticalStyle ?? 'CONTROL_POSSESSION') === preset.id;
+                  const isLonelyLast =
+                    TACTICAL_STYLE_PRESETS.length % 2 === 1 && idx === TACTICAL_STYLE_PRESETS.length - 1;
                   return (
                     <button
                       key={preset.id}
                       type="button"
                       title={tr ? preset.summaryTr : preset.summaryEn}
                       onClick={() => handleStylePresetChange(preset.id)}
-                      className={`px-2.5 py-2 rounded-lg text-[11px] font-medium text-left leading-tight cursor-pointer transition-colors min-h-[34px] flex items-center ${
+                      className={`px-2.5 py-2 rounded-lg text-[11px] font-medium leading-tight cursor-pointer transition-colors min-h-[34px] flex items-center ${
+                        isLonelyLast ? 'col-span-2 justify-center text-center' : 'text-left'
+                      } ${
                         active
                           ? 'bg-[#00e5ff] text-[#080d11] font-bold'
                           : 'bg-[#080d11] text-slate-300 border border-white/10 hover:text-white'
@@ -317,19 +334,21 @@ export const TacticsScreen: React.FC<TacticsScreenProps> = ({
               <label className="block text-xs text-slate-400 mb-1.5">
                 {tr ? 'Diziliş (13 Diziliş + Özel)' : 'Formation (13 Presets + Custom)'}
               </label>
-              <div className="grid grid-cols-4 sm:grid-cols-5 xl:grid-cols-4 gap-1.5">
+              <div className="grid grid-cols-4 gap-1.5">
                 {(Object.keys(FORMATION_TEMPLATES) as FormationId[]).map((f) => (
                   <button
                     key={f}
                     type="button"
                     onClick={() => handleFormationChange(f)}
                     className={`py-1.5 px-1 rounded-lg font-mono-num text-[11px] font-bold cursor-pointer transition-colors truncate ${
+                      f === 'CUSTOM' ? 'col-span-full' : ''
+                    } ${
                       tactics.formation === f
                         ? 'bg-[#b7ff4a] text-[#080d11]'
                         : 'bg-[#080d11] text-slate-300 border border-white/10 hover:text-white'
                     }`}
                   >
-                    {f === 'CUSTOM' ? (tr ? 'Özel' : 'Custom') : f === '4-4-2-DIAMOND' ? '4-4-2 ♦' : f}
+                    {f === 'CUSTOM' ? (tr ? 'Özel (Serbest Diziliş)' : 'Custom (Free Layout)') : f === '4-4-2-DIAMOND' ? '4-4-2 ♦' : f}
                   </button>
                 ))}
               </div>
@@ -459,7 +478,7 @@ export const TacticsScreen: React.FC<TacticsScreenProps> = ({
                   aria-label="Oyuncu Değiştir"
                   value={activeSlot.playerId ?? ''}
                   onChange={(e) => handleAssignPlayer(e.target.value)}
-                  className="w-full rounded-lg bg-[#111b21] border border-white/10 px-2.5 py-2 text-xs text-white"
+                  className="w-full rounded-lg bg-[#111b21] border border-white/10 pl-2.5 pr-8 py-2 text-xs text-white truncate"
                 >
                   {club.players
                     .filter((p) => p.injuredWeeks === 0)
@@ -536,37 +555,43 @@ export const TacticsScreen: React.FC<TacticsScreenProps> = ({
                 return (
                   <div
                     key={slot.slotIndex}
-                    className={`p-2 rounded-lg border flex items-center justify-between gap-2 text-xs ${
+                    className={`p-2 rounded-lg border space-y-1 text-xs ${
                       isSelected ? 'bg-[#0a1128] border-[#b7ff4a]' : 'bg-[#111b21] border-white/5'
                     }`}
                   >
+                    <div className="flex items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedSlot(slot.slotIndex)}
+                        className="flex items-center gap-1.5 min-w-0 flex-1 text-left cursor-pointer"
+                      >
+                        <span className="font-mono-num font-bold text-[#00e5ff] w-9 shrink-0">
+                          {formatRoleLabel(slot.role, tr)}
+                        </span>
+                        <span className="text-white font-medium truncate">
+                          {getPlayerDisplayName(p, licenseMode)}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleZoneMove(p.id, 'BENCH')}
+                        title={tr ? 'Yedeğe Al' : 'Move to Bench'}
+                        className="px-1.5 py-0.5 rounded bg-[#080d11] border border-white/10 hover:border-[#00e5ff] text-[10px] text-slate-300 hover:text-[#00e5ff] flex items-center gap-1 shrink-0 cursor-pointer"
+                      >
+                        <ArrowDownCircle className="w-3 h-3" />
+                        <span>{tr ? 'Yedek' : 'Bench'}</span>
+                      </button>
+                    </div>
                     <button
                       type="button"
                       onClick={() => setSelectedSlot(slot.slotIndex)}
-                      className="flex items-center gap-1.5 min-w-0 flex-1 text-left cursor-pointer"
+                      className="w-full text-left pl-[42px] text-[10px] text-slate-400 font-mono-num flex flex-wrap items-center gap-x-1.5 cursor-pointer"
                     >
-                      <span className="font-mono-num font-bold text-[#00e5ff] w-9 shrink-0">
-                        {formatRoleLabel(slot.role, tr)}
-                      </span>
-                      <div className="min-w-0 flex-1 overflow-hidden">
-                        <div className="text-white font-medium truncate">
-                          {getPlayerDisplayName(p, licenseMode)}
-                        </div>
-                        <div className="text-[10px] text-slate-400 font-mono-num truncate">
-                          {tr
-                            ? `GÜÇ ${p.ovr} · %${compat} Uyum · %${p.condition} Kond.`
-                            : `OVR ${p.ovr} · ${compat}% Fit · ${p.condition}% Cond`}
-                        </div>
-                      </div>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleZoneMove(p.id, 'BENCH')}
-                      title={tr ? 'Yedeğe Al' : 'Move to Bench'}
-                      className="px-1.5 py-1 rounded bg-[#080d11] border border-white/10 hover:border-[#00e5ff] text-[10px] text-slate-300 hover:text-[#00e5ff] flex items-center gap-1 shrink-0 cursor-pointer"
-                    >
-                      <ArrowDownCircle className="w-3 h-3" />
-                      <span>{tr ? 'Yedek' : 'Bench'}</span>
+                      <span>{tr ? `GÜÇ ${p.ovr}` : `OVR ${p.ovr}`}</span>
+                      <span>·</span>
+                      <span>{tr ? `%${compat} Uyum` : `${compat}% Fit`}</span>
+                      <span>·</span>
+                      <span>{tr ? `%${p.condition} Kond.` : `${p.condition}% Cond`}</span>
                     </button>
                   </div>
                 );

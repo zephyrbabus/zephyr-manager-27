@@ -482,6 +482,27 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             </div>
           </div>
 
+          <div>
+            <label className="block text-xs text-slate-400 mb-1.5">
+              {tr ? '3D Sahada Oyuncu İsimleri' : '3D Player Nameplates'}
+            </label>
+            <button
+              type="button"
+              onClick={() =>
+                onUpdateSettings({ ...settings, showPlayerNamesIn3D: !settings.showPlayerNamesIn3D })
+              }
+              className="w-full py-2 px-3 rounded-lg bg-[#080d11] border border-white/10 text-xs font-medium text-white text-left cursor-pointer"
+            >
+              {settings.showPlayerNamesIn3D
+                ? tr
+                  ? 'Açık (Top Taşıyan Gösterilir)'
+                  : 'Visible'
+                : tr
+                ? 'Gizli'
+                : 'Hidden'}
+            </button>
+          </div>
+
           <div className="sm:col-span-2 p-3.5 rounded-xl bg-[#080d11] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="text-xs font-display font-bold text-[#b7ff4a]">
@@ -525,30 +546,9 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs text-slate-400 mb-1.5">
-              {tr ? '3D Sahada Oyuncu İsimleri' : '3D Player Nameplates'}
-            </label>
-            <button
-              type="button"
-              onClick={() =>
-                onUpdateSettings({ ...settings, showPlayerNamesIn3D: !settings.showPlayerNamesIn3D })
-              }
-              className="w-full py-2 px-3 rounded-lg bg-[#080d11] border border-white/10 text-xs font-medium text-white text-left cursor-pointer"
-            >
-              {settings.showPlayerNamesIn3D
-                ? tr
-                  ? 'Açık (Top Taşıyan Gösterilir)'
-                  : 'Visible'
-                : tr
-                ? 'Gizli'
-                : 'Hidden'}
-            </button>
-          </div>
-
-          <div>
             <div className="flex justify-between text-xs text-slate-400 mb-1.5">
               <span>{tr ? 'Menü Müziği Ses Seviyesi' : 'Menu Music Volume'}</span>
-              <span className="font-mono-num text-[#00e5ff] font-bold">
+              <span className="font-mono-num text-[#b7ff4a] font-bold">
                 {tr ? `%${settings.musicVolume}` : `${settings.musicVolume}%`}
               </span>
             </div>
@@ -558,7 +558,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               max={100}
               value={settings.musicVolume}
               onChange={(e) => onUpdateSettings({ ...settings, musicVolume: Number(e.target.value) })}
-              className="w-full accent-[#00e5ff]"
+              className="w-full accent-[#b7ff4a]"
             />
           </div>
 

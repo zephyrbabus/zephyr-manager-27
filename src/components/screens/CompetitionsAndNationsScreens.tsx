@@ -311,7 +311,7 @@ export const EuropeCupsScreen: React.FC<EuropeCupsScreenProps> = ({
                   clubMap.get(myClubCupFixtureThisWeek.fixture.homeClubId)!,
                   licenseMode
                 )}{' '}
-                vs{' '}
+                VS{' '}
                 {getClubDisplayName(
                   clubMap.get(myClubCupFixtureThisWeek.fixture.awayClubId)!,
                   licenseMode

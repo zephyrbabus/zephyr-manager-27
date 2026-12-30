@@ -611,7 +611,9 @@ export const AlbumAchievementsScreen: React.FC<AlbumAchievementsScreenProps> = (
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="text-[10px] font-mono-num uppercase tracking-wider text-[#00e5ff]">
-                      {ach.category}
+                      {tr
+                        ? { MATCH: 'Maç', TRANSFER: 'Transfer', MANAGEMENT: 'Yönetim', HARDCORE: 'Zorlu' }[ach.category]
+                        : { MATCH: 'Match', TRANSFER: 'Transfer', MANAGEMENT: 'Management', HARDCORE: 'Hardcore' }[ach.category]}
                     </div>
                     <h3 className="font-display font-bold text-base text-white mt-0.5">{ach.title}</h3>
                     <p className="text-xs text-slate-400 mt-1">{ach.description}</p>

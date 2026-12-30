@@ -117,7 +117,7 @@ export const ROLE_LABELS_TR: Record<string, string> = {
   RB: 'SĞB',
   LWB: 'SLKB',
   RWB: 'SĞKB',
-  CDM: 'ÖLB',
+  CDM: 'MDO',
   CM: 'MO',
   LM: 'SLO',
   RM: 'SĞO',

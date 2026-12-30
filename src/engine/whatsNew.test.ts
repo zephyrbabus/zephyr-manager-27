@@ -27,8 +27,10 @@ test('changelog tutarlılığı: sürümler benzersiz, yeniden eskiye sıralı, 
   for (let i = 1; i < v.length; i++) assert.ok(compareVersions(v[i - 1], v[i]) > 0, `${v[i - 1]} > ${v[i]} olmalı`);
   assert.equal(APP_VERSION, v[0], 'APP_VERSION en üstteki kayıtla aynı olmalı');
   assert.ok(CHANGELOG.length >= 5, 'Mevcut sürüm notları korunarak yeni sürüm kaydı eklenmeli');
-  assert.equal(CHANGELOG[0].version, '27.40.6');
-  assert.equal(CHANGELOG[0].date, '27.12.2026');
+  assert.equal(CHANGELOG[0].version, '27.40.8');
+  assert.equal(CHANGELOG[0].date, '30.12.2026');
+  assert.ok(CHANGELOG.some((c) => c.version === '27.40.7'), 'Önceki 27.40.7 kaydı korunmalı');
+  assert.ok(CHANGELOG.some((c) => c.version === '27.40.6'), 'Önceki 27.40.6 kaydı korunmalı');
   assert.ok(CHANGELOG.some((c) => c.version === '27.40.5'), 'Önceki 27.40.5 kaydı korunmalı');
   assert.ok(CHANGELOG.some((c) => c.version === '27.40.4'), 'Önceki 27.40.4 kaydı korunmalı');
   assert.ok(CHANGELOG.some((c) => c.version === '27.40.3'), 'Önceki 27.40.3 kaydı korunmalı');

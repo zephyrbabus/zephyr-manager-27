@@ -364,6 +364,7 @@ export const MatchdayScreen: React.FC<MatchdayScreenProps> = ({
             halfTimeBoost={halfTimeBoost}
             competitionId={competitionId}
             matchSeed={matchSeed}
+            managerProfile={manager}
             liveTelemetryRef={liveTelemetryRef}
             focusPlayerId={focusPlayerId}
             focusPlayerStartOnBenchMinute={focusPlayerStartOnBenchMinute}
@@ -1142,7 +1143,7 @@ export const MatchdayScreen: React.FC<MatchdayScreenProps> = ({
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
                     <ClubCrest club={homeClub} licenseMode={licenseMode} size={26} />
-                    <span className="font-mono-num text-[11px] text-slate-400">vs</span>
+                    <span className="font-mono-num text-[11px] text-slate-400">VS</span>
                     <ClubCrest club={awayClub} licenseMode={licenseMode} size={26} />
                   </div>
                 </div>
@@ -1151,7 +1152,7 @@ export const MatchdayScreen: React.FC<MatchdayScreenProps> = ({
               <div className="flex items-center justify-between gap-2.5">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="shrink-0">
-                    <ManagerPortraitSvg appearance={manager.appearance} photoUrl={manager.customPhotoDataUrl} size={44} />
+                    <ManagerPortraitSvg appearance={manager.appearance} age={manager.age} photoUrl={manager.customPhotoDataUrl} size={44} />
                   </div>
                   <div className="min-w-0">
                     <div className="text-[11px] sm:text-xs font-mono-num text-[#00e5ff] uppercase tracking-wider truncate">
@@ -1167,7 +1168,7 @@ export const MatchdayScreen: React.FC<MatchdayScreenProps> = ({
                       {sanitizeNameValue(`${manager.firstName ?? ''} ${manager.lastName ?? ''}`, 'Teknik Direktör')}
                     </h2>
                     <p className="text-[11px] sm:text-xs text-slate-400 truncate">
-                      {getClubDisplayName(homeClub, licenseMode)} vs {getClubDisplayName(awayClub, licenseMode)}
+                      {getClubDisplayName(homeClub, licenseMode)} VS {getClubDisplayName(awayClub, licenseMode)}
                     </p>
                   </div>
                 </div>
@@ -1699,7 +1700,7 @@ export const MatchResultScreen: React.FC<MatchResultScreenProps> = ({
       {/* Post-Match Team Talk */}
       <div className="p-4 rounded-xl bg-[#080d11] border border-white/10 space-y-3">
         <div className="flex items-center gap-3">
-          <ManagerPortraitSvg appearance={manager.appearance} photoUrl={manager.customPhotoDataUrl} size={44} />
+          <ManagerPortraitSvg appearance={manager.appearance} age={manager.age} photoUrl={manager.customPhotoDataUrl} size={44} />
           <div>
             <div className="text-xs font-semibold text-[#00e5ff] flex items-center gap-1.5">
               <MessageSquare className="w-3.5 h-3.5" />

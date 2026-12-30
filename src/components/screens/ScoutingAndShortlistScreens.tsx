@@ -122,8 +122,8 @@ export const ScoutingScreen: React.FC<ScoutingScreenProps> = ({
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
             {tr
-              ? `${LEAGUE_CATALOG.length} Lig veritabanından ${globalPool.length} oyuncu (Süper Lig, 1. Lig, 2. Lig Beyaz & Kırmızı, Premier League, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Belçika Pro League) · Baş Gözlemci: ${chiefScoutRating}`
-              : `${globalPool.length} players across ${LEAGUE_CATALOG.length} leagues · Chief Scout Rating: ${chiefScoutRating}`}
+              ? `${LEAGUE_CATALOG.length} Lig veritabanından ${globalPool.length.toLocaleString('tr-TR')} oyuncu (Süper Lig, 1. Lig, 2. Lig Beyaz & Kırmızı, Premier League, Championship, La Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Belçika Pro League) · Baş Gözlemci: ${chiefScoutRating}`
+              : `${globalPool.length.toLocaleString('en-US')} players across ${LEAGUE_CATALOG.length} leagues · Chief Scout Rating: ${chiefScoutRating}`}
           </p>
         </div>
 
@@ -135,7 +135,7 @@ export const ScoutingScreen: React.FC<ScoutingScreenProps> = ({
               tab === 'SEARCH' ? 'bg-[#b7ff4a] text-[#080d11]' : 'text-slate-300'
             }`}
           >
-            {tr ? `Oyuncu Arama (${filtered.length})` : `Player Search (${filtered.length})`}
+            {tr ? `Oyuncu Arama (${filtered.length.toLocaleString('tr-TR')})` : `Player Search (${filtered.length.toLocaleString('en-US')})`}
           </button>
           <button
             type="button"

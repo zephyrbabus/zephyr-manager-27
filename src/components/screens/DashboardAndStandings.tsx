@@ -23,7 +23,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { soundEngine } from '../../engine/audio';
-import { formatGoalAssistLabel } from '../../engine/displayFormat';
+import { formatGoalAssistLabel, formatRoleLabel } from '../../engine/displayFormat';
 import { TappableStatBadge } from '../TappableStatBadge';
 import { getLeagueMeta, getLeagueTotalWeeks } from '../../engine/database';
 import {
@@ -177,7 +177,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       <div className="space-y-6">
         <div className="rounded-xl bg-[#111b21] border border-white/10 p-6 flex flex-wrap items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <ManagerPortraitSvg appearance={manager.appearance} photoUrl={manager.customPhotoDataUrl} size={76} />
+            <ManagerPortraitSvg appearance={manager.appearance} age={manager.age} photoUrl={manager.customPhotoDataUrl} size={76} />
             <div>
               <div className="text-xs font-mono-num text-[#00e5ff] uppercase tracking-wider">
                 {tr ? 'Kulüpsüz Teknik Direktör (İş Arayışı)' : 'Unemployed Manager — Job Market'}
@@ -540,7 +540,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
           </div>
 
           <div className="mt-4 p-3 rounded-lg bg-[#080d11] border border-white/5 flex items-center gap-3">
-            <ManagerPortraitSvg appearance={manager.appearance} photoUrl={manager.customPhotoDataUrl} size={42} />
+            <ManagerPortraitSvg appearance={manager.appearance} age={manager.age} photoUrl={manager.customPhotoDataUrl} size={42} />
             <div className="min-w-0 text-xs">
               <div className="font-semibold text-white truncate">
                 {safeManagerName}
@@ -950,7 +950,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
         <div className="rounded-xl bg-[#111b21] border border-white/10 p-5 flex flex-col justify-between">
           <div>
-            <div className="text-xs text-slate-400">{tr ? 'Transfer Bütçesi' : 'Transfer Budget'}</div>
+            <div className="text-xs text-slate-400">{tr ? 'Kalan Bütçe (Yönetim Sınırı)' : 'Remaining Budget (Board Limit)'}</div>
             <div className="font-mono-num text-2xl font-bold text-[#b7ff4a] mt-1">
               {formatMoney(club.transferBudget)}
             </div>
@@ -1162,6 +1162,7 @@ export const StandingsScreen: React.FC<StandingsScreenProps> = ({
   const leagueName = leagueMeta.name;
   const totalWeeks = getLeagueTotalWeeks(leagueId, clubs.length);
   const [view, setView] = useState<'TABLE' | 'FIXTURES' | 'SCORERS'>(initialView);
+  const [scorerSort, setScorerSort] = useState<'GOALS' | 'ASSISTS' | 'GA' | 'OVR'>('GOALS');
   const [selectedWeek, setSelectedWeek] = useState<number>(() => Math.min(totalWeeks, currentWeek));
   const leaguesScrollRef = useRef<HTMLDivElement | null>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -1176,9 +1177,17 @@ export const StandingsScreen: React.FC<StandingsScreenProps> = ({
 
   useEffect(() => {
     updateLeagueScrollState();
+    const rafId = window.requestAnimationFrame(updateLeagueScrollState);
+    const el = leaguesScrollRef.current;
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateLeagueScrollState) : null;
+    if (el && ro) ro.observe(el);
     const onResize = () => updateLeagueScrollState();
     window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      window.removeEventListener('resize', onResize);
+    };
   }, [activeLeagues, leagueId]);
 
   const scrollLeaguesBy = (delta: number) => {
@@ -1198,9 +1207,22 @@ export const StandingsScreen: React.FC<StandingsScreenProps> = ({
   const topPlayers = useMemo(() => {
     const all = clubs.flatMap((c) => c.players.map((p) => ({ player: p, club: c })));
     return all
-      .sort((a, b) => b.player.goals - a.player.goals || b.player.assists - a.player.assists || b.player.ovr - a.player.ovr)
+      .sort((a, b) => {
+        if (scorerSort === 'ASSISTS') {
+          return b.player.assists - a.player.assists || b.player.goals - a.player.goals || b.player.ovr - a.player.ovr;
+        }
+        if (scorerSort === 'GA') {
+          const gaB = b.player.goals + b.player.assists;
+          const gaA = a.player.goals + a.player.assists;
+          return gaB - gaA || b.player.goals - a.player.goals || b.player.ovr - a.player.ovr;
+        }
+        if (scorerSort === 'OVR') {
+          return b.player.ovr - a.player.ovr || b.player.goals - a.player.goals || b.player.assists - a.player.assists;
+        }
+        return b.player.goals - a.player.goals || b.player.assists - a.player.assists || b.player.ovr - a.player.ovr;
+      })
       .slice(0, 20);
-  }, [clubs]);
+  }, [clubs, scorerSort]);
 
   const weekFixtures = useMemo(
     () => fixtures.filter((f) => f.week === selectedWeek),
@@ -1226,17 +1248,26 @@ export const StandingsScreen: React.FC<StandingsScreenProps> = ({
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
-          <div className="relative flex-1 min-w-0">
+          <div className="relative flex-1 min-w-0 overflow-hidden">
             {canScrollLeft && (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 w-8 z-10 bg-gradient-to-r from-[#0c1419] via-[#0c1419]/80 to-transparent"
+                data-testid="active-leagues-fade-left"
+                className="pointer-events-none absolute inset-y-0 left-0 w-14 z-10 bg-gradient-to-r from-[#0c1317] via-[#0c1317]/85 to-transparent"
               />
             )}
             <div
               ref={leaguesScrollRef}
               onScroll={updateLeagueScrollState}
-              className="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth"
+              className={`flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth ${
+                canScrollLeft && canScrollRight
+                  ? '[mask-image:linear-gradient(to_right,transparent,black_48px,black_calc(100%-48px),transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_48px,black_calc(100%-48px),transparent)]'
+                  : canScrollLeft
+                  ? '[mask-image:linear-gradient(to_right,transparent,black_48px,black_100%)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_48px,black_100%)]'
+                  : canScrollRight
+                  ? '[mask-image:linear-gradient(to_right,black_0%,black_calc(100%-48px),transparent)] [-webkit-mask-image:linear-gradient(to_right,black_0%,black_calc(100%-48px),transparent)]'
+                  : ''
+              }`}
             >
               {visibleLeagues.map((lid) => {
                 const lm = getLeagueMeta(lid);
@@ -1260,7 +1291,8 @@ export const StandingsScreen: React.FC<StandingsScreenProps> = ({
             {canScrollRight && (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 right-0 w-8 z-10 bg-gradient-to-l from-[#0c1419] via-[#0c1419]/80 to-transparent"
+                data-testid="active-leagues-fade-right"
+                className="pointer-events-none absolute inset-y-0 right-0 w-14 z-10 bg-gradient-to-l from-[#0c1317] via-[#0c1317]/85 to-transparent"
               />
             )}
           </div>
@@ -1296,9 +1328,11 @@ export const StandingsScreen: React.FC<StandingsScreenProps> = ({
               ? `${leagueMeta.shortName} Gol & Asist Krallığı`
               : `${leagueMeta.shortName} Top Scorers`}
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
-            {leagueMeta.zones.map((z) => (tr ? z.labelTr : z.labelEn)).join(' · ')}
-          </p>
+          {view === 'TABLE' && (
+            <p className="text-xs text-slate-400 mt-0.5">
+              {leagueMeta.zones.map((z) => (tr ? z.labelTr : z.labelEn)).join(' · ')}
+            </p>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#080d11] border border-white/10">
@@ -1532,7 +1566,7 @@ export const StandingsScreen: React.FC<StandingsScreenProps> = ({
                     </div>
 
                     <div className="font-mono-num font-bold text-sm px-2.5 py-1 rounded bg-[#111b21] text-white shrink-0">
-                      {f.played ? `${f.homeGoals} - ${f.awayGoals}` : 'v'}
+                      {f.played ? `${f.homeGoals} - ${f.awayGoals}` : 'VS'}
                     </div>
 
                     <div className="flex items-center justify-end gap-2 min-w-0 flex-1 text-right">
@@ -1550,49 +1584,83 @@ export const StandingsScreen: React.FC<StandingsScreenProps> = ({
       )}
 
       {view === 'SCORERS' && (
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-white/10 text-xs text-slate-400">
-                <th className="py-3 px-4 w-12">#</th>
-                <th className="py-3 px-4">{tr ? 'Oyuncu' : 'Player'}</th>
-                <th className="py-3 px-4">{tr ? 'Kulüp' : 'Club'}</th>
-                <th className="py-3 px-3 text-right font-mono-num">{tr ? 'GÜÇ' : 'OVR'}</th>
-                <th className="py-3 px-3 text-right font-mono-num">{tr ? 'Gol' : 'Goals'}</th>
-                <th className="py-3 px-4 text-right font-mono-num">{tr ? 'Asist' : 'Assists'}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/5">
-              {topPlayers.map(({ player, club }, idx) => (
-                <tr key={player.id} className="hover:bg-white/[0.02]">
-                  <td className="py-3 px-4 font-mono-num font-bold text-slate-300">{idx + 1}</td>
-                  <td className="py-3 px-4">
-                    <div className="flex items-center gap-3">
-                      <PlayerAvatarSvg
-                        appearance={player.appearance}
-                        shirtColor={club.primaryColor}
-                        accentColor={club.accentColor}
-                        size={34}
-                      />
-                      <div>
-                        <div className="font-medium text-white">{getPlayerDisplayName(player, licenseMode)}</div>
-                        <div className="text-[11px] text-slate-400">{player.naturalRole}</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="py-3 px-4">
-                    <div className="flex items-center gap-2 text-xs text-slate-300">
-                      <ClubCrest club={club} licenseMode={licenseMode} size={24} />
-                      <span>{getClubDisplayName(club, licenseMode)}</span>
-                    </div>
-                  </td>
-                  <td className="py-3 px-3 text-right font-mono-num text-[#00e5ff]">{player.ovr}</td>
-                  <td className="py-3 px-3 text-right font-mono-num font-bold text-[#b7ff4a]">{player.goals}</td>
-                  <td className="py-3 px-4 text-right font-mono-num text-white">{player.assists}</td>
-                </tr>
+        <div>
+          <div className="px-4 sm:px-6 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 bg-[#080d11]/40">
+            <span className="text-xs text-slate-400">
+              {tr ? 'Sıralama Kriteri:' : 'Sort By:'}
+            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {(
+                [
+                  ['GOALS', tr ? 'Gol' : 'Goals'],
+                  ['ASSISTS', tr ? 'Asist' : 'Assists'],
+                  ['GA', 'G+A'],
+                  ['OVR', tr ? 'GÜÇ' : 'OVR'],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setScorerSort(key)}
+                  className={`px-3 py-1 rounded-md text-xs font-bold cursor-pointer transition-colors ${
+                    scorerSort === key
+                      ? 'bg-[#00e5ff] text-[#080d11]'
+                      : 'bg-[#080d11] text-slate-300 border border-white/10 hover:text-white'
+                  }`}
+                >
+                  {label}
+                </button>
               ))}
-            </tbody>
-          </table>
+            </div>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-white/10 text-xs text-slate-400">
+                  <th className="py-3 px-4 w-12">#</th>
+                  <th className="py-3 px-4">{tr ? 'Oyuncu' : 'Player'}</th>
+                  <th className="py-3 px-4">{tr ? 'Kulüp' : 'Club'}</th>
+                  <th className="py-3 px-3 text-right font-mono-num">{tr ? 'GÜÇ' : 'OVR'}</th>
+                  <th className="py-3 px-3 text-right font-mono-num">{tr ? 'Gol' : 'Goals'}</th>
+                  <th className="py-3 px-3 text-right font-mono-num">{tr ? 'Asist' : 'Assists'}</th>
+                  <th className="py-3 px-4 text-right font-mono-num">G+A</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/5">
+                {topPlayers.map(({ player, club }, idx) => (
+                  <tr key={player.id} className="hover:bg-white/[0.02]">
+                    <td className="py-3 px-4 font-mono-num font-bold text-slate-300">{idx + 1}</td>
+                    <td className="py-3 px-4">
+                      <div className="flex items-center gap-3">
+                        <PlayerAvatarSvg
+                          appearance={player.appearance}
+                          shirtColor={club.primaryColor}
+                          accentColor={club.accentColor}
+                          size={34}
+                        />
+                        <div>
+                          <div className="font-medium text-white">{getPlayerDisplayName(player, licenseMode)}</div>
+                          <div className="text-[11px] text-slate-400">{formatRoleLabel(player.naturalRole, tr)}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="py-3 px-4">
+                      <div className="flex items-center gap-2 text-xs text-slate-300">
+                        <ClubCrest club={club} licenseMode={licenseMode} size={24} />
+                        <span>{getClubDisplayName(club, licenseMode)}</span>
+                      </div>
+                    </td>
+                    <td className="py-3 px-3 text-right font-mono-num text-[#00e5ff]">{player.ovr}</td>
+                    <td className="py-3 px-3 text-right font-mono-num font-bold text-[#b7ff4a]">{player.goals}</td>
+                    <td className="py-3 px-3 text-right font-mono-num text-white">{player.assists}</td>
+                    <td className="py-3 px-4 text-right font-mono-num font-bold text-amber-300">
+                      {player.goals + player.assists}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </div>

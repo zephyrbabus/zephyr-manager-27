@@ -66,7 +66,7 @@ import { LicenseScreen, SettingsScreen } from './components/screens/LicenseAndSe
 import { ManagerSetupScreen } from './components/screens/ManagerSetupScreen';
 import { MatchdayScreen, MatchResultScreen } from './components/screens/MatchdayAndResult';
 import { ScoutingScreen, ShortlistScreen } from './components/screens/ScoutingAndShortlistScreens';
-import { MainMenuScreen, SplashScreen } from './components/screens/SplashAndMenu';
+import { INTRO_SESSION_KEY, MainMenuScreen, SplashScreen } from './components/screens/SplashAndMenu';
 import { SquadScreen } from './components/screens/SquadScreen';
 import { TacticsScreen } from './components/screens/TacticsScreen';
 import { FinanceScreen, TransfersScreen } from './components/screens/TransfersAndFinance';
@@ -153,7 +153,11 @@ import {
   SeasonHistoryEntry,
   SocialFeedPost,
 } from './engine/types';
-import { applyPlayerMarketAction, SQUAD_STATUS_EFFECT_META } from './engine/transferMarketSystem';
+import {
+  applyPlayerMarketAction,
+  buildGlobalTransferMarket,
+  SQUAD_STATUS_EFFECT_META,
+} from './engine/transferMarketSystem';
 import {
   advanceSeasonRollover,
   evaluatePressAnswer,
@@ -372,8 +376,15 @@ function normalizeCareer(parsed: Partial<SavedCareer>, autostart: boolean): Save
     shortlistIds: parsed.shortlistIds ?? [],
     mentoringPairs: parsed.mentoringPairs ?? [],
     memories: parsed.memories ?? [],
-    achievements:
-      parsed.achievements && parsed.achievements.length > 0 ? parsed.achievements : fresh.achievements,
+    achievements: (() => {
+      if (!parsed.achievements || parsed.achievements.length === 0) return fresh.achievements;
+      const existingIds = new Set(parsed.achievements.map((a) => a.id));
+      const missing = fresh.achievements.filter((a) => !existingIds.has(a.id));
+      return [...parsed.achievements.map((a) => {
+        const latest = fresh.achievements.find((fa) => fa.id === a.id);
+        return latest ? { ...a, description: latest.description, title: latest.title, category: latest.category } : a;
+      }), ...missing];
+    })(),
     stats: { ...DEFAULT_STATS, ...(parsed.stats ?? {}) },
     settings: { ...DEFAULT_SETTINGS, ...(parsed.settings ?? {}) },
     interviewCooldowns: parsed.interviewCooldowns ?? {},
@@ -486,15 +497,30 @@ export default function App() {
   }, []);
 
   const [career, setCareer] = useState<SavedCareer>(() => loadSavedState(autostart));
-  const [screen, setScreen] = useState<AppScreen>(() =>
-    autostart ? 'DASHBOARD' : initialLegalTab ? 'MAIN_MENU' : 'SPLASH'
-  );
+  const [screen, setScreen] = useState<AppScreen>(() => {
+    if (autostart) return 'DASHBOARD';
+    if (initialLegalTab) return 'MAIN_MENU';
+    try {
+      if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem(INTRO_SESSION_KEY) === '1') {
+        return 'MAIN_MENU';
+      }
+    } catch {
+      /* sessionStorage erişilemezse intro'yu göster */
+    }
+    return 'SPLASH';
+  });
   const [menuContext, setMenuContext] = useState(false);
   const [saveSlots, setSaveSlots] = useState<Array<SaveSlotSummary | null>>(() => listSaveSlots());
   const [toastState, setToastState] = useState<{ id: number; text: string } | null>(null);
   const toastSeqRef = useRef(0);
   const warnedLargeSaveRef = useRef(false);
+  const mainScrollRef = useRef<HTMLDivElement | null>(null);
   const toastMsg = toastState?.text ?? null;
+
+  useEffect(() => {
+    mainScrollRef.current?.scrollTo({ top: 0, left: 0 });
+    window.scrollTo(0, 0);
+  }, [screen]);
   const [showExitModal, setShowExitModal] = useState(false);
   const [menuExitOpen, setMenuExitOpen] = useState(false);
   const [legalConsent, setLegalConsent] = useState<ConsentPreferences | null>(() => loadLegalConsent());
@@ -988,6 +1014,14 @@ export default function App() {
   const standings = useMemo(
     () => computeStandings(career.clubs, career.fixtures),
     [career.clubs, career.fixtures]
+  );
+
+  const guidePlayerCount = useMemo(
+    () =>
+      screen === 'GUIDE'
+        ? buildGlobalTransferMarket(career.marketPool, career.clubs, career.leagueId, myClub?.id ?? '').length
+        : 0,
+    [screen, career.marketPool, career.clubs, career.leagueId, myClub?.id]
   );
 
   const nextFixture = useMemo(() => {
@@ -2863,7 +2897,7 @@ export default function App() {
                     careerStore.flush();
                     soundEngine.stopMenuMusic();
                     setMenuExitOpen(false);
-                    setScreen('SPLASH');
+                    setScreen('MAIN_MENU');
                   }}
                   className="flex-1 min-h-[42px] py-2.5 px-4 rounded-lg bg-[#00e5ff] hover:bg-[#38bdf8] text-[#040a14] font-display font-bold text-xs cursor-pointer"
                 >
@@ -2998,6 +3032,7 @@ export default function App() {
             language={career.settings.language}
             onBack={returnToMainMenu}
             onOpenLegal={(tab) => setLegalModalTab(tab)}
+            totalPlayerCount={guidePlayerCount}
             fullScreen
           />
           <FeedbackModal
@@ -3384,6 +3419,7 @@ export default function App() {
             <div className="flex items-center gap-2">
               <ManagerPortraitSvg
                 appearance={career.manager.appearance}
+                age={career.manager.age}
                 photoUrl={career.manager.customPhotoDataUrl}
                 size={28}
               />
@@ -3434,7 +3470,10 @@ export default function App() {
       </aside>
 
       {/* Main Content Workspace */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-x-clip lg:h-full lg:overflow-y-auto overscroll-y-contain">
+      <div
+        ref={mainScrollRef}
+        className="flex-1 flex flex-col min-w-0 overflow-x-clip lg:h-full lg:overflow-y-auto overscroll-y-contain"
+      >
         <header className="w-full max-w-full px-3 sm:px-4 xl:px-5 py-2.5 border-b border-white/10 bg-[#080d11] flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0 shrink">
             {myClub ? (
@@ -3451,6 +3490,7 @@ export default function App() {
               <>
                 <ManagerPortraitSvg
                   appearance={career.manager.appearance}
+                  age={career.manager.age}
                   photoUrl={career.manager.customPhotoDataUrl}
                   size={26}
                 />
@@ -3845,6 +3885,13 @@ export default function App() {
             <TeamReportScreen
               club={myClub}
               clubs={career.clubs}
+              matchesPlayed={Math.max(
+                career.manager.matchesManaged,
+                career.fixtures.filter(
+                  (f) => f.played && (f.homeClubId === myClub.id || f.awayClubId === myClub.id)
+                ).length
+              )}
+              licenseMode={career.licenseMode}
               language={career.settings.language}
               onGoTransfers={() => setScreen('TRANSFERS')}
             />
@@ -4228,6 +4275,7 @@ export default function App() {
             <GuideScreen
               language={career.settings.language}
               onOpenLegal={(tab) => setLegalModalTab(tab)}
+              totalPlayerCount={guidePlayerCount}
             />
           )}
 

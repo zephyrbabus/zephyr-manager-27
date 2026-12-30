@@ -1,8 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { formatRoleLabel } from '../engine/displayFormat';
 import { getPlayerDisplayName } from '../engine/hardcoreRules';
 import { tacticsSlotToWorld3D, world3DToTacticsSlot } from '../engine/matchAi3d';
-import { Club, LicenseMode, PlayerRole, TacticalSlot } from '../engine/types';
+import { Club, Language, LicenseMode, PlayerRole, TacticalSlot } from '../engine/types';
 import {
   afterDraw,
   applyStudioEnvironment,
@@ -20,6 +21,7 @@ interface Tactics3DPitchCanvasProps {
   selectedSlotIndex: number | null;
   defensiveLine: number;
   licenseMode: LicenseMode;
+  language?: Language;
   topDownView: boolean;
   onSelectSlot: (slotIndex: number) => void;
   onMoveSlot: (slotIndex: number, x: number, z: number, inferredRole: PlayerRole) => void;
@@ -141,12 +143,14 @@ export const Tactics3DPitchCanvas: React.FC<Tactics3DPitchCanvasProps> = ({
   selectedSlotIndex,
   defensiveLine,
   licenseMode,
+  language = 'tr',
   topDownView,
   onSelectSlot,
   onMoveSlot,
   lowPerf = false,
   onWebGLUnavailable,
 }) => {
+  const tr = language === 'tr';
   const mountRef = useRef<HTMLDivElement | null>(null);
   const onUnavailableRef = useRef(onWebGLUnavailable);
   onUnavailableRef.current = onWebGLUnavailable;
@@ -156,6 +160,7 @@ export const Tactics3DPitchCanvas: React.FC<Tactics3DPitchCanvasProps> = ({
     selectedSlotIndex,
     defensiveLine,
     licenseMode,
+    tr,
     topDownView,
     onSelectSlot,
     onMoveSlot,
@@ -166,6 +171,7 @@ export const Tactics3DPitchCanvas: React.FC<Tactics3DPitchCanvasProps> = ({
     selectedSlotIndex,
     defensiveLine,
     licenseMode,
+    tr,
     topDownView,
     onSelectSlot,
     onMoveSlot,
@@ -174,7 +180,7 @@ export const Tactics3DPitchCanvas: React.FC<Tactics3DPitchCanvasProps> = ({
   const dirtyRef = useRef(true);
   useEffect(() => {
     dirtyRef.current = true;
-  }, [club, slots, selectedSlotIndex, defensiveLine, licenseMode, topDownView]);
+  }, [club, slots, selectedSlotIndex, defensiveLine, licenseMode, tr, topDownView]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -468,7 +474,8 @@ export const Tactics3DPitchCanvas: React.FC<Tactics3DPitchCanvasProps> = ({
         }
 
         const badge = grp.getObjectByName('badge') as THREE.Sprite;
-        const badgeKey = `${player?.id ?? 'empty'}_${sel === i}_${lm}_${slot.role}`;
+        const localizedRole = formatRoleLabel(slot.role, propsRef.current.tr);
+        const badgeKey = `${player?.id ?? 'empty'}_${sel === i}_${lm}_${localizedRole}`;
         if (badge.userData.badgeKey !== badgeKey) {
           badge.userData.badgeKey = badgeKey;
           const oldTex = (badge.material as THREE.SpriteMaterial).map;
@@ -477,7 +484,7 @@ export const Tactics3DPitchCanvas: React.FC<Tactics3DPitchCanvasProps> = ({
           const { texture, worldW } = makeBadgeTexture(
             player?.shirtNumber ?? i + 1,
             label,
-            slot.role,
+            localizedRole,
             isSelected,
             c.primaryColor
           );

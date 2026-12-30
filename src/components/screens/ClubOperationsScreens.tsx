@@ -729,6 +729,8 @@ export const DevelopmentCenterScreen: React.FC<DevelopmentCenterScreenProps> = (
 interface TeamReportScreenProps {
   club: Club;
   clubs: Club[];
+  matchesPlayed?: number;
+  licenseMode?: LicenseMode;
   language: Language;
   onGoTransfers: () => void;
 }
@@ -736,11 +738,16 @@ interface TeamReportScreenProps {
 export const TeamReportScreen: React.FC<TeamReportScreenProps> = ({
   club,
   clubs,
+  matchesPlayed,
+  licenseMode = 'NO_DATA',
   language,
   onGoTransfers,
 }) => {
   const tr = language === 'tr';
-  const report = useMemo(() => buildTeamReport(club, clubs), [club, clubs]);
+  const report = useMemo(
+    () => buildTeamReport(club, clubs, matchesPlayed !== undefined ? { matchesPlayed } : undefined),
+    [club, clubs, matchesPlayed]
+  );
 
   return (
     <div className="space-y-6">
@@ -752,8 +759,8 @@ export const TeamReportScreen: React.FC<TeamReportScreenProps> = ({
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
             {tr
-              ? `Kadro Ort. GÜÇ: ${report.avgOvr} · Yaş Ortalaması: ${report.avgAge} · Maaş Kullanımı: %${report.wageUsagePct}`
-              : `Avg OVR ${report.avgOvr} · Avg Age ${report.avgAge} · Wage Cap ${report.wageUsagePct}%`}
+              ? `Kadro Ort. GÜÇ: ${report.avgOvr} (Tüm Kadro: ${report.fullSquadAvgOvr}) · Yaş Ortalaması: ${report.avgAge} · Maaş Kullanımı: %${report.wageUsagePct}`
+              : `Core Avg OVR ${report.avgOvr} (All: ${report.fullSquadAvgOvr}) · Avg Age ${report.avgAge} · Wage Cap ${report.wageUsagePct}%`}
           </p>
         </div>
 
@@ -768,10 +775,10 @@ export const TeamReportScreen: React.FC<TeamReportScreenProps> = ({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {report.lines.map((line) => (
-          <div key={line.group} className="rounded-xl bg-[#111b21] border border-white/10 p-5 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="font-display font-bold text-base text-white">{line.label}</span>
-              <span className="text-amber-400 text-xs">{'★'.repeat(line.stars)}{'☆'.repeat(5 - line.stars)}</span>
+          <div key={line.group} className="rounded-xl bg-[#111b21] border border-white/10 p-4 sm:p-5 space-y-3 min-w-0">
+            <div className="space-y-0.5 min-w-0">
+              <div className="font-display font-bold text-[15px] text-white whitespace-nowrap">{line.label}</div>
+              <div className="text-amber-400 text-[11px] leading-none tracking-tight">{'★'.repeat(line.stars)}{'☆'.repeat(5 - line.stars)}</div>
             </div>
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div className="p-2.5 rounded-lg bg-[#080d11]">
@@ -817,6 +824,88 @@ export const TeamReportScreen: React.FC<TeamReportScreenProps> = ({
               </li>
             ))}
           </ul>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="rounded-xl bg-[#111b21] border border-[#00e5ff]/25 p-5 space-y-3">
+          <div className="font-display font-bold text-base text-[#00e5ff]">
+            {tr ? 'En Formda 3 Oyuncu' : 'Top 3 In-Form Players'}
+          </div>
+          {!report.hasFormData ? (
+            <div className="rounded-lg bg-[#080d11] border border-white/5 px-4 py-6 text-center text-xs text-slate-400">
+              {tr ? 'Henüz yeterli maç verisi yok' : 'Not enough match data yet'}
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {report.topInForm.map((p, idx) => (
+                <div
+                  key={p.playerId}
+                  className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg bg-[#080d11] border border-white/5 text-xs"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="font-mono-num font-bold text-[#b7ff4a] w-5 shrink-0">#{idx + 1}</span>
+                    <span className="font-mono-num font-bold text-[#00e5ff] w-9 shrink-0">
+                      {formatRoleLabel(p.role, tr)}
+                    </span>
+                    <span className="text-white font-semibold truncate">
+                      {licenseMode === 'FULL_LICENSE' ? p.name : p.fictionalName}
+                    </span>
+                    {p.injuredWeeks > 0 && (
+                      <span className="text-[10px] font-mono-num text-red-400 shrink-0">
+                        ({p.injuredWeeks}{tr ? 'h sakat' : 'w inj'})
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-2.5 shrink-0 font-mono-num text-[11px] whitespace-nowrap">
+                    <span className="text-slate-400">{tr ? 'GÜÇ' : 'OVR'} {p.ovr}</span>
+                    <span className="text-slate-300">{tr ? 'Kondisyon' : 'Condition'} %{p.condition}</span>
+                    <span className="text-[#b7ff4a] font-bold">Form {p.formScore}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="rounded-xl bg-[#111b21] border border-rose-400/25 p-5 space-y-3">
+          <div className="font-display font-bold text-base text-rose-300">
+            {tr ? 'Formsuz 3 Oyuncu' : 'Bottom 3 Form Players'}
+          </div>
+          {!report.hasFormData ? (
+            <div className="rounded-lg bg-[#080d11] border border-white/5 px-4 py-6 text-center text-xs text-slate-400">
+              {tr ? 'Henüz yeterli maç verisi yok' : 'Not enough match data yet'}
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {report.outOfForm.map((p, idx) => (
+                <div
+                  key={p.playerId}
+                  className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg bg-[#080d11] border border-white/5 text-xs"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="font-mono-num font-bold text-rose-300 w-5 shrink-0">#{idx + 1}</span>
+                    <span className="font-mono-num font-bold text-slate-300 w-9 shrink-0">
+                      {formatRoleLabel(p.role, tr)}
+                    </span>
+                    <span className="text-white font-semibold truncate">
+                      {licenseMode === 'FULL_LICENSE' ? p.name : p.fictionalName}
+                    </span>
+                    {p.injuredWeeks > 0 && (
+                      <span className="text-[10px] font-mono-num text-red-400 shrink-0">
+                        ({p.injuredWeeks}{tr ? 'h sakat' : 'w inj'})
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-2.5 shrink-0 font-mono-num text-[11px] whitespace-nowrap">
+                    <span className="text-slate-400">{tr ? 'GÜÇ' : 'OVR'} {p.ovr}</span>
+                    <span className="text-slate-300">{tr ? 'Kondisyon' : 'Condition'} %{p.condition}</span>
+                    <span className="text-rose-300 font-bold">Form {p.formScore}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>

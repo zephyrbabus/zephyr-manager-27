@@ -278,8 +278,8 @@ export const TransfersScreen: React.FC<TransfersScreenProps> = ({
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
             {tr
-              ? `${expandedPool.length} küresel oyuncu havuzu · Bonservisli, Serbest (€0), Kiralık ve Sözleşmesi Bitecekler.`
-              : `${expandedPool.length} global scouting targets across all 18 leagues.`}
+              ? `${expandedPool.length.toLocaleString('tr-TR')} küresel oyuncu havuzu · Bonservisli, Serbest (€0), Kiralık ve Sözleşmesi Bitecekler.`
+              : `${expandedPool.length.toLocaleString('en-US')} global scouting targets across all 18 leagues.`}
           </p>
         </div>
         <div className="flex items-center gap-6 text-right text-xs">
@@ -307,15 +307,15 @@ export const TransfersScreen: React.FC<TransfersScreenProps> = ({
       </div>
 
       {/* Category Tabs */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5">
         {(
           [
-            ['ALL', tr ? `Tümü (${counts.ALL})` : `All (${counts.ALL})`],
-            ['TRANSFER', tr ? `Satılık Listesindekiler (${counts.TRANSFER})` : `Transfer Listed (${counts.TRANSFER})`],
-            ['LOAN', tr ? `Kiralık Listesindekiler (${counts.LOAN})` : `Loan Listed (${counts.LOAN})`],
-            ['EXPIRING', tr ? `Sözleşmesi Bitecekler (${counts.EXPIRING})` : `Expiring (${counts.EXPIRING})`],
-            ['FREE_AGENT', tr ? `Serbest €0 (${counts.FREE_AGENT})` : `Free Agents (${counts.FREE_AGENT})`],
-            ['MY_SQUAD', tr ? `Kadromdan Sat / Kirala (${myClub.players.length})` : `Sell / Loan Out (${myClub.players.length})`],
+            ['ALL', tr ? `Tümü (${counts.ALL.toLocaleString('tr-TR')})` : `All (${counts.ALL.toLocaleString('en-US')})`],
+            ['TRANSFER', tr ? `Satılık Listesi (${counts.TRANSFER.toLocaleString('tr-TR')})` : `Transfer Listed (${counts.TRANSFER.toLocaleString('en-US')})`],
+            ['LOAN', tr ? `Kiralık Listesi (${counts.LOAN.toLocaleString('tr-TR')})` : `Loan Listed (${counts.LOAN.toLocaleString('en-US')})`],
+            ['EXPIRING', tr ? `Sözleşmesi Bitecekler (${counts.EXPIRING.toLocaleString('tr-TR')})` : `Expiring (${counts.EXPIRING.toLocaleString('en-US')})`],
+            ['FREE_AGENT', tr ? `Serbest €0 (${counts.FREE_AGENT.toLocaleString('tr-TR')})` : `Free Agents (${counts.FREE_AGENT.toLocaleString('en-US')})`],
+            ['MY_SQUAD', tr ? `Kadromdan Sat / Kirala (${myClub.players.length.toLocaleString('tr-TR')})` : `Sell / Loan Out (${myClub.players.length.toLocaleString('en-US')})`],
           ] as const
         ).map(([id, label]) => (
           <button
@@ -326,7 +326,7 @@ export const TransfersScreen: React.FC<TransfersScreenProps> = ({
               setActiveTab(id);
               setVisibleLimit(40);
             }}
-            className={`px-3.5 py-2 rounded-lg text-xs font-display font-bold cursor-pointer transition-colors ${
+            className={`px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-display font-bold whitespace-nowrap cursor-pointer transition-colors ${
               activeTab === id
                 ? 'bg-[#b7ff4a] text-[#080d11]'
                 : 'bg-[#111b21] text-slate-300 border border-white/10 hover:text-white'
@@ -621,7 +621,7 @@ export const TransfersScreen: React.FC<TransfersScreenProps> = ({
           {filteredMarket.length > visibleLimit && (
             <div className="p-3 border-t border-white/10 flex items-center justify-center gap-3 text-xs">
               <span className="text-slate-400">
-                {displayedMarket.length} / {filteredMarket.length}
+                {displayedMarket.length.toLocaleString(tr ? 'tr-TR' : 'en-US')} / {filteredMarket.length.toLocaleString(tr ? 'tr-TR' : 'en-US')}
               </span>
               <button
                 type="button"

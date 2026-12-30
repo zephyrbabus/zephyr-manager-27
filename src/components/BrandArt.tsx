@@ -778,83 +778,511 @@ const HairPath: React.FC<{ styleName: PlayerAppearance['hairStyle']; color: stri
   return <path d="M23 30C23 16 30 11 40 11C50 11 57 16 57 30C52 22 28 22 23 30Z" fill={color} />;
 };
 
+function hexToRgb(hex: string): [number, number, number] {
+  const clean = (hex || '#111827').replace('#', '');
+  const full =
+    clean.length === 3
+      ? clean
+          .split('')
+          .map((c) => c + c)
+          .join('')
+      : clean.padEnd(6, '0').slice(0, 6);
+  const num = parseInt(full, 16);
+  if (Number.isNaN(num)) return [17, 24, 39];
+  return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+}
+
+function rgbToHex(r: number, g: number, b: number): string {
+  const clamp = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
+  return `#${clamp(r).toString(16).padStart(2, '0')}${clamp(g).toString(16).padStart(2, '0')}${clamp(b).toString(16).padStart(2, '0')}`;
+}
+
+function mixHex(a: string, b: string, t: number): string {
+  const [ar, ag, ab] = hexToRgb(a);
+  const [br, bg, bb] = hexToRgb(b);
+  return rgbToHex(ar + (br - ar) * t, ag + (bg - ag) * t, ab + (bb - ab) * t);
+}
+
+function applyPortraitGreying(baseHex: string, age: number): string {
+  if (!Number.isFinite(age) || age <= 42) return baseHex;
+  const t = Math.min(0.72, Math.max(0, ((age - 42) / 26) * 0.72));
+  return mixHex(baseHex, '#b8bcc2', t);
+}
+
 export const ManagerPortraitSvg: React.FC<{
   appearance: ManagerAppearance;
+  age?: number;
   photoUrl?: string | null;
   size?: number;
-}> = ({ appearance, photoUrl, size = 76 }) => {
+  disable3DPortrait?: boolean;
+}> = ({ appearance, age = 40, photoUrl, size = 76, disable3DPortrait = false }) => {
+  const uid = useId().replace(/:/g, '');
+  const [autoPng, setAutoPng] = React.useState<string | null>(null);
+
+  const lookKey = [
+    appearance.skinTone,
+    appearance.hairStyle,
+    appearance.hairColor,
+    appearance.facialHair,
+    appearance.outfit,
+    appearance.glasses ? '1' : '0',
+    Number.isFinite(age) ? Math.round(age) : 40,
+  ].join('|');
+
+  React.useEffect(() => {
+    if (photoUrl || disable3DPortrait || typeof window === 'undefined') {
+      return;
+    }
+    let cancelled = false;
+    let timer = 0;
+
+    import('../three/managerPortrait')
+      .then((mod) => {
+        if (cancelled) return;
+        const cached = mod.getCachedManagerPortrait(appearance, age);
+        if (cached) {
+          setAutoPng(cached);
+          return;
+        }
+        // Small debounce avoids excessive GPU renders while dragging the age slider
+        timer = window.setTimeout(() => {
+          mod
+            .renderManagerPortrait(appearance, age)
+            .then((url) => {
+              if (!cancelled && url) setAutoPng(url);
+            })
+            .catch(() => {});
+        }, 45);
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+      if (timer) window.clearTimeout(timer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lookKey, photoUrl, disable3DPortrait]);
+
+  // 1. User-uploaded / camera photo always takes top priority
   if (photoUrl) {
     return (
       <img
         src={photoUrl}
         alt="Manager Portrait"
         style={{ width: size, height: size }}
-        className="rounded-xl object-cover bg-[#0a1128] border border-white/20 shrink-0"
+        className="rounded-xl object-cover bg-[#071222] border border-white/20 shrink-0 shadow-lg"
       />
     );
   }
+
+  // 2. Auto-rendered 3D → 2D PNG portrait from manager_rig_opt.glb
+  if (!disable3DPortrait && autoPng) {
+    return (
+      <img
+        src={autoPng}
+        alt="Manager Portrait"
+        style={{ width: size, height: size }}
+        className="rounded-xl object-cover bg-[#071222] border border-[#00e5ff]/25 shrink-0 shadow-lg"
+      />
+    );
+  }
+
+  // 3. Modern shaded sports-manager SVG fallback (no WebGL / offline / loading)
+  const skinBase = appearance.skinTone || '#d9a67c';
+  const skinLight = mixHex(skinBase, '#fff2e6', 0.22);
+  const skinShadow = mixHex(skinBase, '#1e0f08', 0.28);
+  const skinDeep = mixHex(skinBase, '#120804', 0.44);
+  const lipTone = mixHex(skinBase, '#5a221c', 0.48);
+
+  const hairBase = applyPortraitGreying(appearance.hairColor || '#111827', age);
+  const hairHighlight = mixHex(hairBase, '#e2e8f0', 0.24);
+  const hairShadow = mixHex(hairBase, '#05070b', 0.42);
+  const browColor = mixHex(hairBase, '#090c12', 0.16);
+
+  const id = (name: string) => `mp-${uid}-${name}`;
+
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 80 80"
+      viewBox="0 0 120 120"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="rounded-xl bg-[#0a1128] border border-white/15 shrink-0"
+      className="rounded-xl bg-[#071222] border border-[#00e5ff]/25 shrink-0 shadow-lg"
       aria-label="Manager Portrait"
     >
-      {appearance.outfit === 'SUIT' && (
-        <g>
-          <path d="M12 80C14 60 26 54 40 54C54 54 66 60 68 80H12Z" fill="#0f172a" />
-          <path d="M33 54L40 74L47 54H33Z" fill="#f8fafc" />
-          <path d="M38 56L40 74L42 56H38Z" fill="#00e5ff" />
-        </g>
-      )}
-      {appearance.outfit === 'TRACKSUIT' && (
-        <g>
-          <path d="M12 80C14 60 26 54 40 54C54 54 66 60 68 80H12Z" fill="#1e293b" />
-          <path d="M40 54V80" stroke="#b7ff4a" strokeWidth="2.5" />
-          <path d="M24 58L19 78" stroke="#00e5ff" strokeWidth="2" />
-          <path d="M56 58L61 78" stroke="#00e5ff" strokeWidth="2" />
-        </g>
-      )}
-      {appearance.outfit === 'TURTLENECK' && (
-        <g>
-          <path d="M12 80C14 60 26 54 40 54C54 54 66 60 68 80H12Z" fill="#111827" />
-          <rect x="31" y="48" width="18" height="10" rx="4" fill="#1f2937" />
-        </g>
-      )}
-      <rect x="34" y="44" width="12" height="12" rx="4" fill={appearance.skinTone} />
-      {appearance.hairStyle === 'AFRO' && <HairPath styleName="AFRO" color={appearance.hairColor} />}
-      <ellipse cx="40" cy="34" rx="15" ry="17" fill={appearance.skinTone} />
-      <circle cx="34" cy="33" r="1.8" fill="#0f172a" />
-      <circle cx="46" cy="33" r="1.8" fill="#0f172a" />
-      <path d="M35 42C38 44 42 44 45 42" stroke="#7c2d12" strokeWidth="1.6" strokeLinecap="round" />
-      {appearance.facialHair === 'STUBBLE' && (
+      <defs>
+        <linearGradient id={id('bg')} x1="60" y1="0" x2="60" y2="120" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#0a1a32" />
+          <stop offset="58%" stopColor="#071222" />
+          <stop offset="100%" stopColor="#04080f" />
+        </linearGradient>
+        <radialGradient id={id('halo')} cx="50%" cy="40%" r="55%">
+          <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.28" />
+          <stop offset="55%" stopColor="#0284c7" stopOpacity="0.08" />
+          <stop offset="100%" stopColor="#04080f" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={id('limeRim')} cx="88%" cy="18%" r="45%">
+          <stop offset="0%" stopColor="#b7ff4a" stopOpacity="0.16" />
+          <stop offset="100%" stopColor="#b7ff4a" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={id('skin')} x1="42" y1="20" x2="80" y2="76" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={skinLight} />
+          <stop offset="54%" stopColor={skinBase} />
+          <stop offset="100%" stopColor={skinShadow} />
+        </linearGradient>
+        <linearGradient id={id('neck')} x1="60" y1="68" x2="60" y2="94" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={skinDeep} />
+          <stop offset="38%" stopColor={skinShadow} />
+          <stop offset="100%" stopColor={skinBase} />
+        </linearGradient>
+        <linearGradient id={id('hair')} x1="36" y1="10" x2="84" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={hairHighlight} />
+          <stop offset="48%" stopColor={hairBase} />
+          <stop offset="100%" stopColor={hairShadow} />
+        </linearGradient>
+        <linearGradient id={id('suit')} x1="20" y1="78" x2="100" y2="120" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#1e293b" />
+          <stop offset="45%" stopColor="#0f172a" />
+          <stop offset="100%" stopColor="#060b14" />
+        </linearGradient>
+        <linearGradient id={id('tie')} x1="60" y1="88" x2="60" y2="120" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#38bdf8" />
+          <stop offset="55%" stopColor="#00c7e6" />
+          <stop offset="100%" stopColor="#0369a1" />
+        </linearGradient>
+        <linearGradient id={id('track')} x1="22" y1="80" x2="98" y2="120" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#1e293b" />
+          <stop offset="55%" stopColor="#0f1d32" />
+          <stop offset="100%" stopColor="#09111f" />
+        </linearGradient>
+        <linearGradient id={id('lens')} x1="40" y1="42" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#bae6fd" stopOpacity="0.28" />
+          <stop offset="50%" stopColor="#0ea5e9" stopOpacity="0.06" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="0.18" />
+        </linearGradient>
+        <clipPath id={id('frame')}>
+          <rect width="120" height="120" rx="14" />
+        </clipPath>
+      </defs>
+
+      <g clipPath={`url(#${id('frame')})`}>
+        {/* Stadium Backdrop */}
+        <rect width="120" height="120" fill={`url(#${id('bg')})`} />
+        <rect width="120" height="120" fill={`url(#${id('halo')})`} />
+        <rect width="120" height="120" fill={`url(#${id('limeRim')})`} />
+        <circle cx="18" cy="24" r="10" fill="#bae6fd" fillOpacity="0.08" />
+        <circle cx="102" cy="22" r="9" fill="#b7ff4a" fillOpacity="0.07" />
+        <path d="M-8 94L128 60" stroke="#00e5ff" strokeOpacity="0.09" strokeWidth="1.5" />
+        <path d="M-8 103L128 69" stroke="#b7ff4a" strokeOpacity="0.06" strokeWidth="1" />
+
+        {/* Back Hair Layers (Ponytail / Afro) */}
+        {appearance.hairStyle === 'PONYTAIL' && (
+          <g>
+            <path
+              d="M42 48C34 56 31 70 35 80C40 76 46 66 47 54Z"
+              fill={hairShadow}
+            />
+            <path
+              d="M43 49C37 56 34 68 37 76"
+              stroke={hairHighlight}
+              strokeOpacity="0.3"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+          </g>
+        )}
+        {appearance.hairStyle === 'AFRO' && (
+          <circle cx="60" cy="37" r="28" fill={`url(#${id('hair')})`} />
+        )}
+
+        {/* Torso & Outfit */}
+        {appearance.outfit === 'SUIT' && (
+          <g>
+            {/* Shoulders & Jacket */}
+            <path
+              d="M14 122C16 95 28 84 48 80H72C92 84 104 95 106 122H14Z"
+              fill={`url(#${id('suit')})`}
+            />
+            {/* Shirt V-opening */}
+            <path d="M47 80L60 116L73 80H47Z" fill="#e2e8f0" />
+            <path d="M51 80L60 110L69 80H51Z" fill="#f8fafc" />
+            {/* Shirt Collar Points */}
+            <path d="M48 79L55 88L60 85L51 77Z" fill="#f8fafc" />
+            <path d="M72 79L65 88L60 85L69 77Z" fill="#cbd5e1" />
+            {/* Tie Knot & Blade */}
+            <path d="M56.5 85H63.5L62 91H58L56.5 85Z" fill="#0ea5e9" />
+            <path d="M58.2 91H61.8L64 114L60 120L56 114L58.2 91Z" fill={`url(#${id('tie')})`} />
+            {/* Suit Lapels with depth */}
+            <path d="M47 80L38 92L46 95L60 118L47 80Z" fill="#172033" />
+            <path d="M73 80L82 92L74 95L60 118L73 80Z" fill="#0b1322" />
+            <path d="M47 80L38 92L46 95L60 118" stroke="#334155" strokeOpacity="0.6" strokeWidth="0.9" />
+            <path d="M73 80L82 92L74 95L60 118" stroke="#334155" strokeOpacity="0.45" strokeWidth="0.9" />
+            {/* Pocket Square */}
+            <path d="M78 106L82 101L85 104L89 102L90 107Z" fill="#f1f5f9" />
+            <path d="M77 107H91" stroke="#334155" strokeWidth="1" />
+            {/* Cyan Rim on Right Shoulder */}
+            <path d="M78 82C93 86 102 96 105 118" stroke="#00e5ff" strokeOpacity="0.35" strokeWidth="1.2" />
+          </g>
+        )}
+
+        {appearance.outfit === 'TRACKSUIT' && (
+          <g>
+            <path
+              d="M14 122C16 95 28 84 48 80H72C92 84 104 95 106 122H14Z"
+              fill={`url(#${id('track')})`}
+            />
+            {/* Standing Athletic Collar */}
+            <path d="M45 76C48 72 72 72 75 76L73 87C66 90 54 90 47 87L45 76Z" fill="#0f172a" />
+            <path d="M47 76H73" stroke="#00e5ff" strokeOpacity="0.45" strokeWidth="1" />
+            {/* Center Zip */}
+            <path d="M60 76V122" stroke="#b7ff4a" strokeWidth="2.2" />
+            {/* Shoulder Piping Stripes */}
+            <path d="M43 82L22 102" stroke="#00e5ff" strokeWidth="3" strokeOpacity="0.85" />
+            <path d="M77 82L98 102" stroke="#00e5ff" strokeWidth="3" strokeOpacity="0.85" />
+            <path d="M39 88L24 108" stroke="#b7ff4a" strokeWidth="1.2" strokeOpacity="0.65" />
+            <path d="M81 88L96 108" stroke="#b7ff4a" strokeWidth="1.2" strokeOpacity="0.65" />
+            {/* Club Badge Hint */}
+            <circle cx="77" cy="100" r="4.2" fill="#080d11" stroke="#00e5ff" strokeWidth="1.2" />
+          </g>
+        )}
+
+        {appearance.outfit === 'TURTLENECK' && (
+          <g>
+            {/* Outer Coat Shoulders */}
+            <path
+              d="M14 122C16 95 28 84 48 80H72C92 84 104 95 106 122H14Z"
+              fill="#0c121b"
+            />
+            {/* Ribbed Knit Center Panel */}
+            <path d="M43 82L60 120L77 82H43Z" fill="#181b22" />
+            {/* High Turtleneck Collar */}
+            <path d="M46 71C46 69 74 69 74 71L73 86C66 90 54 90 47 86L46 71Z" fill="#232833" />
+            <path d="M46 77C54 80 66 80 74 77" stroke="#0f1218" strokeWidth="1.2" />
+            <path d="M47 82C54 85 66 85 73 82" stroke="#0f1218" strokeWidth="1" />
+            {/* Coat Lapels */}
+            <path d="M45 81L36 93L44 97L60 120" stroke="#334155" strokeOpacity="0.55" strokeWidth="1.2" />
+            <path d="M75 81L84 93L76 97L60 120" stroke="#00e5ff" strokeOpacity="0.3" strokeWidth="1.2" />
+          </g>
+        )}
+
+        {/* Sculpted Neck with Under-Chin Shadow */}
         <path
-          d="M27 38C28 48 33 51 40 51C47 51 52 48 53 38"
-          stroke={appearance.hairColor}
-          strokeOpacity="0.35"
-          strokeWidth="4"
+          d="M50 66H70V81C67 86 53 86 50 81V66Z"
+          fill={`url(#${id('neck')})`}
+        />
+        <path
+          d="M50 69C54 75 66 75 70 69V66H50V69Z"
+          fill="#0d0604"
+          fillOpacity="0.35"
+        />
+
+        {/* Ears with Inner Shadow */}
+        <g>
+          <path d="M39 46C35 45 34.5 55 39 58" fill={skinShadow} />
+          <path d="M38.5 48.5C36.8 49 36.8 53.5 38.6 55" stroke={skinDeep} strokeOpacity="0.5" strokeWidth="1" />
+          <path d="M81 46C85 45 85.5 55 81 58" fill={skinShadow} />
+          <path d="M81.5 48.5C83.2 49 83.2 53.5 81.4 55" stroke={skinDeep} strokeOpacity="0.5" strokeWidth="1" />
+        </g>
+
+        {/* Contoured Head & Jawline */}
+        <path
+          d="M39 42C39 27 48 20 60 20C72 20 81 27 81 42C81 53 77.8 63 72 68.5C68 72.2 64.2 74 60 74C55.8 74 52 72.2 48 68.5C42.2 63 39 53 39 42Z"
+          fill={`url(#${id('skin')})`}
+        />
+        {/* Subtle Cyan Rim Light along Right Cheek/Jaw */}
+        <path
+          d="M80.5 46C80.2 55 77 63 71.8 68"
+          stroke="#00e5ff"
+          strokeOpacity="0.28"
+          strokeWidth="1.2"
           strokeLinecap="round"
         />
-      )}
-      {appearance.facialHair === 'BEARD' && (
+        {/* Cheekbone Contour Shadow */}
+        <path d="M44 54C47 59 50 61 52 62" stroke={skinShadow} strokeOpacity="0.32" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M76 54C73 59 70 61 68 62" stroke={skinShadow} strokeOpacity="0.4" strokeWidth="2.2" strokeLinecap="round" />
+
+        {/* Facial Hair */}
+        {appearance.facialHair === 'STUBBLE' && (
+          <path
+            d="M42.5 53C43.5 64 50.5 72.2 60 72.2C69.5 72.2 76.5 64 77.5 53C74.5 58 68 60.5 60 60.5C52 60.5 45.5 58 42.5 53Z"
+            fill={hairBase}
+            fillOpacity="0.34"
+          />
+        )}
+        {appearance.facialHair === 'BEARD' && (
+          <g>
+            <path
+              d="M40.5 50C40.5 63.5 48.2 75 60 75C71.8 75 79.5 63.5 79.5 50C76 56.5 70 59.5 60 59.5C50 59.5 44 56.5 40.5 50Z"
+              fill={`url(#${id('hair')})`}
+            />
+            {/* Mustache */}
+            <path
+              d="M50 60.2C53 57.5 57.2 57.8 60 59.3C62.8 57.8 67 57.5 70 60.2C67.5 62.6 63.5 62.2 60 61.1C56.5 62.2 52.5 62.6 50 60.2Z"
+              fill={hairShadow}
+            />
+          </g>
+        )}
+
+        {/* Nose Bridge & Tip Shadow */}
         <path
-          d="M26 36C26 48 32 53 40 53C48 53 54 48 54 36C51 41 46 43 40 43C34 43 29 41 26 36Z"
-          fill={appearance.hairColor}
+          d="M60 44L59 55.2C59.2 56.4 61 56.8 62.4 55.6"
+          stroke={skinShadow}
+          strokeOpacity="0.58"
+          strokeWidth="1.4"
+          strokeLinecap="round"
         />
-      )}
-      {appearance.hairStyle !== 'AFRO' && (
-        <HairPath styleName={appearance.hairStyle} color={appearance.hairColor} />
-      )}
-      {appearance.glasses && (
-        <g stroke="#e2e8f0" strokeWidth="1.5">
-          <rect x="29" y="29" width="9" height="7" rx="2" fill="none" />
-          <rect x="42" y="29" width="9" height="7" rx="2" fill="none" />
-          <line x1="38" y1="32" x2="42" y2="32" />
+        <path
+          d="M56.5 56.4C58.2 57.8 61.8 57.8 63.5 56.4"
+          stroke={skinDeep}
+          strokeOpacity="0.42"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+        />
+
+        {/* Expressive Shaded Eyes (never flat dots) */}
+        <g>
+          {/* Eye Sockets Soft Shadow */}
+          <ellipse cx="50.5" cy="46.6" rx="5.2" ry="2.8" fill={skinShadow} fillOpacity="0.28" />
+          <ellipse cx="69.5" cy="46.6" rx="5.2" ry="2.8" fill={skinShadow} fillOpacity="0.28" />
+          {/* Left Eye */}
+          <path d="M45.8 46.8C47.5 44.2 53.5 44.2 55.2 46.8C53.5 48.9 47.5 48.9 45.8 46.8Z" fill="#e5e7eb" />
+          <circle cx="50.6" cy="46.7" r="2.1" fill="#3b2618" />
+          <circle cx="50.6" cy="46.7" r="1.05" fill="#090d14" />
+          <circle cx="51.4" cy="45.9" r="0.6" fill="#ffffff" />
+          <path d="M45.8 46.8C47.5 44.1 53.5 44.1 55.2 46.8" stroke="#1f1612" strokeWidth="1.15" strokeLinecap="round" />
+          {/* Right Eye */}
+          <path d="M64.8 46.8C66.5 44.2 72.5 44.2 74.2 46.8C72.5 48.9 66.5 48.9 64.8 46.8Z" fill="#e5e7eb" />
+          <circle cx="69.4" cy="46.7" r="2.1" fill="#3b2618" />
+          <circle cx="69.4" cy="46.7" r="1.05" fill="#090d14" />
+          <circle cx="70.2" cy="45.9" r="0.6" fill="#ffffff" />
+          <path d="M64.8 46.8C66.5 44.1 72.5 44.1 74.2 46.8" stroke="#1f1612" strokeWidth="1.15" strokeLinecap="round" />
         </g>
-      )}
+
+        {/* Mouth & Lower Lip Shadow */}
+        <path
+          d="M53.5 63C57.2 64.8 62.8 64.8 66.5 63"
+          stroke={lipTone}
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <path
+          d="M56.5 66C58.6 66.8 61.4 66.8 63.5 66"
+          stroke={skinShadow}
+          strokeOpacity="0.45"
+          strokeWidth="1"
+          strokeLinecap="round"
+        />
+
+        {/* Eyebrows (ALWAYS visible, even when hairStyle === 'BALD') */}
+        <g>
+          <path
+            d="M44.5 42.3C47.5 40.2 52.5 40.3 55.6 41.8"
+            stroke={browColor}
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M64.4 41.8C67.5 40.3 72.5 40.2 75.5 42.3"
+            stroke={browColor}
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+        </g>
+
+        {/* Front Hair Variants */}
+        {appearance.hairStyle === 'SHORT' && (
+          <path
+            d="M38 42C37 24 46 16 60 16C74 16 83 24 82 42C79 34 74 28 60 28C46 28 41 34 38 42Z"
+            fill={`url(#${id('hair')})`}
+          />
+        )}
+        {appearance.hairStyle === 'FADE' && (
+          <g>
+            <path d="M39 43C39 36 41 30 44 26L46 33C42 36 40 40 39 43Z" fill={hairShadow} fillOpacity="0.5" />
+            <path d="M81 43C81 36 79 30 76 26L74 33C78 36 80 40 81 43Z" fill={hairShadow} fillOpacity="0.5" />
+            <path
+              d="M41 34C41 21 49 14 60 14C71 14 79 21 79 34C74 27 68 25 60 25C52 25 46 27 41 34Z"
+              fill={`url(#${id('hair')})`}
+            />
+          </g>
+        )}
+        {appearance.hairStyle === 'CURLY' && (
+          <g fill={`url(#${id('hair')})`}>
+            <circle cx="43" cy="28" r="8" />
+            <circle cx="52" cy="20" r="8.5" />
+            <circle cx="62" cy="18.5" r="9" />
+            <circle cx="72" cy="21" r="8.5" />
+            <circle cx="78" cy="29" r="7.5" />
+            <path d="M40 36C40 24 48 18 60 18C72 18 80 24 80 36C75 29 45 29 40 36Z" />
+          </g>
+        )}
+        {appearance.hairStyle === 'MOHAWK' && (
+          <g>
+            <path d="M40 42C40 34 42 28 45 25V33C42.5 36 41 39 40 42Z" fill={hairShadow} fillOpacity="0.35" />
+            <path d="M80 42C80 34 78 28 75 25V33C77.5 36 79 39 80 42Z" fill={hairShadow} fillOpacity="0.35" />
+            <path
+              d="M52 28C51 17 54 9 60 7C66 9 69 17 68 28C65 25 55 25 52 28Z"
+              fill={`url(#${id('hair')})`}
+            />
+            <path d="M60 8C63 11 65 18 64 26" stroke={hairHighlight} strokeOpacity="0.4" strokeWidth="1.5" strokeLinecap="round" />
+          </g>
+        )}
+        {appearance.hairStyle === 'PONYTAIL' && (
+          <path
+            d="M38 41C38 23 47 16 60 16C73 16 82 23 82 41C77 31 70 28 60 28C50 28 43 31 38 41Z"
+            fill={`url(#${id('hair')})`}
+          />
+        )}
+        {appearance.hairStyle === 'AFRO' && (
+          <path
+            d="M39 36C41 25 49 21 60 21C71 21 79 25 81 36C75 29 45 29 39 36Z"
+            fill={hairShadow}
+            fillOpacity="0.55"
+          />
+        )}
+
+        {/* Glasses (independent toggle) */}
+        {appearance.glasses && (
+          <g>
+            <rect
+              x="43"
+              y="42.5"
+              width="14.5"
+              height="9.2"
+              rx="2.6"
+              fill={`url(#${id('lens')})`}
+              stroke="#cbd5e1"
+              strokeWidth="1.6"
+            />
+            <rect
+              x="62.5"
+              y="42.5"
+              width="14.5"
+              height="9.2"
+              rx="2.6"
+              fill={`url(#${id('lens')})`}
+              stroke="#cbd5e1"
+              strokeWidth="1.6"
+            />
+            <path d="M57.5 46.2C59 45.2 61 45.2 62.5 46.2" stroke="#cbd5e1" strokeWidth="1.5" />
+            <line x1="39" y1="45.2" x2="43" y2="45.8" stroke="#94a3b8" strokeWidth="1.4" />
+            <line x1="77" y1="45.8" x2="81" y2="45.2" stroke="#94a3b8" strokeWidth="1.4" />
+          </g>
+        )}
+
+        {/* Subtle Inner Glass Vignette Frame */}
+        <rect
+          x="0.75"
+          y="0.75"
+          width="118.5"
+          height="118.5"
+          rx="13.25"
+          stroke="#ffffff"
+          strokeOpacity="0.08"
+          strokeWidth="1.5"
+        />
+      </g>
     </svg>
   );
 };

@@ -14,6 +14,7 @@ import stadiumNightBackdrop from '../../assets/images/stadium_night_backdrop_179
 import { soundEngine } from '../../engine/audio';
 import {
   filterGuideSections,
+  formatGuideBullet,
   GUIDE_SECTIONS,
   GuideSectionData,
   GuideWatermarkId,
@@ -27,6 +28,7 @@ export interface GuideScreenProps {
   onBack?: () => void;
   onOpenLegal?: (tab: LegalDocTab) => void;
   fullScreen?: boolean;
+  totalPlayerCount?: number;
 }
 
 /** Orijinal Zephyr Manager kalkanlı Z logosunu açık kitap ikonu içinde sunar */
@@ -325,16 +327,20 @@ GuideWatermarkIllustration.displayName = 'GuideWatermarkIllustration';
 interface GuideCardProps {
   section: GuideSectionData;
   language: Language;
+  playerCount?: number;
   selected: boolean;
+  className?: string;
   onSelect: (id: string) => void;
   onOpenDetail: (section: GuideSectionData) => void;
 }
 
-const GuideCard: React.FC<GuideCardProps> = memo(({ section, language, selected, onSelect, onOpenDetail }) => {
+const GuideCard: React.FC<GuideCardProps> = memo(({ section, language, playerCount, selected, className = '', onSelect, onOpenDetail }) => {
   const tr = language === 'tr';
   const title = tr ? section.titleTr : section.titleEn;
   const badge = tr ? section.badgeTr : section.badgeEn;
-  const bullets = tr ? section.bulletsTr : section.bulletsEn;
+  const bullets = (tr ? section.bulletsTr : section.bulletsEn).map((b) =>
+    formatGuideBullet(b, playerCount, language)
+  );
 
   return (
     <button
@@ -348,11 +354,11 @@ const GuideCard: React.FC<GuideCardProps> = memo(({ section, language, selected,
         onOpenDetail(section);
         soundEngine.playClick();
       }}
-      className={`group relative w-full text-left rounded-xl bg-[rgba(8,24,38,0.75)] backdrop-blur-md border px-3.5 py-2.5 sm:px-4 sm:py-2.5 flex items-center justify-between gap-2.5 sm:gap-3 transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff] ${
+      className={`group relative w-full h-full text-left rounded-xl bg-[rgba(8,24,38,0.75)] backdrop-blur-md border px-3.5 py-2.5 sm:px-4 sm:py-2.5 flex items-center justify-between gap-2.5 sm:gap-3 transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff] ${
         selected
           ? 'border-[#22d3ee] shadow-[0_0_24px_rgba(34,211,238,0.28),inset_0_0_22px_rgba(34,211,238,0.08)]'
           : 'border-[#22d3ee]/40 hover:border-[#22d3ee] hover:shadow-[0_0_20px_rgba(34,211,238,0.22)]'
-      }`}
+      } ${className}`}
     >
       {/* Taktiksel köşe vurguları */}
       <span aria-hidden="true" className="pointer-events-none absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#22d3ee] rounded-tl-xl opacity-85" />
@@ -414,6 +420,7 @@ export const GuideScreen: React.FC<GuideScreenProps> = ({
   onBack,
   onOpenLegal,
   fullScreen = false,
+  totalPlayerCount,
 }) => {
   const tr = language === 'tr';
   const [search, setSearch] = useState('');
@@ -426,24 +433,9 @@ export const GuideScreen: React.FC<GuideScreenProps> = ({
     [search, language]
   );
 
-  // Masaüstünde arama yokken 01-04 sol, 05-07 sağ; filtrelenmişse iki sütuna dengeli böl
-  const { leftColumn, rightColumn } = useMemo(() => {
-    if (!search.trim()) {
-      return {
-        leftColumn: filteredSections.filter((s) => s.column === 'LEFT'),
-        rightColumn: filteredSections.filter((s) => s.column === 'RIGHT'),
-      };
-    }
-    const splitAt = Math.ceil(filteredSections.length / 2);
-    return {
-      leftColumn: filteredSections.slice(0, splitAt),
-      rightColumn: filteredSections.slice(splitAt),
-    };
-  }, [filteredSections, search]);
-
   const orderedVisibleIds = useMemo(
-    () => [...leftColumn, ...rightColumn].map((s) => s.id),
-    [leftColumn, rightColumn]
+    () => filteredSections.map((s) => s.id),
+    [filteredSections]
   );
 
   // Filtre değiştiğinde seçili kartı güncel listede tut
@@ -707,34 +699,22 @@ export const GuideScreen: React.FC<GuideScreenProps> = ({
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
-                {/* Sol Sütun (01–04) */}
-                <div className="flex flex-col gap-2.5">
-                  {leftColumn.map((sec) => (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-stretch">
+                {filteredSections.map((sec, idx) => {
+                  const isOddLast = filteredSections.length % 2 === 1 && idx === filteredSections.length - 1;
+                  return (
                     <GuideCard
                       key={sec.id}
                       section={sec}
                       language={language}
+                      playerCount={totalPlayerCount}
                       selected={selectedId === sec.id}
+                      className={isOddLast ? 'md:col-span-2' : ''}
                       onSelect={setSelectedId}
                       onOpenDetail={setDetailSection}
                     />
-                  ))}
-                </div>
-
-                {/* Sağ Sütun (05–07) */}
-                <div className="flex flex-col gap-2.5">
-                  {rightColumn.map((sec) => (
-                    <GuideCard
-                      key={sec.id}
-                      section={sec}
-                      language={language}
-                      selected={selectedId === sec.id}
-                      onSelect={setSelectedId}
-                      onOpenDetail={setDetailSection}
-                    />
-                  ))}
-                </div>
+                  );
+                })}
               </div>
             )}
           </main>
@@ -871,7 +851,7 @@ export const GuideScreen: React.FC<GuideScreenProps> = ({
                   {(tr ? detailSection.bulletsTr : detailSection.bulletsEn).map((b, i) => (
                     <li key={i} className="flex items-start gap-2.5">
                       <span aria-hidden="true" className="text-[#22d3ee] font-bold mt-0.5">•</span>
-                      <span>{b}</span>
+                      <span>{formatGuideBullet(b, totalPlayerCount, language)}</span>
                     </li>
                   ))}
                 </ul>

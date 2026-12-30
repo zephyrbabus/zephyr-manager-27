@@ -548,6 +548,7 @@ export const ManagerSetupScreen: React.FC<ManagerSetupScreenProps> = ({
                   <div className="relative">
                     <ManagerPortraitSvg
                       appearance={profile.appearance}
+                      age={profile.age}
                       photoUrl={profile.customPhotoDataUrl}
                       size={148}
                     />
@@ -596,6 +597,7 @@ export const ManagerSetupScreen: React.FC<ManagerSetupScreenProps> = ({
                       <WebGLFallbackBadge language={language} className="top-3 right-3" />
                       <ManagerPortraitSvg
                         appearance={profile.appearance}
+                        age={profile.age}
                         photoUrl={profile.customPhotoDataUrl}
                         size={148}
                       />

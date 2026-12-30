@@ -42,6 +42,7 @@ import {
   CompetitionId,
   GraphicsQuality,
   LicenseMode,
+  ManagerProfile,
   MatchEventLog,
   Player,
   PlayerKeyMomentKind,
@@ -85,6 +86,12 @@ import {
   pickPreferredClip,
   type Cc0TurfTextures,
 } from './cc0AnimAssets';
+import {
+  createManagerRig,
+  generateDeterministicManagerLook,
+  loadManagerGlb,
+  type ManagerRigInstance,
+} from './managerRig';
 import {
   afterDraw,
   applyStudioEnvironment,
@@ -173,6 +180,7 @@ interface Match3DEngineCanvasProps {
   preMatchBoost: number;
   halfTimeBoost: number;
   competitionId?: CompetitionId;
+  managerProfile?: ManagerProfile;
   gltfModelUrl?: string;
   liveTelemetryRef?: React.MutableRefObject<Live2DTelemetry | null>;
   focusPlayerId?: string | null;
@@ -323,6 +331,7 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
   preMatchBoost,
   halfTimeBoost,
   competitionId,
+  managerProfile,
   gltfModelUrl,
   liveTelemetryRef,
   focusPlayerId,
@@ -354,6 +363,7 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
     showPlayerNamesIn3D,
     preMatchBoost,
     halfTimeBoost,
+    managerProfile,
     liveTelemetryRef,
     focusPlayerId,
     focusPlayerStartOnBenchMinute,
@@ -383,6 +393,7 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
     showPlayerNamesIn3D,
     preMatchBoost,
     halfTimeBoost,
+    managerProfile,
     liveTelemetryRef,
     focusPlayerId,
     focusPlayerStartOnBenchMinute,
@@ -493,6 +504,8 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
     let shadowEvery = 1;
     let crowdStride = 1;
     let frameNo = 0;
+    let homeGlbManager: ManagerRigInstance | null = null;
+    let awayGlbManager: ManagerRigInstance | null = null;
     const applyTier = (tier: number) => {
       if (!renderer) return;
       const activeQuality = propsRef.current.graphicsQuality ?? 'MEDIUM';
@@ -509,6 +522,8 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
       spotLights.forEach((sp, i) => {
         sp.visible = activeQuality !== 'LOW' && i < T.spots;
       });
+      homeGlbManager?.setShadows(shadowsOn);
+      awayGlbManager?.setShadows(shadowsOn);
     };
     applyTier(gov.tier);
 
@@ -644,6 +659,12 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
     managerGroup.position.set(HALF_PITCH_W + 2.4, 0, -9.5);
     managerGroup.rotation.y = -Math.PI / 2;
     scene.add(managerGroup);
+
+    const awayManagerGroup = new THREE.Group();
+    awayManagerGroup.position.set(HALF_PITCH_W + 2.4, 0, 9.5);
+    awayManagerGroup.rotation.y = -Math.PI / 2;
+    awayManagerGroup.visible = false;
+    scene.add(awayManagerGroup);
 
     const warmupSubs: Array<{
       group: THREE.Group;
@@ -1018,6 +1039,62 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
           // Keep procedural turf textures on load failure
         });
     }
+
+    // 7.1 Load modular 3D touchline managers (manager_rig_opt.glb) for home & away technical areas
+    if (renderer) {
+      loadManagerGlb()
+        .then((gltf) => {
+          if (disposed || !gltf) return;
+          const activeQuality = propsRef.current.graphicsQuality ?? 'MEDIUM';
+          const shadowsOn = !isSoftwareGl && activeQuality !== 'LOW' && PERF_TIERS[gov.tier].shadows;
+          const userProfile = propsRef.current.managerProfile;
+          const seedBase = propsRef.current.matchSeed ?? `${homeClub.id}_vs_${awayClub.id}`;
+          const isUserHome = propsRef.current.myClubId === homeClub.id;
+          const isUserAway = propsRef.current.myClubId === awayClub.id;
+
+          const homeLook =
+            isUserHome && userProfile
+              ? { appearance: userProfile.appearance, age: userProfile.age }
+              : generateDeterministicManagerLook(
+                  `${seedBase}:home:${homeClub.id}`,
+                  isUserAway && userProfile ? userProfile.appearance : undefined,
+                );
+          const awayLook =
+            isUserAway && userProfile
+              ? { appearance: userProfile.appearance, age: userProfile.age }
+              : generateDeterministicManagerLook(
+                  `${seedBase}:away:${awayClub.id}`,
+                  homeLook.appearance,
+                );
+
+          try {
+            const hInst = createManagerRig(gltf, { castShadow: shadowsOn, receiveShadow: shadowsOn });
+            hInst.applyAppearance(homeLook.appearance, homeLook.age, {
+              tie: homeClub.primaryColor,
+              pocketSquare: homeClub.secondaryColor,
+              tracksuitSecondary: homeClub.primaryColor,
+            });
+            const aInst = createManagerRig(gltf, { castShadow: shadowsOn, receiveShadow: shadowsOn });
+            aInst.applyAppearance(awayLook.appearance, awayLook.age, {
+              tie: awayClub.primaryColor,
+              pocketSquare: awayClub.secondaryColor,
+              tracksuitSecondary: awayClub.primaryColor,
+            });
+
+            homeGlbManager = hInst;
+            awayGlbManager = aInst;
+
+            managerHuman.bodyGroup.visible = false;
+            if (managerRig) managerRig.root.visible = false;
+            managerGroup.add(hInst.root);
+            awayManagerGroup.add(aInst.root);
+            awayManagerGroup.visible = true;
+          } catch {
+            // Silent fallback keeps existing procedural / player_rig manager visible
+          }
+        })
+        .catch(() => {});
+    }
     const compAccentHex =
       competitionId === 'UCL'
         ? '#60a5fa'
@@ -1219,6 +1296,7 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
         safePlayRigAction(managerRig, playerClips, pickPreferredClip(playerClips, 'cc0_fold_arms', 'idle'), 0);
         managerRig.update(0);
         managerHuman.bodyGroup.visible = false;
+        managerRig.root.visible = !homeGlbManager;
         managerGroup.add(managerRig.root);
 
         warmupSubs.forEach((ws, sIdx) => {
@@ -3054,8 +3132,13 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
       }
 
       managerGroup.position.z = -9.5 + Math.sin(tAnim * 0.9) * 1.6;
+      awayManagerGroup.position.z = 9.5 + Math.cos(tAnim * 0.78) * 1.4;
       managerHuman.armRPivot.rotation.x = -0.45 - Math.abs(Math.sin(tAnim * 2.4)) * 0.7;
-      if (managerRig && managerRigClips) {
+      if (homeGlbManager || awayGlbManager) {
+        const clampedDt = Math.min(0.05, dt);
+        homeGlbManager?.update(clampedDt);
+        awayGlbManager?.update(clampedDt);
+      } else if (managerRig && managerRigClips) {
         safePlayRigAction(managerRig, managerRigClips, pickPreferredClip(managerRigClips, 'cc0_walk', 'walk'), 0.25);
         managerRig.update(Math.min(0.05, dt));
       }
@@ -3195,6 +3278,8 @@ export const Match3DEngineCanvas = React.memo<Match3DEngineCanvasProps>(({
       actors.forEach((a) => a.rig?.dispose());
       refState.rig?.dispose();
       managerRig?.dispose();
+      homeGlbManager?.dispose();
+      awayGlbManager?.dispose();
       subRigs.forEach((s) => s.rig.dispose());
       humanGeos.dispose();
       ballMap.dispose();

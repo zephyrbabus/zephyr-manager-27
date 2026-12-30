@@ -10,6 +10,13 @@ import {
   isWebGLAvailable,
   tryCreateStudioRenderer,
 } from './webglUtils';
+import {
+  computeGreyingHairColor,
+  createManagerRig,
+  loadManagerGlb,
+  type ManagerRigInstance,
+} from './managerRig';
+import { renderManagerPortrait } from './managerPortrait';
 
 export type ManagerCamPreset = 'FULL' | 'HEAD' | 'SIDE';
 
@@ -61,6 +68,7 @@ export const Manager3DPreviewCanvas: React.FC<Manager3DPreviewCanvasProps> = ({
 }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const rigRef = useRef<ManagerRigRefs | null>(null);
+  const glbRigRef = useRef<ManagerRigInstance | null>(null);
   const targetCamRef = useRef<{ pos: THREE.Vector3; look: THREE.Vector3 }>({
     pos: new THREE.Vector3(0.78, 1.32, 3.05),
     look: new THREE.Vector3(0, 0.94, 0),
@@ -92,14 +100,22 @@ export const Manager3DPreviewCanvas: React.FC<Manager3DPreviewCanvasProps> = ({
 
   // Apply live customization updates to existing Three.js rig without recreating WebGL context
   useEffect(() => {
+    const glbRig = glbRigRef.current;
+    if (glbRig) {
+      glbRig.applyAppearance(appearance, age);
+    }
+
+    const timer = window.setTimeout(() => {
+      void renderManagerPortrait(appearance, age);
+    }, 60);
+
     const rig = rigRef.current;
-    if (!rig) return;
+    if (!rig) {
+      return () => window.clearTimeout(timer);
+    }
 
     rig.skinMat.color.set(appearance.skinTone);
-    const hairCol = new THREE.Color(appearance.hairColor);
-    if (age >= 54) {
-      hairCol.lerp(new THREE.Color('#cbd5e1'), Math.min(0.45, (age - 52) * 0.025));
-    }
+    const hairCol = computeGreyingHairColor(appearance.hairColor, age);
     rig.hairMat.color.copy(hairCol);
     rig.beardMat.color.copy(hairCol);
 
@@ -128,6 +144,7 @@ export const Manager3DPreviewCanvas: React.FC<Manager3DPreviewCanvasProps> = ({
 
     // Personality pose & clipboard
     rig.clipboardGroup.visible = personality === 'TACTICIAN';
+    return () => window.clearTimeout(timer);
   }, [appearance, personality, age]);
 
   useEffect(() => {
@@ -678,10 +695,7 @@ export const Manager3DPreviewCanvas: React.FC<Manager3DPreviewCanvasProps> = ({
     // Sync initial appearance immediately
     const initApp = propsRef.current.appearance;
     const initAge = propsRef.current.age;
-    const initHairCol = new THREE.Color(initApp.hairColor);
-    if (initAge >= 54) {
-      initHairCol.lerp(new THREE.Color('#cbd5e1'), Math.min(0.45, (initAge - 52) * 0.025));
-    }
+    const initHairCol = computeGreyingHairColor(initApp.hairColor, initAge);
     hairMat.color.copy(initHairCol);
     beardMat.color.copy(initHairCol);
     const initOutfitHex =
@@ -722,11 +736,36 @@ export const Manager3DPreviewCanvas: React.FC<Manager3DPreviewCanvasProps> = ({
     let timerId = 0;
     let disposed = false;
     let clockTime = 0;
+    let lastFrameMs = performance.now();
     let lastPresetPos = targetCamRef.current.pos.clone();
+
+    // Load modular 3D manager GLB (silent fallback to procedural rig if absent or offline)
+    loadManagerGlb().then((gltf) => {
+      if (disposed || !gltf) return;
+      try {
+        const instance = createManagerRig(gltf, {
+          castShadow: !isSoftwareGl && !lowPerf,
+          receiveShadow: !isSoftwareGl && !lowPerf,
+        });
+        instance.applyAppearance(propsRef.current.appearance, propsRef.current.age);
+        glbRigRef.current = instance;
+        root.visible = false;
+        scene.add(instance.root);
+      } catch {
+        // Silent fallback keeps existing procedural manager rig visible
+      }
+    });
 
     const stepFrame = () => {
       if (disposed) return;
+      const nowMs = performance.now();
+      const dt = Math.min(0.05, Math.max(0.001, (nowMs - lastFrameMs) / 1000));
+      lastFrameMs = nowMs;
       clockTime += 0.032;
+
+      if (glbRigRef.current) {
+        glbRigRef.current.update(dt);
+      }
 
       // Smoothly transition camera if preset switched
       if (!lastPresetPos.equals(targetCamRef.current.pos)) {
@@ -795,6 +834,11 @@ export const Manager3DPreviewCanvas: React.FC<Manager3DPreviewCanvasProps> = ({
       clearTimeout(timerId);
       window.removeEventListener('resize', onResize);
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+      if (glbRigRef.current) {
+        scene.remove(glbRigRef.current.root);
+        glbRigRef.current.dispose();
+        glbRigRef.current = null;
+      }
       controls.dispose();
       envTex?.dispose();
       disposeStudioRenderer(renderer, container);
