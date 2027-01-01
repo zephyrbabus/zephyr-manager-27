@@ -2,11 +2,20 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { ALL_LEAGUE_IDS, createClubsForLeague, createStaffMarketPool, createTransferMarketPool, getLeagueLabel } from './database';
 import {
+  formatCount,
   formatGoalAssistLabel,
   formatNationalityLabel,
   formatRoleLabel,
 } from './displayFormat';
 import { buildGlobalTransferMarket } from './transferMarketSystem';
+
+test('formatCount applies locale thousands separators cleanly', () => {
+  assert.equal(formatCount(9494, true), '9.494');
+  assert.equal(formatCount(2167, true), '2.167');
+  assert.equal(formatCount(0, true), '0');
+  assert.equal(formatCount(9494, false), '9,494');
+  assert.equal(formatCount(Number.NaN, true), '0');
+});
 
 test('7 Galatasaray players have resolved nationalities and full Turkish country names', () => {
   const sl = createClubsForLeague('SUPER_LIG');

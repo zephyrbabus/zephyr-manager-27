@@ -5,7 +5,7 @@ import {
   getBudgetReallocationBounds,
   reallocateClubBudget,
 } from '../../engine/boardAndFinanceRules';
-import { formatNationalityLabel, formatRoleLabel } from '../../engine/displayFormat';
+import { formatCount, formatNationalityLabel, formatRoleLabel } from '../../engine/displayFormat';
 import {
   computeAgentFeeAmount,
   evaluateTransferOffer,
@@ -411,10 +411,10 @@ export const TransfersScreen: React.FC<TransfersScreenProps> = ({
             </select>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-[11px] text-slate-400">
-            <div className="flex flex-wrap items-center gap-4">
-              <label className="flex items-center gap-2">
-                <span>{tr ? 'Min Potansiyel:' : 'Min POT:'}</span>
+          <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 pt-1 text-[11px] text-slate-400">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 min-w-0">
+              <label className="flex items-center gap-2 whitespace-nowrap shrink-0">
+                <span className="whitespace-nowrap">{tr ? 'Min Potansiyel:' : 'Min POT:'}</span>
                 <select
                   value={minPotential}
                   onChange={(e) => setMinPotential(Number(e.target.value))}
@@ -426,8 +426,8 @@ export const TransfersScreen: React.FC<TransfersScreenProps> = ({
                   <option value={87}>87+</option>
                 </select>
               </label>
-              <label className="flex items-center gap-2">
-                <span>{tr ? 'Max Bedel:' : 'Max Fee:'}</span>
+              <label className="flex items-center gap-2 whitespace-nowrap shrink-0">
+                <span className="whitespace-nowrap">{tr ? 'Max Bedel:' : 'Max Fee:'}</span>
                 <select
                   value={maxPrice}
                   onChange={(e) => setMaxPrice(Number(e.target.value))}
@@ -441,8 +441,8 @@ export const TransfersScreen: React.FC<TransfersScreenProps> = ({
                 </select>
               </label>
             </div>
-            <span className="font-mono-num text-[#b7ff4a]">
-              {filteredMarket.length} {tr ? 'oyuncu listelendi' : 'players matched'}
+            <span className="font-mono-num text-[#b7ff4a] whitespace-nowrap shrink-0">
+              {formatCount(filteredMarket.length, tr)} {tr ? 'oyuncu listelendi' : 'players matched'}
             </span>
           </div>
         </div>
@@ -456,7 +456,7 @@ export const TransfersScreen: React.FC<TransfersScreenProps> = ({
               <tr className="border-b border-white/10 text-xs text-slate-400">
                 <th className="py-3 px-4">{tr ? 'Oyuncu' : 'Player'}</th>
                 <th className="py-3 px-3">{tr ? 'Mevki' : 'Pos'}</th>
-                <th className="py-3 px-3">{tr ? 'Tür / Kulüp' : 'Type / Club'}</th>
+                <th className="py-3 px-3">{tr ? 'Kulüp' : 'Club'}</th>
                 <th className="py-3 px-3 text-right font-mono-num">{tr ? 'Yaş' : 'Age'}</th>
                 <th
                   className="py-3 px-3 text-right font-mono-num"

@@ -1,6 +1,16 @@
-# Zephyr Manager 27 — Sürüm Notları (v27.40.9)
+# Zephyr Manager 27 — Sürüm Notları
 
-**Tarih:** 31.12.2026
+## v27.40.10 (01.01.2027)
+- Aktif kariyerden Menajer ekranı açıldığında dönüş etiketi "Kariyere Dön" olarak düzeltildi ve çoklu lig kurulum akışından ayrıldı.
+- Transfer sonuç sayacı Türkçe binlik ayraçla (`9.494 oyuncu listelendi`) düzeltildi ve ortak sayı formatlayıcısına bağlandı; filtre satırı hizalaması ve "Kulüp" başlığı sadeleştirildi.
+- Antrenman "Hedef Rol / Mevki" menüsündeki `GK` kodu `KL` olarak Türkçeleştirildi ve 7 günlük haftalık ızgara dengelendi.
+- Ayarlar ekranındaki ses ve isim gösterim kontrollerine belirgin ok/anahtar ipuçları eklendi.
+- Kadro tablosuna sütun başlıklarından artan/azalan sıralama (GÜÇ ve diğer sayısal sütunlar) eklendi.
+- Gelişim Merkezi'ne mevcut eşleştirmeleri gösteren **Aktif Mentorluk** özet alanı eklendi.
+
+---
+
+## v27.40.9 (31.12.2026)
 
 ## 3D Maç Motoru & Animasyon Yenilemesi
 

@@ -1,11 +1,45 @@
 import type { ChangelogEntry } from '../engine/whatsNew';
 
 /** Yeni sürüm çıkarken: APP_VERSION'ı artır ve yeni sürüm kaydını listenin başına ekle. */
-export const APP_VERSION = '27.40.9';
+export const APP_VERSION = '27.40.10';
 
 const t = (tr: string, en: string) => ({ tr, en });
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '27.40.10',
+    date: '01.01.2027',
+    title: t(
+      'Günlük QA Düzeltmeleri: Menajer Akışı, Sıralanabilir Kadro ve Arayüz İyileştirmeleri',
+      'Daily QA Fixes: Manager Flow, Sortable Squad & UI Polish',
+    ),
+    items: [
+      t(
+        'Aktif kariyerden Menajer ekranı açıldığında dönüş etiketi "Kariyere Dön" olarak düzeltildi ve çoklu lig kurulum akışından ayrıldı.',
+        'Changed the return label to "Back to Career" when opening Manager Studio from an active career and separated it from multi-league career setup.',
+      ),
+      t(
+        'Transfer sonuç sayacı Türkçe binlik ayraçla (9.494 oyuncu listelendi) düzeltildi ve ortak sayı formatlayıcısına bağlandı; filtre satırı hizalaması ve "Kulüp" başlığı sadeleştirildi.',
+        'Formatted the Transfer result counter with locale thousands separators via a shared helper, aligned the filter row on a single desktop line, and simplified the table header to "Club".',
+      ),
+      t(
+        'Antrenman "Hedef Rol / Mevki" menüsündeki GK kodu KL olarak Türkçeleştirildi ve 7 günlük haftalık ızgara dengelendi.',
+        'Localized the Training "Target Role" dropdown codes (GK to KL) and balanced the 7-day weekly grid layout.',
+      ),
+      t(
+        'Ayarlar ekranındaki ses ve isim gösterim kontrollerine belirgin ok/anahtar ipuçları eklendi.',
+        'Added clear toggle switch indicators to the audio and 3D player nameplate controls in Settings.',
+      ),
+      t(
+        'Kadro tablosuna sütun başlıklarından artan/azalan sıralama (GÜÇ ve diğer sayısal sütunlar) eklendi.',
+        'Added ascending/descending column sorting (GÜÇ and other numeric columns) to the Squad table.',
+      ),
+      t(
+        'Gelişim Merkezi\'ne mevcut eşleştirmeleri gösteren Aktif Mentorluk özet alanı eklendi.',
+        'Added an Active Mentoring summary section in the Development Center showing current pairs or an empty state.',
+      ),
+    ],
+  },
   {
     version: '27.40.9',
     date: '31.12.2026',

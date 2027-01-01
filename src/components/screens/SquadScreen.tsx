@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Activity, ArrowLeftRight, Check, Shield, Tag, X } from 'lucide-react';
 import { soundEngine } from '../../engine/audio';
 import {
@@ -46,6 +46,8 @@ interface SquadScreenProps {
 }
 
 type BuyClauseMode = 'NONE' | 'OPTIONAL' | 'MANDATORY';
+type SquadSortKey = 'shirtNumber' | 'age' | 'ovr' | 'condition' | 'marketValue' | 'weeklyWage';
+type SortDir = 'asc' | 'desc';
 
 export const SquadScreen: React.FC<SquadScreenProps> = ({
   club,
@@ -59,6 +61,8 @@ export const SquadScreen: React.FC<SquadScreenProps> = ({
 }) => {
   const tr = language === 'tr';
   const [filter, setFilter] = useState<'ALL' | PositionGroup>('ALL');
+  const [sortKey, setSortKey] = useState<SquadSortKey | null>(null);
+  const [sortDir, setSortDir] = useState<SortDir>('desc');
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
 
   // Inline Transfer / Loan configuration state inside modal
@@ -74,7 +78,59 @@ export const SquadScreen: React.FC<SquadScreenProps> = ({
   const [buyOptionPrice, setBuyOptionPrice] = useState<number>(0);
   const [minPlayingTime, setMinPlayingTime] = useState<LoanPlayingTime>('ROTATION');
 
-  const filtered = club.players.filter((p) => filter === 'ALL' || p.positionGroup === filter);
+  const handleSort = useCallback(
+    (key: SquadSortKey) => {
+      soundEngine.playClick();
+      if (sortKey === key) {
+        setSortDir((d) => (d === 'desc' ? 'asc' : 'desc'));
+      } else {
+        setSortKey(key);
+        setSortDir(key === 'shirtNumber' || key === 'age' ? 'asc' : 'desc');
+      }
+    },
+    [sortKey]
+  );
+
+  const filtered = useMemo(() => {
+    const base = club.players.filter((p) => filter === 'ALL' || p.positionGroup === filter);
+    if (!sortKey) return base;
+    const dir = sortDir === 'asc' ? 1 : -1;
+    const valOf = (p: Player): number => {
+      switch (sortKey) {
+        case 'shirtNumber':
+          return p.rawShirtNumber === null ? Number.POSITIVE_INFINITY : p.shirtNumber;
+        case 'age':
+          return p.rawAge === null ? Number.POSITIVE_INFINITY : p.age;
+        case 'ovr':
+          return p.ovr;
+        case 'condition':
+          return p.condition;
+        case 'marketValue':
+          return p.marketValue;
+        case 'weeklyWage':
+          return p.weeklyWage;
+      }
+    };
+    return [...base].sort((a, b) => {
+      const av = valOf(a);
+      const bv = valOf(b);
+      if (av === bv) return b.ovr - a.ovr;
+      if (!Number.isFinite(av)) return 1;
+      if (!Number.isFinite(bv)) return -1;
+      return (av - bv) * dir;
+    });
+  }, [club.players, filter, sortKey, sortDir]);
+
+  const sortArrow = (key: SquadSortKey) =>
+    sortKey === key ? (
+      <span className="ml-1 text-[10px] text-[#b7ff4a]" aria-hidden="true">
+        {sortDir === 'asc' ? '▲' : '▼'}
+      </span>
+    ) : null;
+
+  const ariaSortFor = (key: SquadSortKey): 'ascending' | 'descending' | 'none' =>
+    sortKey === key ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none';
+
   const selectedPlayer = club.players.find((p) => p.id === selectedPlayerId) ?? null;
 
   // Sync draft form values whenever selected player changes
@@ -232,20 +288,85 @@ export const SquadScreen: React.FC<SquadScreenProps> = ({
         <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-white/10 text-xs text-slate-400">
-              <th className="py-3 px-4">#</th>
+              <th className="py-3 px-4" aria-sort={ariaSortFor('shirtNumber')}>
+                <button
+                  type="button"
+                  onClick={() => handleSort('shirtNumber')}
+                  className={`inline-flex items-center cursor-pointer transition-colors hover:text-white ${
+                    sortKey === 'shirtNumber' ? 'text-[#b7ff4a] font-bold' : ''
+                  }`}
+                >
+                  <span>#</span>
+                  {sortArrow('shirtNumber')}
+                </button>
+              </th>
               <th className="py-3 px-3">{tr ? 'Mevki' : 'Pos'}</th>
               <th className="py-3 px-4">{tr ? 'Oyuncu' : 'Player'}</th>
-              <th className="py-3 px-3 text-right font-mono-num">{tr ? 'Yaş' : 'Age'}</th>
+              <th className="py-3 px-3 text-right font-mono-num" aria-sort={ariaSortFor('age')}>
+                <button
+                  type="button"
+                  onClick={() => handleSort('age')}
+                  className={`inline-flex items-center justify-end cursor-pointer transition-colors hover:text-white ${
+                    sortKey === 'age' ? 'text-[#b7ff4a] font-bold' : ''
+                  }`}
+                >
+                  <span>{tr ? 'Yaş' : 'Age'}</span>
+                  {sortArrow('age')}
+                </button>
+              </th>
               <th
                 className="py-3 px-3 text-right font-mono-num"
                 title={tr ? 'Güncel Güç / Potansiyel (Gelişim Tavanı)' : 'Current Rating / Potential Ceiling'}
                 aria-label={tr ? 'Güç ve Potansiyel' : 'Rating and Potential'}
+                aria-sort={ariaSortFor('ovr')}
               >
-                {tr ? 'GÜÇ / POT' : 'OVR / POT'}
+                <button
+                  type="button"
+                  onClick={() => handleSort('ovr')}
+                  className={`inline-flex items-center justify-end cursor-pointer transition-colors hover:text-white ${
+                    sortKey === 'ovr' ? 'text-[#b7ff4a] font-bold' : ''
+                  }`}
+                >
+                  <span>{tr ? 'GÜÇ / POT' : 'OVR / POT'}</span>
+                  {sortArrow('ovr')}
+                </button>
               </th>
-              <th className="py-3 px-4">{tr ? 'Kondisyon / Moral' : 'Cond / Morale'}</th>
-              <th className="py-3 px-3 text-right font-mono-num">{tr ? 'Değer' : 'Value'}</th>
-              <th className="py-3 px-4 text-right font-mono-num">{tr ? 'Maaş' : 'Wage'}</th>
+              <th className="py-3 px-4" aria-sort={ariaSortFor('condition')}>
+                <button
+                  type="button"
+                  onClick={() => handleSort('condition')}
+                  className={`inline-flex items-center cursor-pointer transition-colors hover:text-white ${
+                    sortKey === 'condition' ? 'text-[#b7ff4a] font-bold' : ''
+                  }`}
+                >
+                  <span>{tr ? 'Kondisyon / Moral' : 'Cond / Morale'}</span>
+                  {sortArrow('condition')}
+                </button>
+              </th>
+              <th className="py-3 px-3 text-right font-mono-num" aria-sort={ariaSortFor('marketValue')}>
+                <button
+                  type="button"
+                  onClick={() => handleSort('marketValue')}
+                  className={`inline-flex items-center justify-end cursor-pointer transition-colors hover:text-white ${
+                    sortKey === 'marketValue' ? 'text-[#b7ff4a] font-bold' : ''
+                  }`}
+                >
+                  <span>{tr ? 'Değer' : 'Value'}</span>
+                  {sortArrow('marketValue')}
+                </button>
+              </th>
+              <th className="py-3 px-4 text-right font-mono-num" aria-sort={ariaSortFor('weeklyWage')}>
+                <button
+                  type="button"
+                  onClick={() => handleSort('weeklyWage')}
+                  className={`inline-flex items-center justify-end cursor-pointer transition-colors hover:text-white ${
+                    sortKey === 'weeklyWage' ? 'text-[#b7ff4a] font-bold' : ''
+                  }`}
+                >
+                  <span>{tr ? 'Maaş' : 'Wage'}</span>
+                  {sortArrow('weeklyWage')}
+                </button>
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/5">

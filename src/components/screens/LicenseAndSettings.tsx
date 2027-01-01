@@ -488,18 +488,41 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             </label>
             <button
               type="button"
+              role="switch"
+              aria-checked={Boolean(settings.showPlayerNamesIn3D)}
+              aria-label={tr ? '3D Sahada Oyuncu İsimleri' : '3D Player Nameplates'}
               onClick={() =>
                 onUpdateSettings({ ...settings, showPlayerNamesIn3D: !settings.showPlayerNamesIn3D })
               }
-              className="w-full py-2 px-3 rounded-lg bg-[#080d11] border border-white/10 text-xs font-medium text-white text-left cursor-pointer"
+              className={`w-full py-2 px-3 rounded-lg border text-xs font-medium text-left cursor-pointer flex items-center justify-between gap-2 transition-colors ${
+                settings.showPlayerNamesIn3D
+                  ? 'bg-[#080d11] border-[#b7ff4a]/45 text-white hover:border-[#b7ff4a]'
+                  : 'bg-[#080d11] border-white/15 text-slate-300 hover:border-white/30'
+              }`}
             >
-              {settings.showPlayerNamesIn3D
-                ? tr
-                  ? 'Açık (Top Taşıyan Gösterilir)'
-                  : 'Visible'
-                : tr
-                ? 'Gizli'
-                : 'Hidden'}
+              <span className="truncate">
+                {settings.showPlayerNamesIn3D
+                  ? tr
+                    ? 'Açık (Top Taşıyan Gösterilir)'
+                    : 'Visible'
+                  : tr
+                  ? 'Gizli'
+                  : 'Hidden'}
+              </span>
+              <span
+                aria-hidden="true"
+                className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors ${
+                  settings.showPlayerNamesIn3D
+                    ? 'bg-[#b7ff4a] border-[#b7ff4a]'
+                    : 'bg-[#17242c] border-white/20'
+                }`}
+              >
+                <span
+                  className={`inline-block h-3.5 w-3.5 rounded-full transition-transform ${
+                    settings.showPlayerNamesIn3D ? 'translate-x-4 bg-[#080d11]' : 'translate-x-0.5 bg-slate-400'
+                  }`}
+                />
+              </span>
             </button>
           </div>
 
@@ -585,10 +608,33 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             </label>
             <button
               type="button"
+              role="switch"
+              aria-checked={!settings.muted}
+              aria-label={tr ? 'Genel Ses' : 'Master Audio'}
               onClick={() => onUpdateSettings({ ...settings, muted: !settings.muted })}
-              className="w-full py-2 px-3 rounded-lg bg-[#080d11] border border-white/10 text-xs font-medium text-white text-left cursor-pointer"
+              className={`w-full py-2 px-3 rounded-lg border text-xs font-medium text-left cursor-pointer flex items-center justify-between gap-2 transition-colors ${
+                !settings.muted
+                  ? 'bg-[#080d11] border-[#b7ff4a]/45 text-white hover:border-[#b7ff4a]'
+                  : 'bg-[#080d11] border-white/15 text-slate-300 hover:border-white/30'
+              }`}
             >
-              {settings.muted ? (tr ? 'Sessiz (Kapalı)' : 'Muted') : tr ? 'Açık (Stadyum, Direk & Ağ)' : 'Enabled'}
+              <span className="truncate">
+                {settings.muted ? (tr ? 'Sessiz (Kapalı)' : 'Muted') : tr ? 'Açık (Stadyum, Direk & Ağ)' : 'Enabled'}
+              </span>
+              <span
+                aria-hidden="true"
+                className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors ${
+                  !settings.muted
+                    ? 'bg-[#b7ff4a] border-[#b7ff4a]'
+                    : 'bg-[#17242c] border-white/20'
+                }`}
+              >
+                <span
+                  className={`inline-block h-3.5 w-3.5 rounded-full transition-transform ${
+                    !settings.muted ? 'translate-x-4 bg-[#080d11]' : 'translate-x-0.5 bg-slate-400'
+                  }`}
+                />
+              </span>
             </button>
           </div>
 
@@ -598,16 +644,39 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             </label>
             <button
               type="button"
+              role="switch"
+              aria-checked={Boolean(settings.menuMusicEnabled)}
+              aria-label={tr ? 'Ana Menü Müziği' : 'Menu Ambient Loop'}
               onClick={() => onUpdateSettings({ ...settings, menuMusicEnabled: !settings.menuMusicEnabled })}
-              className="w-full py-2 px-3 rounded-lg bg-[#080d11] border border-white/10 text-xs font-medium text-white text-left cursor-pointer"
+              className={`w-full py-2 px-3 rounded-lg border text-xs font-medium text-left cursor-pointer flex items-center justify-between gap-2 transition-colors ${
+                settings.menuMusicEnabled
+                  ? 'bg-[#080d11] border-[#b7ff4a]/45 text-white hover:border-[#b7ff4a]'
+                  : 'bg-[#080d11] border-white/15 text-slate-300 hover:border-white/30'
+              }`}
             >
-              {settings.menuMusicEnabled
-                ? tr
-                  ? 'Açık (Yumuşak Piyano & Ped)'
-                  : 'Enabled (Soft Ambient)'
-                : tr
-                ? 'Kapalı'
-                : 'Disabled'}
+              <span className="truncate">
+                {settings.menuMusicEnabled
+                  ? tr
+                    ? 'Açık (Yumuşak Piyano & Ped)'
+                    : 'Enabled (Soft Ambient)'
+                  : tr
+                  ? 'Kapalı'
+                  : 'Disabled'}
+              </span>
+              <span
+                aria-hidden="true"
+                className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors ${
+                  settings.menuMusicEnabled
+                    ? 'bg-[#b7ff4a] border-[#b7ff4a]'
+                    : 'bg-[#17242c] border-white/20'
+                }`}
+              >
+                <span
+                  className={`inline-block h-3.5 w-3.5 rounded-full transition-transform ${
+                    settings.menuMusicEnabled ? 'translate-x-4 bg-[#080d11]' : 'translate-x-0.5 bg-slate-400'
+                  }`}
+                />
+              </span>
             </button>
           </div>
         </div>

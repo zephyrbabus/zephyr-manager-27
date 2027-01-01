@@ -159,3 +159,9 @@ export function formatRoleLabel(role: string | null | undefined, tr = true): str
 export function formatGoalAssistLabel(goals: number, assists: number, tr = true): string {
   return tr ? `${goals} Gol, ${assists} Asist` : `${goals} Goals, ${assists} Assists`;
 }
+
+/** Formats integer counts with locale thousands separators (e.g. `9.494` in Turkish). */
+export function formatCount(value: number, tr = true): string {
+  return Math.round(Number.isFinite(value) ? value : 0).toLocaleString(tr ? 'tr-TR' : 'en-US');
+}
+

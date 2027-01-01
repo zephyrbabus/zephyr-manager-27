@@ -45,9 +45,10 @@ interface ManagerSetupScreenProps {
   onSwitchLeague: (leagueId: LeagueId) => void;
   onToggleActiveLeague: (leagueId: LeagueId) => void;
   onActivateLicense: (mode: LicenseMode) => void;
-  onCompleteSetup: (profile: ManagerProfile, startMode: 'CLUB_SELECT' | 'UNEMPLOYED') => void;
+  onCompleteSetup: (profile: ManagerProfile, startMode: 'CLUB_SELECT' | 'UNEMPLOYED' | 'SAVE_ONLY') => void;
   onBack: () => void;
   lowPerf?: boolean;
+  fromCareer?: boolean;
 }
 
 const COUNTRIES = [
@@ -148,6 +149,7 @@ export const ManagerSetupScreen: React.FC<ManagerSetupScreenProps> = ({
   onCompleteSetup,
   onBack,
   lowPerf = false,
+  fromCareer = false,
 }) => {
   const tr = language === 'tr';
   const [profile, setProfile] = useState<ManagerProfile>(initialManager);
@@ -286,29 +288,50 @@ export const ManagerSetupScreen: React.FC<ManagerSetupScreenProps> = ({
               className="inline-flex items-center gap-2 text-xs text-slate-400 hover:text-white mb-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>{tr ? 'Ana Menüye Dön' : 'Back to Main Menu'}</span>
+              <span>
+                {fromCareer
+                  ? tr
+                    ? 'Kariyere Dön'
+                    : 'Back to Career'
+                  : tr
+                  ? 'Ana Menüye Dön'
+                  : 'Back to Main Menu'}
+              </span>
             </button>
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-white">
-              {tr ? '3D & 2D Menajer Stüdyosu & Çoklu Lig Kurulumu' : '3D & 2D Manager Studio & Multi-League Setup'}
+              {fromCareer
+                ? tr
+                  ? '3D & 2D Menajer Stüdyosu'
+                  : '3D & 2D Manager Studio'
+                : tr
+                ? '3D & 2D Menajer Stüdyosu & Çoklu Lig Kurulumu'
+                : '3D & 2D Manager Studio & Multi-League Setup'}
             </h1>
             <p className="text-xs text-slate-400 mt-1">
-              {tr
+              {fromCareer
+                ? tr
+                  ? 'Aktif kariyerindeki menajer profilini, fotoğrafını, 3D/2D görünümünü ve yönetim tarzını güncelle.'
+                  : 'Update your active manager profile, photo, 3D/2D appearance, and leadership style.'
+                : tr
                 ? 'Menajerini 3D veya 2D stüdyoda tasarla, cihazından resim ekle ya da kameradan fotoğraf çek; kariyerinde aktif olacak ligleri seç.'
                 : 'Design your manager in 3D or 2D, upload/capture your photo, and pick active leagues.'}
             </p>
           </div>
 
-          <div className="px-3.5 py-2 rounded-xl bg-[#111b21] border border-white/10 text-xs">
-            <span className="text-slate-400">{tr ? 'Ana Lig: ' : 'Primary: '}</span>
-            <span className="font-display font-bold text-[#b7ff4a]">{getLeagueLabel(leagueId)}</span>
-            <span className="text-slate-500 mx-2">·</span>
-            <span className="text-[#00e5ff] font-mono-num font-bold">
-              {activeLeagues.length}/{LEAGUE_CATALOG.length} {tr ? 'Lig Aktif' : 'Active'}
-            </span>
-          </div>
+          {!fromCareer && (
+            <div className="px-3.5 py-2 rounded-xl bg-[#111b21] border border-white/10 text-xs">
+              <span className="text-slate-400">{tr ? 'Ana Lig: ' : 'Primary: '}</span>
+              <span className="font-display font-bold text-[#b7ff4a]">{getLeagueLabel(leagueId)}</span>
+              <span className="text-slate-500 mx-2">·</span>
+              <span className="text-[#00e5ff] font-mono-num font-bold">
+                {activeLeagues.length}/{LEAGUE_CATALOG.length} {tr ? 'Lig Aktif' : 'Active'}
+              </span>
+            </div>
+          )}
         </div>
 
-        {/* Multi-League Selection Strip */}
+        {/* Multi-League Selection Strip (new career setup only) */}
+        {!fromCareer && (
         <div className="rounded-xl bg-[#111b21] border border-white/10 p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-xs font-semibold text-white">
@@ -409,6 +432,7 @@ export const ManagerSetupScreen: React.FC<ManagerSetupScreenProps> = ({
             })}
           </div>
         </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left: Live Interactive 3D / 2D Manager Studio + Photo/Camera */}
@@ -681,37 +705,55 @@ export const ManagerSetupScreen: React.FC<ManagerSetupScreenProps> = ({
                     : 'Enter first and last name to continue (e.g. Pep / Guardiola).'}
                 </p>
               )}
-              <button
-                type="button"
-                disabled={!canContinue}
-                onClick={() => {
-                  stopCamera();
-                  soundEngine.playSuccess();
-                  onCompleteSetup({ ...profile, studioViewMode: studioMode }, 'CLUB_SELECT');
-                }}
-                className="w-full py-3.5 px-5 rounded-xl bg-[#b7ff4a] hover:bg-[#c8ff70] disabled:opacity-40 text-[#080d11] font-display font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
-              >
-                <Users className="w-4 h-4" />
-                <span>
-                  {tr
-                    ? `${getLeagueLabel(leagueId)} Kulübü Seç & Başla`
-                    : `Choose ${getLeagueLabel(leagueId)} Club & Start`}
-                </span>
-              </button>
+              {fromCareer ? (
+                <button
+                  type="button"
+                  disabled={!canContinue}
+                  onClick={() => {
+                    stopCamera();
+                    soundEngine.playSuccess();
+                    onCompleteSetup({ ...profile, studioViewMode: studioMode }, 'SAVE_ONLY');
+                  }}
+                  className="w-full py-3.5 px-5 rounded-xl bg-[#b7ff4a] hover:bg-[#c8ff70] disabled:opacity-40 text-[#080d11] font-display font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                >
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>{tr ? 'Değişiklikleri Kaydet & Kariyere Dön' : 'Save Changes & Back to Career'}</span>
+                </button>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    disabled={!canContinue}
+                    onClick={() => {
+                      stopCamera();
+                      soundEngine.playSuccess();
+                      onCompleteSetup({ ...profile, studioViewMode: studioMode }, 'CLUB_SELECT');
+                    }}
+                    className="w-full py-3.5 px-5 rounded-xl bg-[#b7ff4a] hover:bg-[#c8ff70] disabled:opacity-40 text-[#080d11] font-display font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                  >
+                    <Users className="w-4 h-4" />
+                    <span>
+                      {tr
+                        ? `${getLeagueLabel(leagueId)} Kulübü Seç & Başla`
+                        : `Choose ${getLeagueLabel(leagueId)} Club & Start`}
+                    </span>
+                  </button>
 
-              <button
-                type="button"
-                disabled={!canContinue}
-                onClick={() => {
-                  stopCamera();
-                  soundEngine.playClick();
-                  onCompleteSetup({ ...profile, studioViewMode: studioMode }, 'UNEMPLOYED');
-                }}
-                className="w-full py-3 px-5 rounded-xl bg-[#080d11] hover:bg-[#17242c] disabled:opacity-40 border border-[#00e5ff]/45 text-white font-display font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
-              >
-                <Briefcase className="w-4 h-4 text-[#00e5ff]" />
-                <span>{tr ? 'Kulüpsüz (İşsiz) Başla & İş Ara' : 'Start Unemployed & Apply for Jobs'}</span>
-              </button>
+                  <button
+                    type="button"
+                    disabled={!canContinue}
+                    onClick={() => {
+                      stopCamera();
+                      soundEngine.playClick();
+                      onCompleteSetup({ ...profile, studioViewMode: studioMode }, 'UNEMPLOYED');
+                    }}
+                    className="w-full py-3 px-5 rounded-xl bg-[#080d11] hover:bg-[#17242c] disabled:opacity-40 border border-[#00e5ff]/45 text-white font-display font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                  >
+                    <Briefcase className="w-4 h-4 text-[#00e5ff]" />
+                    <span>{tr ? 'Kulüpsüz (İşsiz) Başla & İş Ara' : 'Start Unemployed & Apply for Jobs'}</span>
+                  </button>
+                </>
+              )}
             </div>
           </div>
 

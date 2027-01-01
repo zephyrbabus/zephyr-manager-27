@@ -510,6 +510,7 @@ export default function App() {
     return 'SPLASH';
   });
   const [menuContext, setMenuContext] = useState(false);
+  const [managerEditFromCareer, setManagerEditFromCareer] = useState(false);
   const [saveSlots, setSaveSlots] = useState<Array<SaveSlotSummary | null>>(() => listSaveSlots());
   const [toastState, setToastState] = useState<{ id: number; text: string } | null>(null);
   const toastSeqRef = useRef(0);
@@ -2811,6 +2812,7 @@ export default function App() {
             setScreen(career.myClubId || career.unemployed ? 'DASHBOARD' : 'CLUB_SELECT');
           }}
           onOpenManagerSetup={() => {
+            setManagerEditFromCareer(false);
             handleStartFreshNewGame('MANAGER_SETUP', false);
           }}
           onSelectClub={() => {
@@ -2942,6 +2944,7 @@ export default function App() {
           licenseMode={career.licenseMode}
           language={career.settings.language}
           lowPerf={Boolean(career.settings.performanceMode)}
+          fromCareer={managerEditFromCareer}
           onSwitchLeague={handleSwitchLeague}
           onToggleActiveLeague={handleToggleActiveLeague}
           onActivateLicense={(mode) =>
@@ -2956,13 +2959,30 @@ export default function App() {
               manager: profile,
               managerConfigured: true,
             }));
-            if (startMode === 'UNEMPLOYED') {
+            if (startMode === 'SAVE_ONLY') {
+              setManagerEditFromCareer(false);
+              setScreen(career.myClubId || career.unemployed ? 'DASHBOARD' : 'CLUB_SELECT');
+              showToast(
+                career.settings.language === 'tr'
+                  ? 'Menajer profili güncellendi.'
+                  : 'Manager profile updated.'
+              );
+            } else if (startMode === 'UNEMPLOYED') {
+              setManagerEditFromCareer(false);
               handleStartUnemployed();
             } else {
+              setManagerEditFromCareer(false);
               setScreen('CLUB_SELECT');
             }
           }}
-          onBack={() => setScreen('MAIN_MENU')}
+          onBack={() => {
+            if (managerEditFromCareer) {
+              setManagerEditFromCareer(false);
+              setScreen(career.myClubId || career.unemployed ? 'DASHBOARD' : 'CLUB_SELECT');
+            } else {
+              setScreen('MAIN_MENU');
+            }
+          }}
         />
         {legalOverlay}
       </>
@@ -3460,7 +3480,10 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => setScreen('MANAGER_SETUP')}
+              onClick={() => {
+                setManagerEditFromCareer(true);
+                setScreen('MANAGER_SETUP');
+              }}
               className="py-1 rounded bg-[#080d11] border border-white/10 text-slate-300 hover:text-white text-[11px] cursor-pointer"
             >
               {tr ? 'Menajer' : 'Manager'}

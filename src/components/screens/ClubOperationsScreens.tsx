@@ -209,7 +209,12 @@ export const TrainingScreen: React.FC<TrainingScreenProps> = ({
           {schedule7.map((sess, dayIdx) => {
             const meta = TRAINING_SESSION_META[sess] ?? TRAINING_SESSION_META.REST_DAY;
             return (
-              <div key={dayIdx} className={`p-3 rounded-xl border space-y-2 ${meta.color}`}>
+              <div
+                key={dayIdx}
+                className={`p-3 rounded-xl border space-y-2 ${meta.color} ${
+                  dayIdx === 6 ? 'lg:col-span-2 2xl:col-span-1' : ''
+                }`}
+              >
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="font-display font-bold text-white">
                     {tr ? TRAINING_WEEK_DAYS_TR[dayIdx] : TRAINING_WEEK_DAYS_EN[dayIdx]}
@@ -272,7 +277,7 @@ export const TrainingScreen: React.FC<TrainingScreenProps> = ({
                 className="rounded-lg bg-[#080d11] border border-white/15 px-2.5 py-1.5 text-xs text-white"
               >
                 {ROLE_OPTIONS.map((r) => (
-                  <option key={r} value={r}>{r}</option>
+                  <option key={r} value={r}>{formatRoleLabel(r, tr)}</option>
                 ))}
               </select>
             </label>
@@ -638,32 +643,47 @@ export const DevelopmentCenterScreen: React.FC<DevelopmentCenterScreenProps> = (
           </button>
         </div>
 
-        {mentoringPairs.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2">
-            {mentoringPairs.map((pair) => {
-              const mentor = club.players.find((p) => p.id === pair.mentorId);
-              const mentee = club.players.find((p) => p.id === pair.menteeId);
-              if (!mentor || !mentee) return null;
-              return (
-                <div key={pair.menteeId} className="p-3 rounded-lg bg-[#080d11] border border-[#00e5ff]/35 flex items-center justify-between gap-2 text-xs">
-                  <div className="min-w-0">
-                    <div className="text-[#00e5ff] font-semibold truncate">
-                      {getPlayerDisplayName(mentor, licenseMode)}
-                    </div>
-                    <div className="text-slate-300 truncate">→ {getPlayerDisplayName(mentee, licenseMode)}</div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onRemoveMentoringPair(pair.menteeId)}
-                    className="text-slate-400 hover:text-red-400 text-[11px] cursor-pointer shrink-0"
-                  >
-                    {tr ? 'Kaldır' : 'Remove'}
-                  </button>
-                </div>
-              );
-            })}
+        <div className="pt-2 border-t border-white/10 space-y-2.5" data-testid="active-mentoring-summary">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-display font-bold text-slate-200">
+              {tr ? 'Aktif Mentorluk' : 'Active Mentoring'}
+            </span>
+            <span className="font-mono-num text-[11px] text-slate-400">
+              {mentoringPairs.length}
+            </span>
           </div>
-        )}
+
+          {mentoringPairs.length === 0 ? (
+            <div className="p-3 rounded-lg bg-[#080d11]/80 border border-white/10 text-xs text-slate-400">
+              {tr ? 'Aktif mentorluk yok' : 'No active mentoring pairs'}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              {mentoringPairs.map((pair) => {
+                const mentor = club.players.find((p) => p.id === pair.mentorId);
+                const mentee = club.players.find((p) => p.id === pair.menteeId);
+                if (!mentor || !mentee) return null;
+                return (
+                  <div key={pair.menteeId} className="p-3 rounded-lg bg-[#080d11] border border-[#00e5ff]/35 flex items-center justify-between gap-2 text-xs">
+                    <div className="min-w-0">
+                      <div className="text-[#00e5ff] font-semibold truncate">
+                        {getPlayerDisplayName(mentor, licenseMode)}
+                      </div>
+                      <div className="text-slate-300 truncate">→ {getPlayerDisplayName(mentee, licenseMode)}</div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onRemoveMentoringPair(pair.menteeId)}
+                      className="text-slate-400 hover:text-red-400 text-[11px] cursor-pointer shrink-0"
+                    >
+                      {tr ? 'Kaldır' : 'Remove'}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* U23 Prospect Progress Table */}
