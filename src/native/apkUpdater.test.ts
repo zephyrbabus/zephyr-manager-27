@@ -7,7 +7,10 @@ import {
   formatDownloadBytes,
   sanitizeApkFileName,
 } from './apkUpdater';
-import { resolveSafeApkDownloadUrl } from '../components/UpdateBanner';
+import {
+  resolveSafeApkDownloadUrl,
+  shouldShowReleaseUpdate,
+} from '../components/UpdateBanner';
 import { validateImportBackupPayload } from '../engine/saveMigration';
 
 test('sanitizeApkFileName strips traversal and enforces .apk suffix', () => {
@@ -111,3 +114,58 @@ test('ApkDownloadSection and UpdateBanner both guard APK URLs with resolveSafeAp
   assert.match(updBanner, /İndirmeyi İptal Et/);
   assert.match(updBanner, /navigator\.onLine === false/);
 });
+
+test('UpdateBanner checks immediately on launch for native and Web/PWA without 24h cooldown or persistent dismiss', () => {
+  assert.equal(
+    shouldShowReleaseUpdate({
+      releaseStatus: 'ok',
+      latestVersion: '27.41.0',
+      installedVersion: '27.40.10',
+      dismissedVersionInSession: null,
+    }),
+    true
+  );
+  assert.equal(
+    shouldShowReleaseUpdate({
+      releaseStatus: 'ok',
+      latestVersion: '27.41.0',
+      installedVersion: '27.40.10',
+      dismissedVersionInSession: '27.41.0',
+    }),
+    false
+  );
+  assert.equal(
+    shouldShowReleaseUpdate({
+      releaseStatus: 'ok',
+      latestVersion: '27.40.10',
+      installedVersion: '27.40.10',
+      dismissedVersionInSession: null,
+    }),
+    false
+  );
+  assert.equal(
+    shouldShowReleaseUpdate({
+      releaseStatus: 'error',
+      latestVersion: '27.41.0',
+      installedVersion: '27.40.10',
+      dismissedVersionInSession: null,
+    }),
+    false
+  );
+
+  const updBanner = fs.readFileSync(path.resolve('src/components/UpdateBanner.tsx'), 'utf8');
+  assert.doesNotMatch(updBanner, /CHECK_INTERVAL_MS/);
+  assert.doesNotMatch(updBanner, /24 \* 60 \* 60 \* 1000/);
+  assert.doesNotMatch(updBanner, /DISMISS_KEY/);
+  assert.doesNotMatch(updBanner, /if \(!Capacitor\.isNativePlatform\(\)\) return;/);
+  assert.match(updBanner, /fetchLatestRelease\(\{ force: true \}\)/);
+  assert.match(updBanner, /Yeni sürüm hazır — Şimdi Güncelle/);
+  assert.match(updBanner, /Şimdi Güncelle/);
+  assert.match(updBanner, /SKIP_WAITING/);
+  assert.match(updBanner, /swReg\.update\(\)/);
+
+  const dash = fs.readFileSync(path.resolve('src/components/screens/DashboardAndStandings.tsx'), 'utf8');
+  assert.match(dash, /Sezonu Bitir & Yeni Sezona Geç/);
+  assert.match(dash, /seasonFinished && onFinishSeason/);
+});
+

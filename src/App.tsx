@@ -164,6 +164,7 @@ import {
   formatSeasonLabel,
   generateDynamicPressConference,
   getAssistantStaff,
+  isSeasonFixturesComplete,
   getAssistantTacticalKnowledge,
   runHolidaySimulation,
 } from './engine/megaCareerEngine';
@@ -674,6 +675,7 @@ export default function App() {
       fixtures: rollover.nextFixtures,
       worldLeagues: rollover.updatedWorldLeagues ?? prev.worldLeagues,
       seasonHistory: [...(prev.seasonHistory ?? []), rollover.historyEntry],
+      interviewCooldowns: rollover.careerCompleted ? prev.interviewCooldowns : {},
       manager: {
         ...prev.manager,
         trophies: prev.manager.trophies + rollover.historyEntry.trophiesWon.length,
@@ -958,6 +960,10 @@ export default function App() {
   }, [career]);
 
   const totalWeeks = getLeagueTotalWeeks(career.leagueId, career.clubs.length);
+  const hasUnplayedFixtures = useMemo(
+    () => career.fixtures.some((f) => !f.played),
+    [career.fixtures]
+  );
 
   useEffect(() => {
     document.body.dataset.perf = career.settings.performanceMode ? 'low' : 'normal';
@@ -1734,54 +1740,106 @@ export default function App() {
   }, []);
 
   const handleAdvanceUnemployedWeek = useCallback(() => {
-    setCareer((prev) => {
-      const weeksCap = Math.max(1, (prev.clubs.length - 1) * 2);
-      if (prev.currentWeek > weeksCap) return prev;
-      const aiScorerTotals = new Map<string, { goals: number; assists: number }>();
-      const updatedFixtures = prev.fixtures.map((f) => {
-        if (!f.played && f.week === prev.currentWeek) {
-          const sim = simulateAiFixture(f, prev.clubs);
-          sim.scorers.forEach((v, k) => {
-            const cur = aiScorerTotals.get(k) ?? { goals: 0, assists: 0 };
-            aiScorerTotals.set(k, { goals: cur.goals + v.goals, assists: cur.assists + v.assists });
-          });
-          return sim.fixture;
-        }
-        return f;
-      });
-      const updatedClubs = prev.clubs.map((c) => ({
-        ...c,
-        players: c.players.map((p) => {
-          const stat = aiScorerTotals.get(p.id);
-          return stat ? { ...p, goals: p.goals + stat.goals, assists: p.assists + stat.assists } : p;
-        }),
-      }));
-      const nextWorldLeagues = simulateWorldLeaguesWeek(
-        prev.worldLeagues,
-        prev.activeLeagues,
-        prev.leagueId,
-        updatedClubs,
-        updatedFixtures,
-        prev.currentWeek
-      );
+    const weeksCap = getLeagueTotalWeeks(career.leagueId, career.clubs.length);
+    if (isSeasonFixturesComplete(career.currentWeek, weeksCap, career.fixtures)) {
+      handleManualSeasonRollover();
+      return;
+    }
 
-      const nextUnemployedWeeks = (prev.unemployedWeeks ?? 0) + 1;
-      const nextRep = computeUnemployedWeekReputation(prev.manager.reputation, nextUnemployedWeeks);
+    const aiScorerTotals = new Map<string, { goals: number; assists: number }>();
+    const updatedFixtures = career.fixtures.map((f) => {
+      if (!f.played && f.week === career.currentWeek) {
+        const sim = simulateAiFixture(f, career.clubs);
+        sim.scorers.forEach((v, k) => {
+          const cur = aiScorerTotals.get(k) ?? { goals: 0, assists: 0 };
+          aiScorerTotals.set(k, { goals: cur.goals + v.goals, assists: cur.assists + v.assists });
+        });
+        return sim.fixture;
+      }
+      return f;
+    });
+    const updatedClubs = career.clubs.map((c) => ({
+      ...c,
+      players: c.players.map((p) => {
+        const stat = aiScorerTotals.get(p.id);
+        return stat ? { ...p, goals: p.goals + stat.goals, assists: p.assists + stat.assists } : p;
+      }),
+    }));
+    const nextWorldLeagues = simulateWorldLeaguesWeek(
+      career.worldLeagues,
+      career.activeLeagues,
+      career.leagueId,
+      updatedClubs,
+      updatedFixtures,
+      career.currentWeek
+    );
 
-      return {
-        ...prev,
+    const nextUnemployedWeeks = (career.unemployedWeeks ?? 0) + 1;
+    const nextRep = computeUnemployedWeekReputation(career.manager.reputation, nextUnemployedWeeks);
+    const nextWeek = career.currentWeek + 1;
+
+    if (isSeasonFixturesComplete(nextWeek, weeksCap, updatedFixtures)) {
+      const rollover = advanceSeasonRollover({
+        seasonNumber: career.seasonNumber ?? 1,
+        leagueId: career.leagueId,
         clubs: updatedClubs,
         fixtures: updatedFixtures,
         worldLeagues: nextWorldLeagues,
-        currentWeek: prev.currentWeek + 1,
+        activeLeagues: career.activeLeagues,
+        userClubId: null,
+        manager: { ...career.manager, reputation: nextRep },
+        licenseMode: career.licenseMode,
+      });
+
+      const newInboxItems = rollover.promotionInboxMessage
+        ? [rollover.promotionInboxMessage, rollover.awardsInboxMessage, rollover.inboxMessage]
+        : [rollover.awardsInboxMessage, rollover.inboxMessage];
+
+      setCareer((prev) => ({
+        ...prev,
+        leagueId: rollover.nextLeagueId,
+        activeLeagues: Array.from(new Set([rollover.nextLeagueId, ...prev.activeLeagues])),
+        seasonNumber: rollover.nextSeasonNumber,
+        currentWeek: rollover.careerCompleted ? Math.min(weeksCap, nextWeek) : 1,
+        clubs: rollover.updatedClubs,
+        fixtures: rollover.nextFixtures,
+        worldLeagues: rollover.updatedWorldLeagues ?? nextWorldLeagues,
+        seasonHistory: [...(prev.seasonHistory ?? []), rollover.historyEntry],
+        interviewCooldowns: rollover.careerCompleted ? prev.interviewCooldowns : {},
         unemployedWeeks: nextUnemployedWeeks,
         manager: {
           ...prev.manager,
-          reputation: nextRep,
+          trophies: prev.manager.trophies + rollover.historyEntry.trophiesWon.length,
+          reputation: Math.max(25, Math.min(99, nextRep + rollover.managerReputationDelta)),
         },
-      };
-    });
-  }, []);
+        inbox: [...newInboxItems, ...prev.inbox].slice(0, 80),
+      }));
+
+      if (rollover.careerCompleted) {
+        setFinaleModalOpen(true);
+      }
+      soundEngine.playSuccess();
+      showToast(
+        rollover.careerCompleted
+          ? '30 sezonluk efsanevi kariyer tamamlandı!'
+          : `${rollover.historyEntry.seasonLabel} sona erdi (Şampiyon: ${rollover.historyEntry.championName}). ${rollover.nextSeasonLabel} başladı ve iş piyasası yenilendi!`
+      );
+      return;
+    }
+
+    setCareer((prev) => ({
+      ...prev,
+      clubs: updatedClubs,
+      fixtures: updatedFixtures,
+      worldLeagues: nextWorldLeagues,
+      currentWeek: nextWeek,
+      unemployedWeeks: nextUnemployedWeeks,
+      manager: {
+        ...prev.manager,
+        reputation: nextRep,
+      },
+    }));
+  }, [career, handleManualSeasonRollover, showToast]);
 
   const handleAnswerPress = useCallback(
     (res: PressConferenceResult) => {
@@ -3678,6 +3736,7 @@ export default function App() {
               currentWeek={career.currentWeek}
               seasonNumber={career.seasonNumber ?? 1}
               totalWeeks={totalWeeks}
+              hasUnplayedFixtures={hasUnplayedFixtures}
               pressAnsweredThisWeek={career.pressAnsweredWeek === career.currentWeek}
               interviewCooldowns={career.interviewCooldowns}
               licenseMode={career.licenseMode}

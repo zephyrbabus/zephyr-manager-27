@@ -53,6 +53,19 @@ export function formatSeasonLabel(seasonNumber: number): string {
   return `${startYear}-${endYearShort}`;
 }
 
+/**
+ * Lig sezonunun bitip bitmediğini (hafta sınırı aşıldıysa veya tüm fikstürler oynandıysa) döndürür.
+ */
+export function isSeasonFixturesComplete(
+  currentWeek: number,
+  totalWeeks: number,
+  fixtures: ReadonlyArray<Pick<Fixture, 'played'>>
+): boolean {
+  if (totalWeeks > 0 && currentWeek > totalWeeks) return true;
+  if (fixtures.length > 0 && fixtures.every((f) => f.played)) return true;
+  return false;
+}
+
 export function deterministicUnitRandom(seedInput: string): number {
   let h = WORLD_SEED >>> 0;
   for (let i = 0; i < seedInput.length; i++) {

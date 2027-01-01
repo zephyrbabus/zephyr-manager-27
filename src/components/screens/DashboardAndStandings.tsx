@@ -95,6 +95,7 @@ interface DashboardScreenProps {
   currentWeek: number;
   seasonNumber?: number;
   totalWeeks: number;
+  hasUnplayedFixtures?: boolean;
   pressAnsweredThisWeek: boolean;
   interviewCooldowns?: Record<string, number>;
   licenseMode: LicenseMode;
@@ -132,6 +133,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   currentWeek,
   seasonNumber = 1,
   totalWeeks,
+  hasUnplayedFixtures,
   pressAnsweredThisWeek,
   interviewCooldowns,
   licenseMode,
@@ -173,6 +175,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
   // UNEMPLOYED / FREE AGENT MANAGER CAREER OFFICE
   if (!club) {
+    const seasonFinished = currentWeek > totalWeeks || hasUnplayedFixtures === false;
     return (
       <div className="space-y-6">
         <div className="rounded-xl bg-[#111b21] border border-white/10 p-6 flex flex-wrap items-center justify-between gap-6">
@@ -193,29 +196,47 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                 <strong className="font-mono-num text-white">{manager.matchesManaged}</strong> ·{' '}
                 {tr ? 'Tarz:' : 'Style:'} {formatManagerPersonality(manager.personality, tr)}
               </p>
-              <p className="text-[11px] text-amber-300/90 mt-1">
-                {tr
+              <p className={`text-[11px] mt-1 ${seasonFinished ? 'text-[#b7ff4a]' : 'text-amber-300/90'}`}>
+                {seasonFinished
+                  ? tr
+                    ? `${totalWeeks} haftalık sezon tamamlandı. Yeni sezona geçerek fikstürü ve iş piyasasını yenileyebilirsiniz.`
+                    : `All ${totalWeeks} matchweeks completed. End the season to refresh fixtures and the job market.`
+                  : tr
                   ? 'Hafta simülasyonu itibar artırmaz. Ulaşılabilir bir kulüple sözleşme imzalayıp sahada galibiyet, derbi ve kupa kazanarak yükselin.'
                   : 'Simulating weeks never increases reputation. Prove yourself on the pitch first.'}
               </p>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              soundEngine.playClick();
-              onAdvanceUnemployedWeek();
-            }}
-            className="px-5 py-3 rounded-xl bg-[#17242c] hover:bg-[#b7ff4a] hover:text-[#080d11] border border-white/15 text-xs font-display font-bold text-white flex items-center gap-2 cursor-pointer transition-colors"
-          >
-            <FastForward className="w-4 h-4" />
-            <span>
-              {tr
-                ? `Hafta ${Math.min(totalWeeks, currentWeek)}/${totalWeeks} Simüle Et & Fırsat Bekle`
-                : `Advance Week ${Math.min(totalWeeks, currentWeek)}`}
-            </span>
-          </button>
+          {seasonFinished && onFinishSeason ? (
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playSuccess();
+                onFinishSeason();
+              }}
+              className="px-5 py-3 rounded-xl bg-[#b7ff4a] hover:bg-[#c8ff70] text-xs font-display font-bold text-[#080d11] flex items-center gap-2 cursor-pointer transition-colors"
+            >
+              <Award className="w-4 h-4" />
+              <span>{tr ? 'Sezonu Bitir & Yeni Sezona Geç' : 'Finish Season & Start Next'}</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playClick();
+                onAdvanceUnemployedWeek();
+              }}
+              className="px-5 py-3 rounded-xl bg-[#17242c] hover:bg-[#b7ff4a] hover:text-[#080d11] border border-white/15 text-xs font-display font-bold text-white flex items-center gap-2 cursor-pointer transition-colors"
+            >
+              <FastForward className="w-4 h-4" />
+              <span>
+                {tr
+                  ? `Hafta ${Math.min(totalWeeks, currentWeek)}/${totalWeeks} Simüle Et & Fırsat Bekle`
+                  : `Advance Week ${Math.min(totalWeeks, currentWeek)}`}
+              </span>
+            </button>
+          )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

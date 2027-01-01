@@ -11,9 +11,9 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import { APP_VERSION } from '../config/changelog';
 import { DOWNLOAD_CONFIG, latestApkUrl } from '../config/downloads';
 import { isNewer, noteLines } from '../engine/releaseInfo';
-import { appStorage } from '../engine/appStorage';
 import { getInstalledVersion } from '../native/androidLifecycle';
 import {
   ApkUpdater,
@@ -24,15 +24,13 @@ import {
 } from '../native/apkUpdater';
 import { fetchLatestRelease } from './useLatestRelease';
 
-const DISMISS_KEY = 'zm27_update_dismissed';
-const LAST_CHECK_KEY = 'zm27_update_last_checked_at';
-const CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000; // 24 saat
-
 export interface AvailableUpdate {
   version: string;
   installedVersion: string | null;
   notes: string;
   url: string;
+  /** 'web_sw': Service Worker yeni paketi hazır; sürüm etiketi yerel APP_VERSION'dan farklı olmayabilir. */
+  kind?: 'release' | 'web_sw';
 }
 
 type UpdateFlowState =
@@ -56,6 +54,22 @@ export function resolveSafeApkDownloadUrl(candidate?: string | null): string {
     /* geçersiz URL: varsayılan sabit GitHub release linkine düş */
   }
   return fallback;
+}
+
+/**
+ * Her açılışta 24 saat beklemeden yeni sürümün gösterilip gösterilmeyeceğini belirler.
+ * "Daha Sonra" yalnızca o oturumdaki `dismissedVersionInSession` değerini etkiler.
+ */
+export function shouldShowReleaseUpdate(params: {
+  releaseStatus: 'ok' | 'none' | 'error' | 'loading';
+  latestVersion?: string | null;
+  installedVersion?: string | null;
+  dismissedVersionInSession?: string | null;
+}): boolean {
+  if (params.releaseStatus !== 'ok') return false;
+  if (!params.latestVersion) return false;
+  if (params.dismissedVersionInSession === params.latestVersion) return false;
+  return isNewer(params.latestVersion, params.installedVersion);
 }
 
 /**
@@ -123,6 +137,7 @@ export const UpdateModal: React.FC<{
   const lines = noteLines(update.notes, 5);
   const safeUrl = resolveSafeApkDownloadUrl(update.url);
   const isNative = Capacitor.isNativePlatform();
+  const isWebSwReady = !isNative && update.kind === 'web_sw';
 
   const handleCopyFallbackUrl = async () => {
     try {
@@ -346,7 +361,15 @@ export const UpdateModal: React.FC<{
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={tr ? 'Yeni Güncelleme Mevcut' : 'New Update Available'}
+      aria-label={
+        isWebSwReady
+          ? tr
+            ? 'Yeni sürüm hazır — Şimdi Güncelle'
+            : 'New version ready — Update Now'
+          : tr
+          ? 'Yeni Güncelleme Mevcut'
+          : 'New Update Available'
+      }
       className="fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]"
       onClick={() => {
         if (!busy) onLater();
@@ -360,7 +383,13 @@ export const UpdateModal: React.FC<{
           <div className="flex items-center gap-2 min-w-0">
             <Sparkles className="w-4 h-4 text-[#b7ff4a] shrink-0" />
             <h2 className="font-display text-base font-bold text-white truncate">
-              {tr ? 'Yeni Güncelleme Mevcut' : 'New Update Available'}
+              {isWebSwReady
+                ? tr
+                  ? 'Yeni sürüm hazır — Şimdi Güncelle'
+                  : 'New version ready — Update Now'
+                : tr
+                ? 'Yeni Güncelleme Mevcut'
+                : 'New Update Available'}
             </h2>
           </div>
           {!busy && (
@@ -380,9 +409,11 @@ export const UpdateModal: React.FC<{
           <div className="flex items-center justify-between rounded-xl bg-[#080d11] border border-white/10 px-3.5 py-2.5">
             <div>
               <div className="text-[10px] uppercase tracking-wider text-slate-400">
-                {tr ? 'Yeni Sürüm' : 'Latest Version'}
+                {isWebSwReady ? (tr ? 'Durum' : 'Status') : tr ? 'Yeni Sürüm' : 'Latest Version'}
               </div>
-              <div className="font-mono-num text-lg font-bold text-[#b7ff4a]">v{update.version}</div>
+              <div className="font-mono-num text-lg font-bold text-[#b7ff4a]">
+                {isWebSwReady ? (tr ? 'Güncel Paket Hazır' : 'Ready to Reload') : `v${update.version}`}
+              </div>
             </div>
             {update.installedVersion && (
               <div className="text-right">
@@ -406,7 +437,11 @@ export const UpdateModal: React.FC<{
               </ul>
             ) : (
               <p className="text-slate-400">
-                {tr
+                {isWebSwReady
+                  ? tr
+                    ? 'Uygulamanın yeni web sürümü indirildi. Kaydınız korunarak yerinde yenilenip güncellenir.'
+                    : 'A newer web build is ready. Clicking Update Now reloads in place while keeping your saves.'
+                  : tr
                   ? 'Performans iyileştirmeleri ve hata düzeltmeleri içerir.'
                   : 'Includes performance improvements and bug fixes.'}
               </p>
@@ -541,8 +576,10 @@ export const UpdateModal: React.FC<{
               >
                 {flowState === 'web_updating' ? (
                   <RefreshCw className="w-4 h-4 shrink-0 animate-spin" />
-                ) : (
+                ) : isNative ? (
                   <Download className="w-4 h-4 shrink-0" />
+                ) : (
+                  <RefreshCw className="w-4 h-4 shrink-0" />
                 )}
                 <span>
                   {flowState === 'web_updating'
@@ -553,9 +590,13 @@ export const UpdateModal: React.FC<{
                     ? tr
                       ? 'Kurulumu Tekrar Başlat'
                       : 'Install Again'
+                    : isNative
+                    ? tr
+                      ? 'Güncellemeyi İndir'
+                      : 'Download Update'
                     : tr
-                    ? 'Güncellemeyi İndir'
-                    : 'Download Update'}
+                    ? 'Şimdi Güncelle'
+                    : 'Update Now'}
                 </span>
               </button>
               <button
@@ -575,63 +616,150 @@ export const UpdateModal: React.FC<{
 };
 
 /**
- * Yalnızca Android APK içinde açılışta en fazla 24 saatte bir sessizce yeni sürüm kontrolü yapar.
- * Çevrimdışıysa, hata olursa veya web sürümündeyse sessizce geçer.
+ * Her uygulama/sayfa açılışında (çevrimiçiyse, 24 saat beklemeden) yeni sürümü kontrol eder:
+ * - Android APK: GitHub latest release ile yüklü sürümü karşılaştırır; yenisi varsa ana ekranda modal gösterir.
+ * - Web / PWA: Hem GitHub latest release (APP_VERSION ile) hem Service Worker `waiting` / `update()` kontrolü yapar;
+ *   yeni sürüm hazırsa "Yeni sürüm hazır — Şimdi Güncelle" modalını gösterir ve yerinde yenileyerek günceller.
+ * "Daha Sonra" yalnızca o oturum boyunca geçerlidir; bir sonraki açılışta tekrar hatırlatılır.
  */
 export const UpdateBanner: React.FC<{ language: 'tr' | 'en' | string }> = ({ language }) => {
   const [update, setUpdate] = useState<AvailableUpdate | null>(null);
+  const dismissedKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!Capacitor.isNativePlatform()) return;
     if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
 
-    const lastChecked = Number(appStorage.getItem(LAST_CHECK_KEY) ?? '0');
-    if (Number.isFinite(lastChecked) && lastChecked > 0 && Date.now() - lastChecked < CHECK_INTERVAL_MS) {
-      return;
-    }
-
     let alive = true;
-    const timer = window.setTimeout(async () => {
+    const isNative = Capacitor.isNativePlatform();
+    let swReg: ServiceWorkerRegistration | null = null;
+    let onUpdateFound: (() => void) | null = null;
+
+    const showIfNotDismissed = (next: AvailableUpdate) => {
+      if (!alive) return;
+      const dismissToken = next.kind === 'web_sw' ? `sw:${next.version}` : next.version;
+      if (dismissedKeyRef.current === dismissToken) return;
+      setUpdate((prev) => {
+        if (prev && prev.version === next.version && prev.kind === next.kind) return prev;
+        return next;
+      });
+    };
+
+    const runCheck = async () => {
       try {
-        const [installed, rel] = await Promise.all([getInstalledVersion(), fetchLatestRelease()]);
-        if (!alive) return;
-        if (rel.status === 'ok' || rel.status === 'none') {
+        if (isNative) {
+          const [installed, rel] = await Promise.all([
+            getInstalledVersion(),
+            fetchLatestRelease({ force: true }),
+          ]);
+          if (!alive) return;
+          if (
+            shouldShowReleaseUpdate({
+              releaseStatus: rel.status,
+              latestVersion: rel.status === 'ok' ? rel.info.version : null,
+              installedVersion: installed,
+              dismissedVersionInSession: dismissedKeyRef.current,
+            }) &&
+            rel.status === 'ok'
+          ) {
+            showIfNotDismissed({
+              version: rel.info.version,
+              installedVersion: installed,
+              notes: rel.info.notes,
+              url: resolveSafeApkDownloadUrl(rel.info.apk?.url),
+              kind: 'release',
+            });
+          }
+          return;
+        }
+
+        // Web / PWA: önce Service Worker güncelleme durumunu dinle ve tetikle
+        const checkReleaseTask = fetchLatestRelease({ force: true }).catch(() => ({
+          status: 'error' as const,
+        }));
+
+        if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
           try {
-            appStorage.setItem(LAST_CHECK_KEY, String(Date.now()));
+            swReg = (await navigator.serviceWorker.getRegistration()) ?? null;
+            if (alive && swReg) {
+              const notifySwReady = () => {
+                showIfNotDismissed({
+                  version: APP_VERSION,
+                  installedVersion: APP_VERSION,
+                  notes: '',
+                  url: resolveSafeApkDownloadUrl(null),
+                  kind: 'web_sw',
+                });
+              };
+
+              if (swReg.waiting && navigator.serviceWorker.controller) {
+                notifySwReady();
+              } else {
+                onUpdateFound = () => {
+                  const installing = swReg?.installing;
+                  if (!installing) return;
+                  installing.addEventListener('statechange', () => {
+                    if (
+                      alive &&
+                      installing.state === 'installed' &&
+                      navigator.serviceWorker.controller
+                    ) {
+                      notifySwReady();
+                    }
+                  });
+                };
+                swReg.addEventListener('updatefound', onUpdateFound);
+                void swReg.update().catch(() => {});
+              }
+            }
           } catch {
-            /* depolama doluysa sessiz geç */
+            /* Service Worker yoksa sadece release sürüm kontrolüyle devam et */
           }
         }
-        if (rel.status !== 'ok') return;
-        if (!isNewer(rel.info.version, installed)) return;
-        if (appStorage.getItem(DISMISS_KEY) === rel.info.version) return;
-        setUpdate({
-          version: rel.info.version,
-          installedVersion: installed,
-          notes: rel.info.notes,
-          url: resolveSafeApkDownloadUrl(rel.info.apk?.url),
-        });
+
+        const rel = await checkReleaseTask;
+        if (!alive) return;
+        if (
+          shouldShowReleaseUpdate({
+            releaseStatus: rel.status,
+            latestVersion: rel.status === 'ok' ? rel.info.version : null,
+            installedVersion: APP_VERSION,
+            dismissedVersionInSession: dismissedKeyRef.current,
+          }) &&
+          rel.status === 'ok'
+        ) {
+          showIfNotDismissed({
+            version: rel.info.version,
+            installedVersion: APP_VERSION,
+            notes: rel.info.notes,
+            url: resolveSafeApkDownloadUrl(rel.info.apk?.url),
+            kind: 'release',
+          });
+        }
       } catch {
         // Çevrimdışı / ağ hatası: sessizce geç
       }
-    }, 2000);
+    };
+
+    const timer = window.setTimeout(() => {
+      void runCheck();
+    }, 350);
 
     return () => {
       alive = false;
       clearTimeout(timer);
+      if (swReg && onUpdateFound) {
+        swReg.removeEventListener('updatefound', onUpdateFound);
+      }
     };
   }, []);
 
   const dismiss = () => {
     if (update) {
-      try {
-        appStorage.setItem(DISMISS_KEY, update.version);
-      } catch {
-        /* depolama dolu: bu oturum için kapat */
-      }
+      dismissedKeyRef.current = update.kind === 'web_sw' ? `sw:${update.version}` : update.version;
     }
     setUpdate(null);
   };
 
   return <UpdateModal update={update} language={language} onLater={dismiss} />;
 };
+

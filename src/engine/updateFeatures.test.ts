@@ -7,9 +7,14 @@ import {
   reallocateClubBudget,
   resolveFinancialCrisisChoice,
 } from './boardAndFinanceRules';
-import { createClubsForLeague, generateRoundRobinFixtures } from './database';
+import { simulateAiFixture } from './aiMatch';
+import { createClubsForLeague, generateRoundRobinFixtures, getLeagueTotalWeeks } from './database';
 import { getPlayerDisplayName, sanitizeNameValue } from './hardcoreRules';
-import { runHolidaySimulation } from './megaCareerEngine';
+import {
+  advanceSeasonRollover,
+  isSeasonFixturesComplete,
+  runHolidaySimulation,
+} from './megaCareerEngine';
 import { ManagerProfile, Player, StaffMember } from './types';
 
 function makeTestManager(): ManagerProfile {
@@ -208,3 +213,41 @@ test('sanitizeNameValue and getPlayerDisplayName strip undefined/null tokens', (
   assert.equal(getPlayerDisplayName(dirtyPlayer, 'FULL_LICENSE'), 'Kerem');
   assert.equal(getPlayerDisplayName(dirtyPlayer, 'NO_DATA'), 'Aktürkoğlu');
 });
+
+test('Unemployed manager Week 34/34 finishes cleanly and rolls over to 2027-28 without null club crashes', () => {
+  const clubs = createClubsForLeague('SUPER_LIG');
+  const totalWeeks = getLeagueTotalWeeks('SUPER_LIG', clubs.length);
+  const fixtures = generateRoundRobinFixtures(clubs);
+
+  assert.equal(isSeasonFixturesComplete(1, totalWeeks, fixtures), false);
+  assert.equal(isSeasonFixturesComplete(totalWeeks, totalWeeks, fixtures), false);
+
+  // Simulate all matches including Week 34/34
+  const finishedFixtures = fixtures.map((f) => simulateAiFixture(f, clubs).fixture);
+  assert.equal(isSeasonFixturesComplete(totalWeeks, totalWeeks, finishedFixtures), true);
+  assert.equal(isSeasonFixturesComplete(totalWeeks + 1, totalWeeks, finishedFixtures), true);
+
+  const rollover = advanceSeasonRollover({
+    seasonNumber: 1,
+    leagueId: 'SUPER_LIG',
+    clubs,
+    fixtures: finishedFixtures,
+    userClubId: null,
+    manager: makeTestManager(),
+    licenseMode: 'FULL_LICENSE',
+  });
+
+  assert.equal(rollover.careerCompleted, false);
+  assert.equal(rollover.nextSeasonNumber, 2);
+  assert.equal(rollover.nextSeasonLabel, '2027-28');
+  assert.equal(rollover.historyEntry.clubId, null);
+  assert.equal(rollover.historyEntry.clubName, 'Kulüpsüz');
+  assert.ok(rollover.historyEntry.championName.length > 0);
+  assert.ok(rollover.awardsSummary.ballonDorTop3.length === 3);
+  assert.ok(rollover.updatedClubs.length === clubs.length);
+  assert.ok(rollover.nextFixtures.length > 0);
+  assert.ok(rollover.nextFixtures.every((f) => !f.played));
+  assert.ok(rollover.inboxMessage.body.includes('2027-28'));
+  assert.ok(!JSON.stringify(rollover.historyEntry).includes('undefined'));
+});
+
