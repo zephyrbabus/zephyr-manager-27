@@ -289,6 +289,9 @@ jobs:
             fi
           done
 
+      - name: Uygulama içi APK güncelleme eklentisi (ApkUpdaterPlugin)
+        run: python3 scripts/patch-android-updater.py
+
       - name: Uygulama simgesi ve yerel açılış görseli (Zephyr Manager)
         run: |
           pip install --quiet pillow

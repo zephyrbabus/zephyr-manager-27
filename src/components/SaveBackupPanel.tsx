@@ -17,6 +17,7 @@ export const SaveBackupPanel: React.FC<Props> = ({ language, onImport }) => {
   const [codeValue, setCodeValue] = useState<string>('');
   const [showCodeBox, setShowCodeBox] = useState<boolean>(false);
   const [copiedCode, setCopiedCode] = useState<boolean>(false);
+  const [copiedJson, setCopiedJson] = useState<boolean>(false);
 
   const doExportFile = async () => {
     careerStore.flush();
@@ -42,11 +43,47 @@ export const SaveBackupPanel: React.FC<Props> = ({ language, onImport }) => {
       const a = document.createElement('a');
       a.href = url;
       a.download = name;
+      a.style.display = 'none';
+      a.rel = 'noopener';
+      document.body.appendChild(a);
       a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-      setMsg(tr ? 'JSON yedeği indirildi.' : 'JSON backup downloaded.');
+      setTimeout(() => a.remove(), 1000);
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      setMsg(
+        tr
+          ? "İndirme başlatıldı. Dosya inmediyse (APK veya uygulama içi tarayıcı) 'Metin Kodu Oluştur & Kopyala' veya 'JSON Metnini Kopyala' seçeneğini kullanın."
+          : "Download started. If the file did not save (APK or in-app browser), use 'Copy Save Code' or 'Copy JSON Text'."
+      );
     } catch {
       setMsg(tr ? 'Dışa aktarma başarısız.' : 'Export failed.');
+    }
+  };
+
+  const doCopyJsonText = async () => {
+    careerStore.flush();
+    const text = careerStore.exportText();
+    if (!text) {
+      setMsg(tr ? 'Kopyalanacak aktif kayıt bulunamadı.' : 'No save found to copy.');
+      return;
+    }
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('clipboard_unavailable');
+      }
+      await navigator.clipboard.writeText(text);
+      setCopiedJson(true);
+      setTimeout(() => setCopiedJson(false), 2200);
+      setMsg(
+        tr
+          ? 'JSON yedeği panoya kopyalandı. Güvenli bir dosyaya veya nota yapıştırarak saklayabilirsiniz.'
+          : 'JSON backup copied to clipboard.'
+      );
+    } catch {
+      setMsg(
+        tr
+          ? "Panoya kopyalama engellendi. Lütfen 'Metin Kodu Oluştur & Kopyala' seçeneğini deneyin."
+          : "Clipboard copy was blocked. Please try 'Copy Save Code'."
+      );
     }
   };
 
@@ -182,6 +219,19 @@ export const SaveBackupPanel: React.FC<Props> = ({ language, onImport }) => {
           <span>
             {showCodeBox ? (tr ? 'Kodu Gizle' : 'Hide Code') : tr ? 'Metin Kodu Yapıştır' : 'Paste Code'}
           </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => void doCopyJsonText()}
+          className="sm:col-span-2 min-h-[44px] px-4 py-2 rounded-xl border border-[#00e5ff]/35 bg-[#06172a]/90 hover:border-[#00e5ff]/80 hover:bg-[#09213a] text-slate-100 font-display font-semibold text-xs sm:text-[13px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap"
+        >
+          {copiedJson ? (
+            <Check className="w-4 h-4 text-[#b7ff4a] shrink-0" />
+          ) : (
+            <Copy className="w-4 h-4 text-[#7dd3fc] shrink-0" />
+          )}
+          <span>{tr ? 'JSON Metnini Kopyala' : 'Copy JSON Text'}</span>
         </button>
 
         <input

@@ -275,6 +275,9 @@ jobs:
             fi
           done
 
+      - name: Uygulama içi APK güncelleme eklentisi (ApkUpdaterPlugin)
+        run: python3 scripts/patch-android-updater.py
+
       - name: Build Debug APK
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
