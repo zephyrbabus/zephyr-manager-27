@@ -46,13 +46,18 @@ export function usePWAInstall() {
 
   const promptInstall = async (): Promise<'accepted' | 'dismissed' | 'unavailable'> => {
     if (!deferredPrompt) return 'unavailable';
-    await deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === 'accepted') {
-      setIsInstalled(true);
+    try {
+      await deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        setIsInstalled(true);
+      }
+      setDeferredPrompt(null);
+      return outcome;
+    } catch {
+      setDeferredPrompt(null);
+      return 'unavailable';
     }
-    setDeferredPrompt(null);
-    return outcome;
   };
 
   return {

@@ -8,6 +8,7 @@ import {
   sanitizeApkFileName,
 } from './apkUpdater';
 import { resolveSafeApkDownloadUrl } from '../components/UpdateBanner';
+import { validateImportBackupPayload } from '../engine/saveMigration';
 
 test('sanitizeApkFileName strips traversal and enforces .apk suffix', () => {
   assert.equal(sanitizeApkFileName('27.40.10'), 'zm27-27.40.10.apk');
@@ -48,13 +49,65 @@ test('resolveSafeApkDownloadUrl allows only https://github.com URLs', () => {
   }
 });
 
-test('SaveBackupPanel source enforces DOM-attached download, 60s revoke, accurate message, and Copy JSON Text action', () => {
+test('validateImportBackupPayload accepts raw and bundled payloads and rejects invalid JSON/schema with Turkish reasons', () => {
+  const empty = validateImportBackupPayload('   ');
+  assert.equal(empty.valid, false);
+  if (!empty.valid) assert.equal(empty.reason, 'Yedek dosyası boş.');
+
+  const badJson = validateImportBackupPayload('{broken');
+  assert.equal(badJson.valid, false);
+  if (!badJson.valid) assert.equal(badJson.reason, 'Geçersiz JSON biçimi.');
+
+  const arrJson = validateImportBackupPayload('[]');
+  assert.equal(arrJson.valid, false);
+  if (!arrJson.valid) assert.equal(arrJson.reason, 'Kariyer nesnesi bekleniyordu.');
+
+  const noClubs = validateImportBackupPayload('{"clubs":[],"fixtures":[]}');
+  assert.equal(noClubs.valid, false);
+  if (!noClubs.valid) assert.equal(noClubs.reason, 'Kayıt dosyasında kulüp verisi bulunamadı.');
+
+  const noFixtures = validateImportBackupPayload('{"clubs":[{"id":"gs"}]}');
+  assert.equal(noFixtures.valid, false);
+  if (!noFixtures.valid) assert.equal(noFixtures.reason, 'Kayıt dosyasında fikstür verisi eksik.');
+
+  const rawOk = validateImportBackupPayload('{"clubs":[{"id":"gs"}],"fixtures":[]}');
+  assert.equal(rawOk.valid, true);
+
+  const bundleOk = validateImportBackupPayload(
+    JSON.stringify({ career: { clubs: [{ id: 'fb' }], fixtures: [] }, slots: [] })
+  );
+  assert.equal(bundleOk.valid, true);
+  if (bundleOk.valid) {
+    assert.equal((bundleOk.parsed.clubs as Array<{ id: string }>)[0].id, 'fb');
+  }
+});
+
+test('SaveBackupPanel enforces native Filesystem+Share, mobile-only Web Share, DOM anchor + 60s revoke, */* accept, and schema validation', () => {
   const src = fs.readFileSync(path.resolve('src/components/SaveBackupPanel.tsx'), 'utf8');
+  assert.match(src, /@capacitor\/filesystem/);
+  assert.match(src, /@capacitor\/share/);
+  assert.match(src, /Directory\.Documents/);
+  assert.match(src, /Directory\.Cache/);
+  assert.match(src, /Encoding\.UTF8/);
+  assert.match(src, /Yedek kaydedildi: \$\{name\}/);
+  assert.match(src, /JSON dosyası indiriliyor: \$\{name\}/);
+  assert.match(src, /isMobileWeb/);
   assert.match(src, /a\.style\.display\s*=\s*'none'/);
   assert.match(src, /a\.rel\s*=\s*'noopener'/);
   assert.match(src, /document\.body\.appendChild\(a\)/);
   assert.match(src, /URL\.revokeObjectURL\(url\),\s*60000/);
-  assert.match(src, /İndirme başlatıldı\. Dosya inmediyse/);
+  assert.match(src, /accept="application\/json,\.json,\*\/\*"/);
+  assert.match(src, /validateImportBackupPayload\(rawText\)/);
   assert.match(src, /JSON Metnini Kopyala/);
   assert.doesNotMatch(src, /JSON yedeği indirildi\./);
+});
+
+test('ApkDownloadSection and UpdateBanner both guard APK URLs with resolveSafeApkDownloadUrl', () => {
+  const apkSec = fs.readFileSync(path.resolve('src/components/ApkDownloadSection.tsx'), 'utf8');
+  const updBanner = fs.readFileSync(path.resolve('src/components/UpdateBanner.tsx'), 'utf8');
+  assert.match(apkSec, /resolveSafeApkDownloadUrl\(info\?\.apk\?\.url\)/);
+  assert.match(updBanner, /resolveSafeApkDownloadUrl\(update\.url\)/);
+  assert.match(updBanner, /Yeni sürüm yükleniyor\.\.\./);
+  assert.match(updBanner, /İndirmeyi İptal Et/);
+  assert.match(updBanner, /navigator\.onLine === false/);
 });

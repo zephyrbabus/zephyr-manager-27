@@ -178,6 +178,15 @@ export const UpdateModal: React.FC<{
   };
 
   const startWebUpdate = async () => {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setFlowState('error');
+      setStatusMessage(
+        tr
+          ? 'İnternet bağlantısı yok. Bağlantıyı kontrol edip tekrar deneyin.'
+          : 'No internet connection. Check your connection and try again.'
+      );
+      return;
+    }
     setFlowState('web_updating');
     setPercent(15);
     setStatusMessage(tr ? 'Yeni sürüm yükleniyor...' : 'Loading new version...');
@@ -236,6 +245,15 @@ export const UpdateModal: React.FC<{
   };
 
   const startNativeUpdate = async () => {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setFlowState('error');
+      setStatusMessage(
+        tr
+          ? 'İnternet bağlantısı yok. Güncellemeyi indirmek için bağlantıyı kontrol edin.'
+          : 'No internet connection. Check your connection to download the update.'
+      );
+      return;
+    }
     if (!isApkUpdaterAvailable()) {
       setFlowState('error');
       setStatusMessage(

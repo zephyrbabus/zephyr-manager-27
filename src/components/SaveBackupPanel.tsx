@@ -1,5 +1,7 @@
 import React, { useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
 import { Check, Copy, Download, FileKey2, FileText, Upload } from 'lucide-react';
+import { validateImportBackupPayload } from '../engine/saveMigration';
 import { careerStore } from '../engine/saveStore';
 import { decodeSaveCode, encodeSaveCode } from '../engine/soulAndBalanceEngine';
 
@@ -27,17 +29,83 @@ export const SaveBackupPanel: React.FC<Props> = ({ language, onImport }) => {
       return;
     }
     const name = `zm27-kayit-${new Date().toISOString().slice(0, 10)}.json`;
-    try {
-      const file = new File([text], name, { type: 'application/json' });
-      const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
-      if (nav.canShare?.({ files: [file] })) {
-        await nav.share({ files: [file], title: 'ZM27 kayıt yedeği' });
-        setMsg(tr ? 'Yedek paylaşıldı.' : 'Backup shared.');
+
+    // Android / iOS Native APK: gerçek UTF-8 dosyası yaz + yerel paylaşım/kaydet menüsünü aç
+    if (Capacitor.isNativePlatform()) {
+      try {
+        const { Filesystem, Directory, Encoding } = await import('@capacitor/filesystem');
+        let writtenUri: string | null = null;
+        let usedDir = Directory.Documents;
+
+        try {
+          const res = await Filesystem.writeFile({
+            path: name,
+            data: text,
+            directory: Directory.Documents,
+            encoding: Encoding.UTF8,
+            recursive: true,
+          });
+          writtenUri = res.uri;
+        } catch {
+          usedDir = Directory.Cache;
+          const res = await Filesystem.writeFile({
+            path: name,
+            data: text,
+            directory: Directory.Cache,
+            encoding: Encoding.UTF8,
+            recursive: true,
+          });
+          writtenUri = res.uri;
+        }
+
+        if (!writtenUri) {
+          const uriRes = await Filesystem.getUri({ path: name, directory: usedDir });
+          writtenUri = uriRes.uri;
+        }
+
+        try {
+          const { Share } = await import('@capacitor/share');
+          await Share.share({
+            title: tr ? 'ZM27 Kayıt Yedeği' : 'ZM27 Save Backup',
+            text: name,
+            url: writtenUri,
+            dialogTitle: tr ? 'JSON Yedeğini Kaydet / Paylaş' : 'Save / Share JSON Backup',
+          });
+        } catch {
+          // Kullanıcı paylaşım penceresini kapatmış olabilir; dosya yine de gerçek olarak yazıldı.
+        }
+
+        setMsg(tr ? `Yedek kaydedildi: ${name}` : `Backup saved: ${name}`);
+        return;
+      } catch (err) {
+        const detail = err instanceof Error && err.message ? ` (${err.message})` : '';
+        setMsg(
+          tr
+            ? `Yedek dosyası yazılamadı${detail}. 'Metin Kodu Oluştur & Kopyala' veya 'JSON Metnini Kopyala' seçeneğini kullanın.`
+            : `Could not write backup file${detail}. Use 'Copy Save Code' or 'Copy JSON Text'.`
+        );
         return;
       }
-    } catch {
-      /* paylaşım iptal/başarısız: indirmeyi dene */
     }
+
+    // Mobil web: yalnızca destekleniyorsa yerel dosya paylaşımı dene; masaüstü doğrudan indirir.
+    const isMobileWeb =
+      typeof navigator !== 'undefined' &&
+      /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isMobileWeb) {
+      try {
+        const file = new File([text], name, { type: 'application/json' });
+        const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
+        if (nav.canShare?.({ files: [file] })) {
+          await nav.share({ files: [file], title: tr ? 'ZM27 kayıt yedeği' : 'ZM27 save backup' });
+          setMsg(tr ? `Yedek kaydedildi: ${name}` : `Backup shared: ${name}`);
+          return;
+        }
+      } catch {
+        /* paylaşım iptal/başarısız: standart indirmeye düş */
+      }
+    }
+
     try {
       const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
       const a = document.createElement('a');
@@ -50,12 +118,11 @@ export const SaveBackupPanel: React.FC<Props> = ({ language, onImport }) => {
       setTimeout(() => a.remove(), 1000);
       setTimeout(() => URL.revokeObjectURL(url), 60000);
       setMsg(
-        tr
-          ? "İndirme başlatıldı. Dosya inmediyse (APK veya uygulama içi tarayıcı) 'Metin Kodu Oluştur & Kopyala' veya 'JSON Metnini Kopyala' seçeneğini kullanın."
-          : "Download started. If the file did not save (APK or in-app browser), use 'Copy Save Code' or 'Copy JSON Text'."
+        tr ? `JSON dosyası indiriliyor: ${name}` : `Downloading JSON file: ${name}`
       );
-    } catch {
-      setMsg(tr ? 'Dışa aktarma başarısız.' : 'Export failed.');
+    } catch (err) {
+      const detail = err instanceof Error && err.message ? ` (${err.message})` : '';
+      setMsg(tr ? `Dışa aktarma başarısız${detail}.` : `Export failed${detail}.`);
     }
   };
 
@@ -117,14 +184,29 @@ export const SaveBackupPanel: React.FC<Props> = ({ language, onImport }) => {
 
   const doImportFile = async (file: File | undefined) => {
     if (!file) return;
-    const value = careerStore.parseImport(await file.text());
-    if (!value) {
-      setMsg(tr ? 'Geçersiz yedek dosyası.' : 'Invalid backup file.');
+    let rawText = '';
+    try {
+      rawText = await file.text();
+    } catch {
+      setMsg(
+        tr
+          ? 'Dosya okunamadı. Dosyanın cihazda erişilebilir olduğundan emin olun.'
+          : 'Could not read the selected file.'
+      );
+      return;
+    }
+    const validation = validateImportBackupPayload(rawText);
+    if (!validation.valid) {
+      setMsg(validation.reason);
       return;
     }
     careerStore.unlock();
-    onImport(value);
-    setMsg(tr ? 'JSON yedeği başarıyla yüklendi.' : 'JSON backup restored.');
+    onImport(validation.parsed);
+    setMsg(
+      tr
+        ? `JSON yedeği başarıyla yüklendi: ${file.name}`
+        : `JSON backup restored: ${file.name}`
+    );
   };
 
   const doImportTextCode = () => {
@@ -237,7 +319,7 @@ export const SaveBackupPanel: React.FC<Props> = ({ language, onImport }) => {
         <input
           ref={fileRef}
           type="file"
-          accept="application/json,.json"
+          accept="application/json,.json,*/*"
           className="hidden"
           onChange={(e) => {
             void doImportFile(e.target.files?.[0]);

@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Download, ShieldCheck } from 'lucide-react';
-import { DOWNLOAD_CONFIG, latestApkUrl, releasesPage } from '../config/downloads';
+import { DOWNLOAD_CONFIG, releasesPage } from '../config/downloads';
 import { formatBytes, noteLines } from '../engine/releaseInfo';
 import { useLatestRelease } from './useLatestRelease';
+import { resolveSafeApkDownloadUrl } from './UpdateBanner';
 import { Capacitor } from '@capacitor/core';
 
 /** "Android APK indir" bölümü: son sürümü GitHub Releases'ten okur, indirme düğmesi + kurulum adımları gösterir. */
@@ -13,9 +14,8 @@ export const ApkDownloadSection: React.FC<{ language: 'tr' | 'en' | string }> = 
   const [copied, setCopied] = useState(false);
   if (native) return null; // APK içindeyken APK indirmeye gerek yok
 
-  const fallbackUrl = latestApkUrl(DOWNLOAD_CONFIG.githubRepo, DOWNLOAD_CONFIG.apkName);
   const info = state.status === 'ok' ? state.info : null;
-  const url = info?.apk?.url ?? fallbackUrl;
+  const url = resolveSafeApkDownloadUrl(info?.apk?.url);
   const canDownload = state.status === 'ok' ? !!info?.apk : state.status === 'error';
 
   const copyLink = async () => {
